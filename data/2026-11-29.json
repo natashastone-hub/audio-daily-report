@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "note": "时间窗口 2026-11-28 09:30 ~ 2026-11-29 09:34（CST）。arXiv 三重核验（Atom API 最新 50 条 + eess.AS/recent 列表 + cs.SD/recent 列表）一致显示：最新公告批次仍是 Thu, 26 Nov 2026，11-27 / 11-28 / 11-29 三天均无新提交（感恩节假期 + 周末不公告），24 小时内 arXiv 零新增。HuggingFace Daily Papers 的 audio 检索页同样重定向到 2026-11-27 且为空。因此本期不做旧内容填充，只补录 11-26 公告批次（11-25 提交）此前 11-26/11-27/11-28 三期都漏掉的 2 篇；六组必搜关键词（GPT-Live full-duplex / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）逐条执行，24 小时内无重大产品发布，新闻条目为 0。",
+  "papers": [
+    {
+      "title": "一种评估框架揭穿 MRI→语音合成的「高分假象」：不用 MRI 的队列模板 Corr2D 0.745 就超过全部 8 组训练模型，绝对相关系数不能证明模型真的从影像里还原了声学",
+      "url": "https://arxiv.org/abs/2611.33786",
+      "date": "2026-11-25",
+      "authors": "Karlo Vrancic, Fangxu Xing, Jiachen Zhuo, Maureen Stone, Jerry L. Prince, Jonghye Woo",
+      "abstract": "把动态 MRI 测到的舌部运动映射到它产生的语音，可以帮舌切除术后康复。以往研究把 cine MRI 或 tagged MRI 转成 log-mel 谱图，再用预测谱图与真实谱图的二维皮尔逊相关（Corr2D）衡量「影像里到底捕获了多少声学信息」——但 Corr2D 从未对着「不含 MRI 的预测器」做过校准。本文的贡献是一套评估框架：合成网络固定不变，只在相同 leave-one-subject-out 折上比较四种训练输入配置（cine、tagged、两者组合等）与两个不含 MRI 的对照——静态平均谱基线，以及时间对齐的队列模板。结果很扎心：44 名受试者（其中 18 名舌切除术后）各说两句话，从未见过 MRI 的队列模板 Corr2D 达到 0.745 和 0.664；完全不含时序信息的静态基线就拿到该分数的 87%~89%。没有任何训练配置在 Corr2D、倒谱距离或 ESTOI 上超过模板，八组里有七组在 Corr2D 上显著落后——对 cine MRI 而言，换三种位置编码、加编码器时序注意力模块、改与指标匹配的训练目标，都不改变结论。同一受试者内 cine 与 tagged 确实稳定不同，但方向随指标而变。结论：单独用绝对 Corr2D 不能说明模型从 MRI 中恢复了声学；两个对照是可复用的方法，任何研究都能用自己的训练录音算出来，模型相对它们的余量才是影像真正的贡献。",
+      "tags": ["医学语音合成", "MRI-to-Speech", "评测方法", "负结果", "对照基线", "SPIE Medical Imaging 2027"],
+      "highlight": true,
+      "highlight_note": "方法学价值大于结果本身：给所有「X→语音合成」类工作提了个醒——没有 MRI-free 对照，绝对相关分数基本不可解读；两个对照的计算方式可直接搬到任何跨模态合成评测里",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.33786"}
+      ]
+    },
+    {
+      "title": "JukeSim：用生成式音乐模型 Jukebox 的隐表示估计音乐相似度，与有监督方法打平、双双超过手工特征，冷启动推荐有了新选项",
+      "url": "https://arxiv.org/abs/2611.34346",
+      "date": "2026-11-25",
+      "authors": "Johannes Grafinger, Gerhard Widmer, Jan Schlüter",
+      "abstract": "基于内容的音乐相似度估计要在不看任何元数据的前提下，给出两段录音的相似程度，典型用途是没有用户交互数据的冷启动推荐。本文提出 JukeSim：不做专门的相似度训练，而是直接使用生成式音乐模型 Jukebox 产生的 embedding 来度量相似性。在多个数据集上评估发现，JukeSim 与已有的基于学习的方法表现相当，且两者都优于最好的手工设计特征——这一点此前从未被与近期工作对比过（论文顺带纠正了「手工特征够用」的旧印象）。代价是 JukeSim 所需算力高于其他度量，但实验证明用生成式模型的 embedding 做这件事是可行的，为后续研究开了口子。论文被 SMC 2026（第 23 届 Sound and Music Computing Conference）接收。",
+      "tags": ["音乐相似度", "生成式模型", "Jukebox embedding", "冷启动推荐", "SMC 2026"],
+      "highlight": false,
+      "highlight_note": "",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.34346"}
+      ]
+    }
+  ],
+  "news": []
+}
