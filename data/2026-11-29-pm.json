@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-29",
+  "note": "本期说明：① 时间窗口 = 今日 09:30–14:00 CST（01:30–06:00 UTC）。本时段 arXiv 音频向论文零新增，且有强证据：export.arxiv.org API（cat:eess.AS OR cat:cs.SD，max_results=50）返回 119,037 字节，与今晨 09:34 抓取的同一请求字节数完全一致，即 5 小时内 feed 未发生任何变化；最新条目仍为 2026-11-25T18:27:22Z 的 2611.34857（连续情感识别卡尔曼滤波），11-26 之后无任何新提交。② 该 API 首次请求返回 429 Rate exceeded，按分级兜底策略等待后重试成功（HTTP 200 + 完整 50 条），另用 max_results=25 的 https 端点复核同样只有 11-25 的数据，排除「一级搜索被截断」的可能。③ HuggingFace Daily Papers 的 /papers/date/2026-11-29 仍重定向到 2026-11-27 且页面为空（无当日榜单），音频向零新增。④ 新闻侧按规程逐条执行 6 组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI），另加 2 轮补充检索（ElevenLabs-Cartesia-Speechmatics 动态、voice cloning / S2ST 新品）。窗口内命中的全部是旧闻与营销稿：GPT-Live（7-08/09 发布，10-15 的 GPT-Live-1.1 API）、Google AI Edge Gallery 端侧 ASR/TTS（11-10）、Qwen-Audio-3.1 多语种扩容（11-26，昨日午报已录）、Phonic-1.1（11-24）、ElevenLabs 330 亿美元估值（11-26）、各类「最佳 TTS 工具」榜单，无一构成窗口内新发布，故新闻条目为 0。⑤ 因本时段零新增，不从旧批次重复填充；仅补录 11-26 公告批次（11-22/11-25 提交）中此前各期均漏收的 4 篇音频/音乐方向论文，标题、作者、摘要均取自 arXiv API 原始 <entry> 字段，并在标题前标注【补录】以免与本时段新增混淆。⑥ 周末叠加感恩节假期 arXiv 不公告（feed 的 skipDays 含 Saturday/Sunday），下一批新增预计在 11-30（周一）凌晨。",
+  "papers": [
+    {
+      "title": "【补录】Who Plays What：视频里两个乐手吹同一件乐器时，靠「谁在什么时候怎么动」把声音分给具体的人——点击人物即可单独听他自己",
+      "url": "https://arxiv.org/abs/2611.29411",
+      "date": "2026-11-22",
+      "authors": "Abhinaba Roy, Ambuj Mehrish, Sebastiano Vascon, Dorien Herremans",
+      "abstract": "合奏里两位乐手演奏同一件乐器时，声音相似、乐器外观也相似——纯音频分离器分不开，依赖外观线索的音视频分离器同样分不开。仍能区分二者的信息是「每个人怎么动、什么时候动」。本文研究同乐器逐人分离（same-instrument per-player separation）：用户在视频里点选一位乐手，就只拿到这位乐手的声音，即便画面中其他人在演奏同一件乐器。模型跟随被点选者，用高层视频特征与身体/手部关键点速度来刻画他，再让一个预训练音乐分离器通过交叉注意力消费这些 token；与更早的运动线索分离方法相比，本文把「动作」提升为主要判别信号而非辅助先验。任务设定把音视频分离从「分离乐器」推进到「分离演奏者」，对现场演出多轨还原、乐手个人视角回听、以及教学场景下的单人音轨提取都有直接用途，同时也给「同源音色不可分」这一经典不可解情形提供了一个视觉侧的可解化路径。",
+      "tags": ["音视频分离", "音乐分离", "per-player separation", "关键点运动线索", "交叉注意力"],
+      "highlight": true,
+      "highlight_note": "把分离目标从「乐器/声源」换成「演奏者」，等于承认同乐器同音色在纯音频侧不可解，转而用运动时序作为唯一可判别维度——这个任务重定义比模型本身更有启发",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.29411"}
+      ]
+    },
+    {
+      "title": "【补录】ARRANGE：把「给钢琴录音加一条人声」拆成可审查的智能体技能序列——旋律、音节、发音、时值全在可编辑的乐谱画布上逐步确认",
+      "url": "https://arxiv.org/abs/2611.29283",
+      "date": "2026-11-22",
+      "authors": "Henry Tan, Eidee Tan",
+      "abstract": "给一段已有的钢琴录音加唱，需要同时决定旋律、音节落位、发音、时值与人声声区。ARRANGE 把这件工作组织成一串智能体技能，每步都留下可读的中间产物和作曲者审批检查点：LLM 负责把自然语言指令、键盘弹奏的音符与人声参考翻译成局部编辑；确定性脚本先校验再应用这些编辑，最后由开放音频模型渲染出结果。Score Canvas 让音符、音节与发音决策变成可检视、可修改的对象，而不是一次性生成的音频。作者在 16 条修改请求、每条 3 次采样、5 个 LLM 的基准上评测「类型化编辑」与自由文本编辑的差异（类型化编辑达到精确改动的一致命中），核心论点是：生成式音频模型再强，编曲级协作仍需把「意图—乐谱—渲染」三段解耦，让人类在乐谱层而不是波形层做决策。",
+      "tags": ["音乐生成", "Agentic 工作流", "人声合成", "可编辑中间产物", "human-in-the-loop"],
+      "highlight": false,
+      "highlight_note": "",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.29283"}
+      ]
+    },
+    {
+      "title": "【补录】IteraSong：把符号音乐生成搬进浏览器 DAW，「生成—试听—编辑—再精修」在持久的多轨工程上循环，指令通过 MCP 工具落到小节/音符粒度",
+      "url": "https://arxiv.org/abs/2611.29225",
+      "date": "2026-11-22",
+      "authors": "Di Lu, Xinran Zhang, Yan Gao, Yuan Zhang, Xiaoqing Wang, Qingwen Zhou, Xiaobing Li, Maosong Sun",
+      "abstract": "音乐创作天然是迭代的，但不少符号音乐生成系统仍以「产出一个孤立结果」为中心，生成完就结束。IteraSong 是一个交互式网页 DAW，用 LLM 引导符号音乐的迭代创作：用户先得到一个标注完整的流行乐草稿，再通过自然语言指令逐步精修，整个过程运行在持久化的多轨工程上，形成 generate-audition-edit-refine 的闭环。关键设计是动作空间：LLM 把请求映射成一套分层的编辑原语（全局、轨、段落、小节/音符四个粒度），这些原语以 MCP 工具的形式暴露给模型，因此每次修改都是可定位、可撤销的结构化操作，而不是重新生成整首。相比一次性生成的「抽卡式」体验，这条路线把创作控制权交回到小节与音符层级，也让 LLM 的音乐能力以「编辑器操作者」而不是「作曲家」的形式落地。",
+      "tags": ["符号音乐生成", "Web DAW", "MCP 工具", "迭代式创作", "分层动作空间"],
+      "highlight": false,
+      "highlight_note": "",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.29225"}
+      ]
+    },
+    {
+      "title": "【补录】CAMAR：多域音频推荐用「多模态因果解耦」拆开歌曲/歌单/播客三个域的共享参数，压住高流量域对小域的负迁移",
+      "url": "https://arxiv.org/abs/2611.33628",
+      "date": "2026-11-25",
+      "authors": "Yu Ren, Pengcheng Li, Weijun Xu, Hengzhong Zhou, Shufeng Ye, Qiang Xiao, Dongjing Wang, Chuanjiang Luo",
+      "abstract": "音乐平台同时承载歌曲、歌单、播客等异质音频内容域，多域序列推荐（MDSR）想利用跨域行为，但长期受两个问题困扰：一是异构域联合优化容易出现负迁移，高流量域主导共享参数空间、压制弱域；二是传统基于 ID 的协同信号无法连接「语义相关但行为重叠极少」的域。本文提出 CAMAR，一个面向多域音频推荐的多模态因果解耦框架：从因果视角把用户表示拆成域无关的意图部分与域特有的偏好部分，并借助音频侧多模态内容表征在缺少行为交叠的域之间建立语义桥梁，从而在联合训练时抑制高流量域的梯度压制。对推荐系统一侧的意义在于给出「多域共享 + 因果解耦 + 内容多模态」这一组合的工程化范式；对音频内容平台，则直接对应「听歌的人怎么被推荐到播客」这类冷启动跨域问题。",
+      "tags": ["多域序列推荐", "因果解耦", "多模态音频表征", "负迁移", "播客推荐"],
+      "highlight": false,
+      "highlight_note": "",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.33628"}
+      ]
+    }
+  ],
+  "news": []
+}

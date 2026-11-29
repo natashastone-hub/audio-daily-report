@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-11-29-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-11-29-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年11月29日 (周日) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">4</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期说明：① 时间窗口 = 今日 09:30–14:00 CST（01:30–06:00 UTC）。本时段 arXiv 音频向论文零新增，且有强证据：export.arxiv.org API（cat:eess.AS OR cat:cs.SD，max_results=50）返回 119,037 字节，与今晨 09:34 抓取的同一请求字节数完全一致，即 5 小时内 feed 未发生任何变化；最新条目仍为 2026-11-25T18:27:22Z 的 2611.34857（连续情感识别卡尔曼滤波），11-26 之后无任何新提交。② 该 API 首次请求返回 429 Rate exceeded，按分级兜底策略等待后重试成功（HTTP 200 + 完整 50 条），另用 max_results=25 的 https 端点复核同样只有 11-25 的数据，排除「一级搜索被截断」的可能。③ HuggingFace Daily Papers 的 /papers/date/2026-11-29 仍重定向到 2026-11-27 且页面为空（无当日榜单），音频向零新增。④ 新闻侧按规程逐条执行 6 组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI），另加 2 轮补充检索（ElevenLabs-Cartesia-Speechmatics 动态、voice cloning / S2ST 新品）。窗口内命中的全部是旧闻与营销稿：GPT-Live（7-08/09 发布，10-15 的 GPT-Live-1.1 API）、Google AI Edge Gallery 端侧 ASR/TTS（11-10）、Qwen-Audio-3.1 多语种扩容（11-26，昨日午报已录）、Phonic-1.1（11-24）、ElevenLabs 330 亿美元估值（11-26）、各类「最佳 TTS 工具」榜单，无一构成窗口内新发布，故新闻条目为 0。⑤ 因本时段零新增，不从旧批次重复填充；仅补录 11-26 公告批次（11-22/11-25 提交）中此前各期均漏收的 4 篇音频/音乐方向论文，标题、作者、摘要均取自 arXiv API 原始 <entry> 字段，并在标题前标注【补录】以免与本时段新增混淆。⑥ 周末叠加感恩节假期 arXiv 不公告（feed 的 skipDays 含 Saturday/Sunday），下一批新增预计在 11-30（周一）凌晨。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.29411" target="_blank">【补录】Who Plays What：视频里两个乐手吹同一件乐器时，靠「谁在什么时候怎么动」把声音分给具体的人——点击人物即可单独听他自己</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-11-22</span><span>👥 Abhinaba Roy, Ambuj Mehrish, Sebastiano Vascon, Dorien Herremans</span></div>
+      <div class="abstract">合奏里两位乐手演奏同一件乐器时，声音相似、乐器外观也相似——纯音频分离器分不开，依赖外观线索的音视频分离器同样分不开。仍能区分二者的信息是「每个人怎么动、什么时候动」。本文研究同乐器逐人分离（same-instrument per-player separation）：用户在视频里点选一位乐手，就只拿到这位乐手的声音，即便画面中其他人在演奏同一件乐器。模型跟随被点选者，用高层视频特征与身体/手部关键点速度来刻画他，再让一个预训练音乐分离器通过交叉注意力消费这些 token；与更早的运动线索分离方法相比，本文把「动作」提升为主要判别信号而非辅助先验。任务设定把音视频分离从「分离乐器」推进到「分离演奏者」，对现场演出多轨还原、乐手个人视角回听、以及教学场景下的单人音轨提取都有直接用途，同时也给「同源音色不可分」这一经典不可解情形提供了一个视觉侧的可解化路径。</div>
+      <div class="tags"><span class="tag">音视频分离</span><span class="tag">音乐分离</span><span class="tag">per-player separation</span><span class="tag">关键点运动线索</span><span class="tag">交叉注意力</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.29411" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.29283" target="_blank">【补录】ARRANGE：把「给钢琴录音加一条人声」拆成可审查的智能体技能序列——旋律、音节、发音、时值全在可编辑的乐谱画布上逐步确认</a></h4>
+      <div class="meta"><span>📅 2026-11-22</span><span>👥 Henry Tan, Eidee Tan</span></div>
+      <div class="abstract">给一段已有的钢琴录音加唱，需要同时决定旋律、音节落位、发音、时值与人声声区。ARRANGE 把这件工作组织成一串智能体技能，每步都留下可读的中间产物和作曲者审批检查点：LLM 负责把自然语言指令、键盘弹奏的音符与人声参考翻译成局部编辑；确定性脚本先校验再应用这些编辑，最后由开放音频模型渲染出结果。Score Canvas 让音符、音节与发音决策变成可检视、可修改的对象，而不是一次性生成的音频。作者在 16 条修改请求、每条 3 次采样、5 个 LLM 的基准上评测「类型化编辑」与自由文本编辑的差异（类型化编辑达到精确改动的一致命中），核心论点是：生成式音频模型再强，编曲级协作仍需把「意图—乐谱—渲染」三段解耦，让人类在乐谱层而不是波形层做决策。</div>
+      <div class="tags"><span class="tag">音乐生成</span><span class="tag">Agentic 工作流</span><span class="tag">人声合成</span><span class="tag">可编辑中间产物</span><span class="tag">human-in-the-loop</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.29283" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.29225" target="_blank">【补录】IteraSong：把符号音乐生成搬进浏览器 DAW，「生成—试听—编辑—再精修」在持久的多轨工程上循环，指令通过 MCP 工具落到小节/音符粒度</a></h4>
+      <div class="meta"><span>📅 2026-11-22</span><span>👥 Di Lu, Xinran Zhang, Yan Gao, Yuan Zhang, Xiaoqing Wang, Qingwen Zhou, Xiaobing Li, Maosong Sun</span></div>
+      <div class="abstract">音乐创作天然是迭代的，但不少符号音乐生成系统仍以「产出一个孤立结果」为中心，生成完就结束。IteraSong 是一个交互式网页 DAW，用 LLM 引导符号音乐的迭代创作：用户先得到一个标注完整的流行乐草稿，再通过自然语言指令逐步精修，整个过程运行在持久化的多轨工程上，形成 generate-audition-edit-refine 的闭环。关键设计是动作空间：LLM 把请求映射成一套分层的编辑原语（全局、轨、段落、小节/音符四个粒度），这些原语以 MCP 工具的形式暴露给模型，因此每次修改都是可定位、可撤销的结构化操作，而不是重新生成整首。相比一次性生成的「抽卡式」体验，这条路线把创作控制权交回到小节与音符层级，也让 LLM 的音乐能力以「编辑器操作者」而不是「作曲家」的形式落地。</div>
+      <div class="tags"><span class="tag">符号音乐生成</span><span class="tag">Web DAW</span><span class="tag">MCP 工具</span><span class="tag">迭代式创作</span><span class="tag">分层动作空间</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.29225" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.33628" target="_blank">【补录】CAMAR：多域音频推荐用「多模态因果解耦」拆开歌曲/歌单/播客三个域的共享参数，压住高流量域对小域的负迁移</a></h4>
+      <div class="meta"><span>📅 2026-11-25</span><span>👥 Yu Ren, Pengcheng Li, Weijun Xu, Hengzhong Zhou, Shufeng Ye, Qiang Xiao, Dongjing Wang, Chuanjiang Luo</span></div>
+      <div class="abstract">音乐平台同时承载歌曲、歌单、播客等异质音频内容域，多域序列推荐（MDSR）想利用跨域行为，但长期受两个问题困扰：一是异构域联合优化容易出现负迁移，高流量域主导共享参数空间、压制弱域；二是传统基于 ID 的协同信号无法连接「语义相关但行为重叠极少」的域。本文提出 CAMAR，一个面向多域音频推荐的多模态因果解耦框架：从因果视角把用户表示拆成域无关的意图部分与域特有的偏好部分，并借助音频侧多模态内容表征在缺少行为交叠的域之间建立语义桥梁，从而在联合训练时抑制高流量域的梯度压制。对推荐系统一侧的意义在于给出「多域共享 + 因果解耦 + 内容多模态」这一组合的工程化范式；对音频内容平台，则直接对应「听歌的人怎么被推荐到播客」这类冷启动跨域问题。</div>
+      <div class="tags"><span class="tag">多域序列推荐</span><span class="tag">因果解耦</span><span class="tag">多模态音频表征</span><span class="tag">负迁移</span><span class="tag">播客推荐</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.33628" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-11-29-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
