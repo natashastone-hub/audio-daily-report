@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-11-30-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-11-30-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年11月30日 (周一) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">1</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期说明：① 时间窗口 = 今日 09:30–14:00 CST（01:30–06:00 UTC）。本时段 arXiv 音频向（cat:eess.AS OR cat:cs.SD）论文零新增，且有强证据：分级兜底策略第一级 max_results=50 请求前两次均被 429 Rate exceeded 拒绝，等待 90 秒后第三次返回 HTTP 200 + 119,037 字节，与 11-29 两次成功抓取的同一请求字节数完全一致；解析 50 条 <entry> 后最新条目仍为 2026-11-25T18:27:22Z 的 2611.34857，即该 feed 自 11-25 晚起未发生任何变化。② 第三级交叉检索（web_search：arxiv 2611 audio/speech/TTS/ASR 最新论文）命中的最新条目为 2611.20254（VoxMel TTS，11-15 前后）与 2611.19844（11-15），无任何 11-26 之后的音频向新条目，排除「一级 50 条被截断而漏收」的可能。③ 零新增的原因与前日一致：感恩节假期叠加周末，arXiv 在 11-26（周四）之后没有新公告批，11-27（周五）亦无新提交进入 feed；而 11-26 公告批（11-22~11-25 提交的全部音频向论文，含 2611.33059–2611.34857 共 17 篇）已在 11-28 / 11-29 / 11-30 各期陆续覆盖完毕，故本时段无可补的批次。④ HuggingFace Daily Papers：/api/daily_papers?date=2026-11-30 返回 27 篇，按 audio/voice/speech 关键词筛选后仅 1 篇音频向——μ-Bench（2611.34920，11-25 提交，多用户共享空间语音智能体基准），此前各期均未收录，作为【补录】收录并在标题前标注；11-29 当日榜为空（count=0），与昨日午报记录一致。⑤ 新闻侧按规程逐条执行 6 组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI），另加 3 轮补充检索（ElevenLabs-Cartesia-Speechmatics 动态、腾讯 Hy-MT3、real-time voice AI 新品），窗口内零命中：GPT-Live 仍是 7-09 发布 + 9-11 API 上线的旧闻，Google 侧只有 deepmind.google 的 Gemini Audio 常设入口页，Qwen-Audio-3.1 为 9-23、ElevenLabs 330 亿美元估值为 11-26 彭博社消息（超窗）、Hy-MT3 为 11-24 的文本翻译模型（非语音），Sophon-Realtime 的 11-29/11-30 三连更已在今晨 09:30 版本作为头条收录，按「不重复早报」原则不再复述。故本时段新闻条目为 0。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.34920" target="_blank">【补录】μ-Bench：把「一个房间里多个人同时跟同一个语音助手说话」变成可判分的闭环考场——专有系统联合任务成功率 62–65%，开源权重全线不到 20%，差在多轮归属与话题串线</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-11-25</span><span>👥 Qihao Lin, Guanxu Chen, Shuhang Zheng, Xiaoya Lu, Jingyi Yang, Terumi Chiba, Wenyi Yu, Chao Zhang, Zhuan Shi, Jing Shao</span></div>
+      <div class="abstract">共享空间里的语音智能体要同时满足多个用户相互纠缠的请求，还要守住每个人的权限边界、隐私边界与任务约束；而现有评测大多只覆盖「单人对单机」的静态问答，几乎不考察会话过程中参与者随时反口、插话、补充信息的真实情形。μ-Bench 把这件事做成闭环全双工多用户语音交互基准：模拟参与者各自持有隔离的目标、知识与权限档案，会随着智能体的发言和工具返回结果动态调整后续行为。基准覆盖 20 个领域、100 个场景，从组规模、声学条件到追问强度分档，共 800 个用例（408 个带工具调用、392 个不带工具）。核心指标 Joint Task Success（JTS）要求所有用户目标、隐私边界与终止状态同时成立，Pure JTS 进一步禁止任何未授权工具调用；配套的 Attribution / Threading / Coordination（ATC）诊断用于定位失败发生在「归属给谁」「多个话题怎么串」「多人之间怎么协调」哪一环。13 个语音智能体的实测给出一个很尖锐的对比：专有系统在无工具场景最高 62.24%、带工具场景 65.44%，开源权重模型全线低于 20%；ATC 诊断显示开源模型的短板集中在多轮归属与话题串线，而受控对照实验表明，即便在强系统上，参与人数增加也会稳定拉低联合任务成功率。这为共享空间语音智能体提供了一个可复现、可归因的测试床。</div>
+      <div class="tags"><span class="tag">语音智能体</span><span class="tag">多用户全双工</span><span class="tag">基准评测</span><span class="tag">权限与隐私边界</span><span class="tag">工具调用</span><span class="tag">失败归因诊断</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.34920" target="_blank">🔗 arXiv</a> <a href="https://huggingface.co/papers/2611.34920" target="_blank">🔗 HuggingFace Daily</a> </div>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-11-30-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
