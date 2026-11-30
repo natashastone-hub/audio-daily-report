@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-11-30</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-11-30</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年11月30日 (周一) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">4</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>时间窗口 2026-11-29 09:30 ~ 2026-11-30 09:34（CST）。arXiv 三级核验结果一致：Atom API（cat:eess.AS OR cat:cs.SD，提交时间倒序 60 条）最新一条仍是 2026-11-25T18:27Z；eess.AS/recent 列表最新公告批次为 Thu, 26 Nov 2026（7 条），Fri 27 / Sat 28 / Sun 29 均无公告批次；按 lastUpdatedDate 排序复核同样停在 11-25。原因是美东感恩节假期（11-26/11-27）叠加周末，本周一（11-30）公告要等到 UTC 20:00 才发布，抓取时尚未到点——因此 24 小时内 arXiv 音频方向零新增。HuggingFace Daily Papers 的 audio 检索页仍重定向到 2026-11-27 且为空；HF 模型 API 按 createdAt 倒序扫 text-to-speech / ASR / audio-to-audio / text-to-audio / VAD 五个标签，11-29~11-30 新增均为个人小模型（无点赞与下载），无重大开源发布；GitHub 上 whisper / kokoro / CosyVoice / Moshi / vllm-omni 等 14 个主流音频仓库 30 小时内无新 Release。六组必搜关键词（GPT-Live full-duplex / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）逐条执行，OpenAI 官方 Model Release Notes 最新条目停在 11-24 且与语音无关，Gemini 自定义音色为 11-24 曝光（超出窗口），24 小时内无头部厂商语音产品发布。因此本期不用旧论文充数，只做两件事：一是补录 11-21 公告批次中此前 11-22 至 11-29 各期均漏掉的 4 篇音频论文（标【补录】）；二是收录 24 小时内真实发生的开源动态——Sophon-Realtime 的 4B 微调开放与电话实时对话 Demo 上线。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.29040" target="_blank">【补录】跨语种语音情感识别：人类在跨语言上仍压过自监督模型，但一次高效微调就能追到母语听者水平——中/德/英韵律对比 + 语音情感日志化分析</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-11-21</span><span>👥 Tianqi Geng, Zhichen Han, Hui Feng, Jiahong Yuan, Korin Richmond, Yuanchao Li</span></div>
+      <div class="abstract">本文系统比较中文、德语、英语三种语言情感语音的韵律模式，用 ANOVA 与混合效应模型拆解跨语言、跨情感的音学差异，并在此基础上来量化「情感到底有多少是通用的、多少是语言特定的」。核心结论有三点：（1）人类听者在跨语种情感识别（SER）任务上仍明显优于自监督学习（SSL）模型，说明 SSL 表征里还缺一部分跨语言可迁移的情感线索；（2）但 SSL 模型只要做一次「高效微调」，跨语种 SER 就能大幅提升，达到与母语人类听者相当的水平——迁移能力本身是够的，缺的是适配；（3）文章还把语音情感日志化（Speech Emotion Diarization, SED）纳入模型 vs 人类的对比，进一步印证 SSL 在迁移学习场景下的有效性。作者由此强调通用韵律特征（强度、音高等）与语言特定因素之间的相互作用，并指出这些音学特征在情感加工中的潜在价值——意味着通过更精细的训练策略，跨语言情感识别还有继续往上走的空间。发表于《中国语音学报》第 24 辑。</div>
+      <div class="tags"><span class="tag">语音情感识别</span><span class="tag">SER</span><span class="tag">跨语种</span><span class="tag">韵律</span><span class="tag">自监督学习</span><span class="tag">SSL 微调</span><span class="tag">语音情感日志化</span><span class="tag">SED</span><span class="tag">中国语音学报</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.29040" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.28823" target="_blank">【补录】把「人类容易、机器难」反转过来做验证码：利用心理声学让正确答案偏离物理真实，音频验证码的机器通过率从 45–100% 压到 3%</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-11-21</span><span>👥 Mingjie Bao, Yu Dai, Guangke Chen, Guozhu Meng</span></div>
+      <div class="abstract">大型音频语言模型（LALM）已经把「按 ASR 短板设计」的传统音频验证码打穿了。本文提出反向能力验证（reverse-capability verification）：把「人类容易、机器难」这一关系相对于「物理真实」整体反过来——挑选那些人类稳定存在的感知局限会让「人类参考答案」与物理真值不一致、而机器分析反而更贴近物理真值的题目；由于验证器接受的是人类参考答案，机器越强、越能还原物理真值，反而越通不过，人机区分度因此被放大。作者用心理声学落地了两个人任务：分类型 HIPI 与计数型 YINGCHEN，以及二者的合取组合。在 7 个 LALM × 8 种攻击策略上，机器最高通过率分别为 19%、17%、3%，而 9 个既有方案是 45%–100%；对应的真人可用性实验中人类通过率为 78%、90%、76%，效率与满意度仍有竞争力。进一步分析显示先进 LALM 确实有向物理真值收敛的倾向，这恰好是这套机制起效的前提。</div>
+      <div class="tags"><span class="tag">音频验证码</span><span class="tag">音频安全</span><span class="tag">心理声学</span><span class="tag">音频大模型</span><span class="tag">LALM</span><span class="tag">人机区分</span><span class="tag">对抗攻击</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.28823" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.28902" target="_blank">【补录】StudioBench：让通用多模态大模型从零做完一支「有声有画」的片子——160 任务 / 8 类体裁 / 33 个原子工具，7 个模型全都没过「质检」这一关</a></h4>
+      <div class="meta"><span>📅 2026-11-21</span><span>👥 Xinglong Xu, Yuxia Zhu, Siyuan Li, Lixu Tian, Xiaofei Zhao, Yuxin Liu, Caijun Jia, Jintao Chen, Bihui Yu, Alden Cai, Asher Qin, Jingxuan Wei, Cheng Tan</span></div>
+      <div class="abstract">视频生成模型已经能出像样的短片，但一支完整的音视频作品需要跨多个阶段协调画面、声音与剪辑。现有基准要么只测单个生成器，要么把视频智能体限制在很窄的制作设定里，通用多模态大模型（MLLM）端到端做完整创作这件事一直没被认真测过。作者提出 StudioBench：160 个任务、覆盖 8 类视频体裁与 5 种任务类型，模型要在没有 shell 权限、没有工作流模板的前提下，用 33 个原子级生成/编辑/检查工具产出数分钟的成片。评测不只看成品，还把模型自发形成的工作流图重建出来，用于刻画制作行为、定位失败环节。七个 MLLM 上的结果是：显式需求几乎全部被满足（指令遵循接近饱和），但成片质量在画面清晰度与构图、物体结构、运动、口型同步上差异巨大；所有模型都会自发组织多阶段流水线，且质量更高的模型工作流反而更「挑」——单纯多调工具与质量几乎不相关。结论是：真正卡住生产级音视频创作的不是生成能力，而是缺少「检查—筛选—返工」这个质量闭环。</div>
+      <div class="tags"><span class="tag">音视频创作</span><span class="tag">Benchmark</span><span class="tag">Agentic MLLM</span><span class="tag">口型同步</span><span class="tag">工作流分析</span><span class="tag">视频生成</span><span class="tag">多模态智能体</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.28902" target="_blank">🔗 arXiv</a> <a href="https://github.com/openraiser/StudioBench" target="_blank">🔗 GitHub</a> <a href="https://openraiser.github.io/StudioBench/" target="_blank">🔗 项目页</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2611.28765" target="_blank">【补录】别再按文件切分了：同一首作品的其他演奏/改编版本混进训练集，能让符号音乐生成的测试 NLL 虚低最多 30%</a></h4>
+      <div class="meta"><span>📅 2026-11-21</span><span>👥 Kun Bai, Yinghan Wang, Canran Xiao, Jiachen Luo, Huy Phan, Yong Dai, Jiaqi Zhang, Yunwei Li, Lin Wang, Joshua Reiss, Björn W. Schuller</span></div>
+      <div class="abstract">符号音乐生成常用「续写 MIDI 后续音符」来做评测，但如果训练集里混进了测试作品的另一个演奏版本或改编版本，留出集损失会高估模型对「未见作品」的泛化能力。作者提出多视角对齐感知的同作品识别（Multi-View Alignment-Aware Same-Work Identification）：结合互补的音乐表征与共享段落的时间对齐，在保留无关素材、固定测试文件的前提下，把测试作品的其他版本从训练集里剔除。在 100 对人工核验过的高嵌入相似度受控样本上，用测试作品版本替换 3.29% 的训练窗口，平均每组 NLL 相对匹配的无关内容最多降低 30.16%——也就是这类「同曲不同版」泄漏足以让指标好看三成。方法在两个数据集、两个生成器上把测试损失拉到最接近「独立作品标签」参考线的水平；相比随机删掉同样数量的文件，它暴露的测试作品更少、保留的可用内容更多（钢琴演奏数据集上约保留 99% 的合规 token）。另一个把训练 token 与更新步数对齐的研究显示：在数据集标签下不再有测试作品暴露时，平均相对测试损失只比独立选取的参考高 2.15%。结论很明确：评测「未见作品泛化」时，应把同一作品的所有版本放进同一个 split。</div>
+      <div class="tags"><span class="tag">符号音乐生成</span><span class="tag">评测方法</span><span class="tag">数据泄漏</span><span class="tag">MIDI</span><span class="tag">同作品识别</span><span class="tag">泛化</span><span class="tag">ISMIR 系</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2611.28765" target="_blank">🔗 arXiv</a> <a href="https://kunbai05-nb.github.io/" target="_blank">🔗 项目页</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Sophon-Realtime 放出 4B 微调能力并上线「打电话」实时 Demo，同时打通 LiveKit / Pipecat 双协议（Apache-2.0 可商用）</h4>
+      <p>AI 降临派（Adventists AI）的开源全双工语音模型系列 Sophon-Realtime 在 11-29 / 11-30 连更三件事：① 11-29 开放 4B 模型微调——用 ms-swift 在单卡约 12GB 显存上把 Sophon-Realtime-4B 适配到自定人设或垂直领域，CPU 合并后复用同一套推理构建，4B 的 Tag LoRA 权重已发布；② 11-30 上线电话实时对话 Demo：美国号码 +1 650-547-4466，中英文可随时切换，每次通话随机分配角色，支持像真人一样被中途打断；③ 11-30 打通 LiveKit 与 Pipecat 两套实时框架，走 OpenAI Realtime 协议（函数调用）或 GPT-Live 协议（客户端委派）两条路径，新出 livekit-plugins-sophon，框架额外开销约 0.05 秒。模型侧指标保持不变：三个构建共享同一个 32B 大脑（Tag / Flash / E2E 只差「怎么说出来」），VoiceBench 82.8、Big Bench Audio 81.8% 为开源全双工第一，副语言理解 48.6 位列整体第一（高于 Gemini 3.8 Flash 46.9、Qwen3-Omni 44.6），Full-Duplex-Bench v1.0 轮次接管 97.3（32B）/96.3–98.6（4B），首音约 0.22 秒、单张 H100 支撑 40 并发，4B 版可跑在单张 24GB 消费级显卡或 16GB Mac 上，代码与权重均为 Apache-2.0。 <a href="https://github.com/adventists-ai/sophon-realtime" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-11-30') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
