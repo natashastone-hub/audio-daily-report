@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-01-pm",
+  "note": "时间窗口口径说明：arXiv Atom API（cat:eess.AS OR cat:cs.SD，提交时间倒序，max_results=50）本轮首级请求即成功，50 条全部解析，最新提交时间为 2026-11-29T18:47Z（2611.39970）。这批 11-27 深夜～11-29 的提交属于今天（12-01）08:00 CST 前后公告的批次——早报抓取时 API 最新还只到 11-27T18:28Z，因此本期 14 篇全部是「12-01 公告批次新增、与早报 17 篇零重叠」。严格按 6 小时窗口（08:00–14:00 CST）看，API 中确实没有更晚的新提交（arXiv 次批公告要到 UTC 20:00，即 12-02 04:00 CST）；HuggingFace Daily Papers 当日/趋势榜再次被 3D 重建、OCR、多模态基准占满，audio 标签零新增。新闻侧六组必搜关键词（OpenAI GPT-Live 全双工、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）逐条执行，命中内容最新为 GPT-Live-1.1（11-19）与 Gemini 自定义音色（11-24），均在窗口外；故本期「前沿动态」诚实标注下午时段无新增。"
+  ,
+  "papers": [
+    {
+      "title": "CaDiS：把预训练的双向扩散 TTS 改造成「因果流式」——首包延迟 286ms、RTF 0.31，同时把声音转换也做进同一个流式框架",
+      "url": "https://arxiv.org/abs/2611.38447",
+      "date": "2026-11-28",
+      "authors": "Baotong Tian, Ke Chen, Yunyun Wang, Haonan Chen 等",
+      "abstract": "扩散与流匹配模型把语音生成保真度推得很高，但双向注意力要求「整句生成完才能播」，加上迭代采样，延迟叠得更狠；所以绝大多数流式系统只能退回自回归生成器，扩散只用来做声学解码。作者反过来问：能不能让一个预训练好的离线扩散模型「一块一块」实时吐语音？答案是 CaDiS，一个基于因果扩散 Transformer 的 offline-to-streaming 框架，把架构与加速拆成三步：① 自回归扩散适配——用 block-causal 注意力微调双向模型，让每个块只依赖过去的语音；② 因果一致性蒸馏——把采样步数压到 4 步；③ 分布匹配精修——把教师级音质找回来。框架同时适配 TTS 与声音转换（VC）两个流式任务：TTS 侧设计了针对异步对齐文本的归一化位置编码；VC 侧用内容向量蒸馏 + 参考锚定的位置重编码解决音色一致性与伪影。在自然真人语音与表现力强的动漫音色上做客观+主观评测：TTS 模型在 A100 上做到 286ms 首包延迟、0.31 实时率，VC 模型在零前瞻（no look-ahead）条件下取得流式基线中最好的可懂度与感知质量，整体流式效率剖面也属最优一档。结论很直接：扩散语音生成器完全可以在流式场景站立，不必让位给 AR。",
+      "tags": ["TTS", "流式生成", "扩散模型", "因果注意力", "一致性蒸馏", "声音转换", "低延迟"],
+      "highlight": true,
+      "highlight_note": "「离线扩散 → 流式」这条路走通了，286ms 首包 + 0.31 RTF 已经落在可商用的语音助手区间；三步配方（block-causal 适配 / 4 步蒸馏 / 分布匹配精修）拆得干净，是最值得照抄的工程结构",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38447"},
+        {"label": "Audio Samples", "url": "https://cadis.pages.dev"}
+      ]
+    },
+    {
+      "title": "BeTraC：首个「跳过转写」的长对话临床音频摘要挑战赛——端到端直接产 SOAP 病历，自动指标在高分系统上才靠得住",
+      "url": "https://arxiv.org/abs/2611.39970",
+      "date": "2026-11-29",
+      "authors": "Jiyun Chun, Samuele Cornell, Syed-Amad Hussain, Leibny Paola Garcia Perera, Ahmed Hassoon, Markus Müller, Thomas Schaaf, Andrew Perrault",
+      "abstract": "开源的音频大语言模型在短音频上表现很好，但一遇到「长、多人、跨话题」的对话就塌：临床问诊就是最典型的场景——症状、病史、查体、评估、治疗方案散落在整段对话各处。在这个场景里，端到端直接生成 SOAP 病历的模型经常编造无依据的信息或漏掉关键细节，而「ASR + 摘要」的级联方案常被报告为更强。作者据此办了 Beyond Transcription Challenge（BeTraC）：参赛系统必须完全不借助中间转写，直接从长问诊音频产出 SOAP 病历。赛制分轻量级（单模型 ≤6B）与重量级（允许多模型、工具、Agent 架构，总参 ≤36B），主办方提供合成问诊音频 + SOAP 配对训练集 Synth-DoPaCo。官方排名用留出集上的 Open Medical Concept F1；赛后评测再用 LLM 评委评估忠实度、覆盖度、结构、简洁度，并测试到真实 OSCE 访谈录音上的泛化。结果显示合成到真实数据的迁移在两种指标下都很强；但对低分系统，自动指标与 LLM 评委出现明显分歧，暴露出自动指标的体系性盲区。",
+      "tags": ["音频理解", "长对话", "医疗", "基准/挑战赛", "端到端摘要", "评测方法", "SLT 2026"],
+      "highlight": true,
+      "highlight_note": "把「不转写直接出病历」立成公开赛道，并给出级联 vs 端到端的第一份系统性对照；「自动指标对低分系统失明」这个发现对所有做长音频摘要评测的团队都是警告",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.39970"}
+      ]
+    },
+    {
+      "title": "TF-MoE-USS：把时频 MoE 从语音分离扩到通用声音分离——8.42dB SDR 反超 SOTA，MAC 还少 84.8%",
+      "url": "https://arxiv.org/abs/2611.39830",
+      "date": "2026-11-29",
+      "authors": "Bohan Liu, Tianhua Li, Chenda Li, Wangyou Zhang, Yanmin Qian",
+      "abstract": "通用声音分离（USS）面对的声学多样性，要求模型在「容量」和「算力」之间找平衡。作者提出 TF-MoE-USS，两项互补改动：① 把 TF-MoE 从语音分离扩展到 USS，用沿时间轴与频率轴的负载均衡路由，在算力几乎不涨的情况下扩容量；② 提出事件监督的混合级路由——训练时用源事件标签引导专家选择，用混合级语义信息补足纯声学路由。两种路由都用 top-1 选专家，推理时不需要任何标签或提示。在 2000 小时源音频上训练后，TF-MoE-USS 达到 8.42 dB SDR，超过 SOTA 模型的同时乘加运算量少 84.8%。",
+      "tags": ["声音分离", "MoE", "时频路由", "事件监督", "高效推理", "USS"],
+      "highlight": true,
+      "highlight_note": "「容量涨、算力降」同时成立，靠的是把专家路由绑在时频轴 + 事件标签上；对做端侧或实时音源分离的团队是可立即复用的结构",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.39830"}
+      ]
+    },
+    {
+      "title": "SASPG：给 wav2vec2 / HuBERT 装「自收紧缩放门」——一次性联合剪枝+更新，5 倍压缩几乎无损，剪枝开销比 DPHuBERT 低 2056 倍",
+      "url": "https://arxiv.org/abs/2611.38714",
+      "date": "2026-11-28",
+      "authors": "Haoning Xu, Zhaoqing Li, Youjun Chen, Huimeng Wang 等",
+      "abstract": "作者提出一套可扩展的语音基座模型压缩方案，把「剪枝」与「参数更新」合并进同一个训练周期：极紧凑的稀疏感知自收紧缩放门（SASPG）每个只带一个可学习阈值，并做层级绑定；它们与未压缩模型联合学习，ASR 任务用 CTC 损失、任务无关剪枝用蒸馏损失驱动。节点级非结构化剪枝与通道级结构化剪枝分别对应「性能」与「硬件友好加速」两端。在 LibriSpeech-100hr / -960hr 与 SUPERB 上，SASPG 一致优于基于参数幅值的离线剪枝、粗粒度 NAS 与 DPHuBERT 式一体化剪枝：相对幅值剪枝的 wav2vec2.0-Base 与 HuBERT-Large，平均 ASR WER 分别最多降 51.98% 与 7.61% 绝对值（相对 76.32% / 46.04%）。节点级 SASPG 在 wav2vec2.0-Base 上实现统计无损的 5 倍压缩（80% 稀疏），HuBERT-Large 上 3.3 倍（70% 稀疏）；通道级最多再降 13.50% / 2.47% 绝对 WER，实测加速最高 1.62× / 1.87×。在四个模型 × SUPERB 十个子任务里分别有 9/8/9/8 项优于对比方法，而剪枝专属参数开销比 DPHuBERT 少 2056 倍。",
+      "tags": ["语音基座模型", "剪枝", "压缩", "wav2vec2", "HuBERT", "SUPERB", "高效推理", "TASLP"],
+      "highlight": true,
+      "highlight_note": "「无损 5 倍压缩 + 剪枝开销几乎为零」是少见的组合；对要在端侧跑 SSL 语音编码器的产品线，这套 gate 是可以直接替换现成剪枝流程的实用件",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38714"},
+        {"label": "GitHub", "url": "https://github.com/hanyxu/SASPG-pruning"}
+      ]
+    },
+    {
+      "title": "BrainPhone：不碰麦克风也能偷密码——消费级脑电头环只用 4 个前额电极，说出的数字识别率 87.85%、身份 90.89%",
+      "url": "https://arxiv.org/abs/2611.38468",
+      "date": "2026-11-28",
+      "authors": "Anuradha Mandal, Cagri Arisoy, Sonjoy Kumar Paul, Nitesh Saxena",
+      "abstract": "读脑电（EEG）的消费级脑机接口头环正在成为游戏、冥想、生产力场景的常见无线外设。一旦配对，它们会持续把原始神经数据流给应用，既没有运行时权限弹窗，也没有录制指示灯。作者提出 BrainPhone：一个端到端的被动神经窃听框架，恶意但无特权的应用仅凭这条流，就能还原佩戴者说出或听到的数字（PIN、验证码、账号），以及性别与身份，完全不需要任何音频。框架只依赖原始流，且对任意电极集合都成立：先用轻量语音事件检测器定位说话时刻，为每段构建带限表示，再用受限于大脑语言区上方电极的「传感拓扑感知」模型做分类。在商用 14 通道头环、20 名被试上评测：仅用 4 个前额电极，说出数字准确率 87.85%、听到数字 86.20%（随机水平 10%），同样信号还原性别的准确率 94.97%、身份 90.89%。检测器在未训练过的语句上，满电极集区分 1 秒语音窗与停顿达 88.6%（4 电极 84.6%），在无任何外部时间信息的分段录音里能召回 77% 的语句——也就是说攻击不需要知道秘密何时被说出。作者还发现，电极少的头环并不比科研级更安全，且这个泄露点位于「所有保护麦克风的机制之外」，并在操作系统与驱动层给出了对策。",
+      "tags": ["语音隐私", "侧信道攻击", "EEG", "BCI", "安全", "ACNS 2027"],
+      "highlight": true,
+      "highlight_note": "第一次证明「不用麦克风也能还原语音内容」在消费级硬件上可行，98% 级别的性别/身份泄露让「语音隐私」的威胁模型边界必须重画；做语音助手与可穿戴安全的人值得读",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38468"}
+      ]
+    },
+    {
+      "title": "MaRFlow：把流匹配的速度场拆成「乘性调制 + 加性修正」，只加 258 个参数就把语音增强的 PESQ 从 2.39 提到 2.62",
+      "url": "https://arxiv.org/abs/2611.39824",
+      "date": "2026-11-29",
+      "authors": "Adhiraj Banerjee",
+      "abstract": "条件流匹配（CFM）把语音增强建模成一个学出来的频谱速度场，通常由网络直接预测。作者提出 MaRFlow：在压缩的复频谱坐标里，把瞬时速度场分解为「依赖参考的复调制」+「加性修正」两部分，并给出两种变体——观测介导式（MaRFlow-O，调制固定的带噪观测）与递归式（MaRFlow-R，调制含前序加性更新的演化状态）。作者推导了 O 的正则化终端位移 oracle 与 R 的局部瞬时速度 oracle，两者都保持原始条件概率路径与无约束总体最优速度场，相比 FlowSE 仅多 258 个参数。在匹配训练、5 步 NFE 下：VoiceBank+DEMAND 上 O/R 达 2.62/17.85 与 2.59/17.84 PESQ-WB/SI-SDR(dB)，FlowSE 为 2.39/17.41；非混响 DNS 2020 上 O 达 1.97/14.00、R 达 2.00/14.11，FlowSE 为 1.70/12.64。局部监督让递归 SI-SDR 比只用聚合目标再涨 2.00 dB。诊断显示 O 以加性为主，R 则从早期乘性调制过渡到加性修正。混响压力测试还暴露出「预测感知质量」与「参考保真度」之间的背离。",
+      "tags": ["语音增强", "流匹配", "速度场分解", "FlowSE", "PESQ", "轻量改进"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.39824"}
+      ]
+    },
+    {
+      "title": "D-SKD：给双通道轻量增强模型加「动态仲裁」蒸馏，专治近距声源的空间歧义",
+      "url": "https://arxiv.org/abs/2611.38961",
+      "date": "2026-11-28",
+      "authors": "Yifei Yang, Zheng Wang, Yu Sun, Wentao Hua, Xiaobin Rong, Kai Chen, Jing Lu",
+      "abstract": "基于深度学习的多通道语音增强进展显著：轻量双通道模型在低复杂度下利用空间线索，能在边缘设备上超过单通道模型；但声源靠近时，由于空间依赖不受约束，性能会明显下降。作者提出动态空间感知知识蒸馏（D-SKD）：在蒸馏过程中引入动态仲裁机制，配一个空间不变的单通道教师，让双通道模型自适应调节对空间线索的依赖，且不需要显式的角度监督。在双通道 GTCRN 等模型上，D-SKD 稳定改善近距声源场景，同时不牺牲其他场景的质量；不增加推理开销，也不需要辅助输入，适合轻量部署。",
+      "tags": ["语音增强", "多通道", "知识蒸馏", "空间线索", "边缘部署", "Interspeech 2026"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38961"}
+      ]
+    },
+    {
+      "title": "RC-TF-SkiMNet：耳机「声音气泡」只要 0.13M 参数——用双半径对比损失把「偶尔漏抑/误抑」这类致命小概率错误压下去",
+      "url": "https://arxiv.org/abs/2611.38867",
+      "date": "2026-11-28",
+      "authors": "Shulin He, Tongtao Ling, Pengjie Shen, Yuxuan Ma, Yue Qiao, Fan Fan, Zhong-Qiu Wang",
+      "abstract": "多人交谈时，听者按距离选择说话人的能力有限。带「声音气泡」功能的新型耳机能保留用户指定空间半径内的语音、抑制半径外的语音，但这类系统算力开销大，还会误抑半径内语音或漏抑半径外语音；而偶发失败就足以打断对话连贯性，所以鲁棒性与平均提取性能同等重要。作者提出半径条件化 TF-SkiMNet（RC-TF-SkiMNet）：一个轻量因果深度网络，把空间特征与连续半径输入结合。为强化半径选择，训练时对同一混合给出两个半径设置，并设计对比损失——两个半径选中同一语音时输出应相近，否则应相异；该训练在运行时零算力开销。模型只需 0.13M 参数、1.05 GMACs/s；与同等算力的轻量基线相比，在真实录音上减少了低分案例，并提升了平均语音质量与半径外语音抑制。",
+      "tags": ["目标说话人提取", "声音气泡", "助听/耳机", "因果低延迟", "对比学习", "超轻量"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38867"}
+      ]
+    },
+    {
+      "title": "VoicePalette：把「整首歌的上下文」塞进歌手分离模型——逐行歌手归属 B-cubed F1 从 0.522 升到 0.555",
+      "url": "https://arxiv.org/abs/2611.38813",
+      "date": "2026-11-28",
+      "authors": "Allen Ng",
+      "abstract": "逐行歌手分离（line-level singer diarization）要给歌词的每一行指派演唱成员。已发表的最强流水线先用演唱适配的 ECAPA2 编码器把每行独立嵌入，再在歌曲层面推理（对行序做 sticky Viterbi，并关联同一团体的歌曲）。VoicePalette 把「歌曲上下文」搬进模型：在微调的 ReDimNet-M 编码器之上，输入取主唱与全人声 stem 的平均，用一个轻量注意力头（初始化时精确复现逐行声纹）在整首歌的语境下重新嵌入每一行，再从 k-means 候选里按自身目标函数选划分。整套只有一个编码器 + 一个头，按预注册在一次评测内（限定六次测试机会）完成。在 13 位训练中未见歌手的 168 首歌上，B-cubed F1 从 0.522 提升到 0.555（+0.033，95% CI [+0.022,+0.044]，p<0.001，六次机会校正后仍显著），准确率 54.2%→58.8%；在人工核验的留出歌曲上 F1 从 0.544 升到 0.601。与五个歌曲上下文头的集成持平 F1、准确率更高。ColorCoded-SD 与 IdolSongsJp 上的增益（+0.021、+0.015）在噪声范围内。作者还给出 13 组「打平或输掉」的消融，以及 oracle 分析：72.8% 的开发集行里正确划分就在候选中，但只被选中 63.9%；脱离歌手惯常音域的行仍是主要错误来源。",
+      "tags": ["歌手分离", "音乐信息检索", "说话人嵌入", "上下文建模", "预注册评测"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38813"},
+        {"label": "GitHub", "url": "https://github.com/nagiflow/voicepalette"}
+      ]
+    },
+    {
+      "title": "CORE-DSE：把 DOA 的「几个全局几何变量」灌进时频门控交叉注意力——方向性语音提取稳定超物理启发基线",
+      "url": "https://arxiv.org/abs/2611.38809",
+      "date": "2026-11-28",
+      "authors": "Yifei Yang, Wentao Hua, Jizhe Lu, Leyan Yang 等",
+      "abstract": "波达方向（DOA）是多通道方向性语音提取（DSE）的天然线索，但它只有几个全局几何变量，与稠密的时频声学表示粒度严重不匹配，限制了现有 DSE 方法。作者提出 CORE-DSE：一个「粗提取 + 精修」框架来解决这个表示粒度错配。粗提取器（CE）把时频门控交叉注意力（TF-GCA，对每个时频单元建模目标方向的相关性）与局部门控混合器（LGM）结合，产出方向感知的频谱与空间表示；精修器（FE）再抑制残余干扰、恢复目标语音细节。实验显示 CORE-DSE 一致优于物理启发式与通用 DOA 条件基线，算力开销仅微增；有效方向融合带来的增益大于单纯扩模型容量，且 CE 在不同增强骨干上都能提升性能。",
+      "tags": ["方向性语音提取", "DOA", "交叉注意力", "多通道", "ICASSP 2027 投稿"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38809"}
+      ]
+    },
+    {
+      "title": "Tartar：原始波形关键词唤醒上 FPGA 只要 4028 个 LUT——顺手指出「非 MAC 层」才是端侧成本大头",
+      "url": "https://arxiv.org/abs/2611.38733",
+      "date": "2026-11-28",
+      "authors": "Charalampos Bezaitis, Magnus Själander, Di Liu, Yaman Umuroglu",
+      "abstract": "关键词识别（KWS）是边缘设备上典型的常开负载。直接吃原始波形的端到端模型省掉了昂贵的预处理（曾被证明是瓶颈），但轻量部署仍需在精度与 MAC/非 MAC 两类成本间联合调参。作者提出 Tartar：一个「可调」的原始波形 KWS 模型，通过一组精心挑选的架构参数在精度与硬件成本间权衡。评测中发现非 MAC 层对硬件成本影响显著，于是提出一种无损压缩技术及其硬件实现，大幅降低非 MAC 成本。Tartar 在 Google Speech Commands v2 上达 95.93% 准确率，实现仅需 4028 LUT、8 DSP、16 BRAM；与最接近的竞争模型相比 LUT 少 7 倍、DSP 少 10 倍，精度仍有竞争力。",
+      "tags": ["关键词唤醒", "KWS", "原始波形", "FPGA", "TinyML", "量化", "端侧"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38733"}
+      ]
+    },
+    {
+      "title": "PI-CFG：用「扰动探针」让 DNN 现场生成 ANC 控制滤波器，换人换佩戴方式也能泛化",
+      "url": "https://arxiv.org/abs/2611.38537",
+      "date": "2026-11-28",
+      "authors": "Boxiang Wang, Zhengding Luo, Dongyuan Shi, Junwei Ji 等",
+      "abstract": "主动降噪（ANC）耳机面对的是噪声频谱不断变化、声学路径受声源方向/佩戴状态/个体耳道解剖影响的复杂环境。自适应 ANC 能跟踪这些变化，但需要迭代收敛；现有基于学习的固定滤波器方法只看参考信号，对声学路径变化不敏感，且被限制在预定义滤波器库或基底里。作者提出扰动信息控制滤波器生成（PI-CFG）：同时施加一个预先设计的控制滤波器及其扰动版本，在保持降噪的同时从参考与误差信号里捕获声学路径信息，再由 DNN 直接生成适应当前声学条件的控制滤波器，无需显式路径建模。在实测 Hearpiece 声学路径上，PI-CFG 在动态路径与噪声变化下优于代表性 ANC 基线，并能泛化到未见被试与 KEMAR 人工头；消融确认了扰动机制的作用。",
+      "tags": ["主动降噪", "ANC", "耳机", "控制滤波器", "个性化", "泛化"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38537"}
+      ]
+    },
+    {
+      "title": "NES 芯片音乐生成：三种表示同台对比——符号（MIDI / 合成机码）全面打赢音频，说明 SOTA 神经编解码器啃不动 chiptune",
+      "url": "https://arxiv.org/abs/2611.38394",
+      "date": "2026-11-28",
+      "authors": "Igor Mattos dos Santos Varejão, Felipe Ferreira Marra, João Carlos Santana Silveira, Lucas Nascimento Ferreira",
+      "abstract": "现代文本到音乐（T2M）模型能生成多种风格的音乐，但很少有工作探索电子游戏音乐。本文以任天堂 NES 为对象研究自回归 T2M，因为 NES 提供了一个标准化的游戏音乐空间——所有曲目都为四个合成器写作。NES 音乐有多种表示：音频信号、MIDI、合成机码（NLM）。作者因此提出三个共享架构的 Transformer：一个音频模型 + 两个符号模型（MIDI、NLM）。为支撑音频模型，先评估 EnCodec 与 DAC 作为 NES 音乐的神经编解码器：DAC 优于 EnCodec，但两者在 NES 音乐上都比在一般非 chiptune 音乐（MTG-Jamendo）上更差。用 DAC 作为音频模型的编解码器后，与 MusicGen 基线对比，三个模型全部超过基线，且符号模型优于音频模型——即使后者在 MTG-Jamendo 上预训练过。这提示 SOTA 神经编解码器在重建 chiptune 音乐上存在结构性困难。",
+      "tags": ["音乐生成", "文本到音乐", "神经编解码器", "chiptune", "MIDI", "符号生成"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38394"},
+        {"label": "Project", "url": "https://ivarejao.github.io/nes-music-gen/"}
+      ]
+    },
+    {
+      "title": "「和声对了还不够」：57 人盲听实验显示，给自动配和声加一条固定换和弦惩罚反而全面拉低主观评价",
+      "url": "https://arxiv.org/abs/2611.38263",
+      "date": "2026-11-27",
+      "authors": "Josef Pavlíček, Petra Pavlíčková, Irena Štrausová",
+      "abstract": "自动配和声能产出音乐上合理的和弦进行，但技术正确并不等于符合人的预期。本研究检验：在 HARMONIX 框架里显式引导「和声稳定性」是否真能提升感知质量。六段旋律各配三种和声：人工标注参考（HUMAN）、修正后的可解释旋律配和声器（BASELINE）、以及施加固定 0.15 换和弦惩罚的引导版（GUIDED）。在随机化浏览器听测中，57 名参与者评估自然度、旋律契合度、以及与自身对和声活动偏好的一致度，共获得 1026 份完整变体评价。结果：BASELINE 与 HUMAN 平均评分相近，而 GUIDED 在三个维度上一致更低——说明「按规则更稳定」并不等于「更好听」，约束式引导反而可能偏离人类意图。",
+      "tags": ["音乐生成", "自动配和声", "主观评测", "可解释生成", "人机对齐"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.38263"}
+      ]
+    }
+  ],
+  "news": []
+}
