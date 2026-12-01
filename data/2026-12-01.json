@@ -1,0 +1,230 @@
+{
+  "date": "2026-12-01",
+  "note": "时间窗口 2026-11-30 09:30 ~ 2026-12-01 09:34（CST）。arXiv Atom API 首轮与次轮请求均返回 HTTP 429（限流），第三次重试成功并取回 50 条提交时间倒序结果；同时用 rss.arxiv.org/rss/eess.AS 与 /rss/cs.SD 官方 RSS 交叉校验，两份来源合并去重共 52 条，最新提交时间一致停在 2026-11-27T18:28Z（2611.37874），即 11-30（周一）公告批次——12-01 的新批次要到 UTC 20:00 才发布，抓取时尚未到点。前一日两期日报（11-30 早报收录 2611.28xxx–29xxx 补录批、11-30 午报收录 2611.34920）与本期无重叠，故本期为该公告批次的首次完整收录，共 17 篇。HuggingFace Daily Papers 当日榜单（60 条）被视频生成与 Agent 类论文占满，音频方向仅 μ-Bench（已在 11-30 午报收录），无新增。新闻侧六组必搜关键词逐条执行：GPT-Live 相关最新为 GPT-Live-1.1（11-19）与 Advanced Voice Mode 停用预告，均超出窗口；Gemini 自定义音色为 11-24 曝光，同样超窗；窗口内真正的头部发布只有一件——字节 Seed 于 11-30 20:20 发布音频创作模型 Seed Audio 1.5（视频参考 + 分轨 + 6 分钟长生成），另收 Apple 扩展 Siri AI 新闻来源一条作为行业动态。",
+  "papers": [
+    {
+      "title": "编解码器「低清晰度进、高清晰度出」：让 codec 隐式学会带宽扩展，不用额外模块就把 TTS 保真度顶到 SOTA",
+      "url": "https://arxiv.org/abs/2611.36094",
+      "date": "2026-11-27",
+      "authors": "Thomas Merritt, Rasmus Dall, Felipe Espic, Vivian Hu, Felix Vaughan, Ger Carney, Marco Marchini, Erik Henriksson, Moritz Haller",
+      "abstract": "当前最强的语音合成系统大多是两个独立训练的部件：一个神经编解码器（codec），一个「给定文本预测 codec token」的类 LLM 模型。这套做法在低保真语音上很有效，但要产出高保真、高自然度的波形，就得把整个方案往高保真上扩。标准路径是把目标波形直接喂给 codec 训练，指望模型自己学出「既能重建得好、又能被下游模型预测」的离散码。作者反过来提了一个更省事的方案：训练时输入端只给低保真语音，输出端要求还原高保真语音——这就逼着 codec 在训练过程中隐式学会带宽扩展（BWE）这件事。实验表明，这个「输入低、输出高」的 codec 在语音合成任务上优于标准做法，并且在不引入任何额外 BWE 模块的前提下达到 SOTA 的带宽扩展效果。等于是把「上采样/补高频」这一步从工程管线里消掉，塞进了 codec 的表征学习里。",
+      "tags": ["TTS", "神经编解码器", "带宽扩展", "BWE", "高保真合成", "Codec-LLM", "语音表征"],
+      "highlight": true,
+      "highlight_note": "把 BWE 从独立模块变成 codec 训练目标的一部分——管线更短、指标更高，对做商用高采样率 TTS 的团队是可直接照抄的思路",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36094"}
+      ]
+    },
+    {
+      "title": "先说「在哪」再说「是什么」：标签对比引导（TCG）蒸馏把 VoxCPM2 的非语言发声实现率从 40.6% 拉到 50.5%，盲听 48% 更偏好新版",
+      "url": "https://arxiv.org/abs/2611.35660",
+      "date": "2026-11-27",
+      "authors": "Guoqiang Hu, Yizhou Peng, Changsong Liu, Yi-Wen Chao, Yuxi Wang, Yihao Wu, Mengjun Wu, Qianen Zhang, Chenyang Lyu, Eng Siong Chng",
+      "abstract": "行内发声标签（inline vocalization tag）同时规定了「声音该出现在哪」和「该是什么声音」。在 VoxCPM2 上，加标签能把非语言发声（NV，如笑声、咳嗽、叹气）的位置做到接近真实录音，但被要求的那一类声音实际出现率要低约 20 个百分点——也就是位置对了、类别没兑现。似然微调（likelihood fine-tuning）在 teacher forcing 下能强化模型对正确标签的偏好，可一旦进入采样生成，类别实现率几乎没改善。作者提出标签对比引导（TCG）：拿两段只在标签处不同的文本做预测对比，把「差异」蒸馏进 flow-matching 的训练目标，这样学生模型用普通解码就能继承这份对比信号，不需要推理期额外引导。结果：在 NV 感知识别器下类别实现率从 40.6% 升到 50.5%，在音频 LLM 评委下从 36.5% 升到 52.1%，代价是字符错误率与词错误率分别只涨 0.9 和 0.3 个点。盲听对比 NV 准确性时，十位听者在 48% 的判断里偏好蒸馏模型，仅 15% 偏好基线。",
+      "tags": ["TTS", "非语言发声", "NV", "VoxCPM2", "对比引导", "蒸馏", "Flow Matching", "副语言表达"],
+      "highlight": true,
+      "highlight_note": "点出了「位置对、类别不兑现」这个被忽略的失效模式，并用推理期零开销的对比蒸馏解决；附带 demo 页与盲听结论，可复现性强",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.35660"},
+        {"label": "Demo", "url": "https://coding-sharks.github.io/TCG-VoxCPM2-demo/"}
+      ]
+    },
+    {
+      "title": "WaveRVQ：把残差矢量量化从潜空间搬到波形域逐级重建，噪声场景 MOS 3.23→3.51，SpeechLM TTS 的 WER 从 15.1% 降到 10.8%",
+      "url": "https://arxiv.org/abs/2611.36921",
+      "date": "2026-11-27",
+      "authors": "Jin Sakuma, Takashi Maekaku, Keita Goto, Jinchuan Tian, Yusuke Shinohara, Shinji Watanabe",
+      "abstract": "残差矢量量化（RVQ）是神经编解码器提升量化精度的常用手段，但它一直在潜空间里做多级残差。作者提出 WaveRVQ：把残差的计算搬到波形域递归重建——每一轮把「输入波形与当前重建波形」的残差送进编码器、量化器、解码器，最终波形由各轮输出相加得到。由于每一轮都直接在波形上优化重建目标，WaveRVQ 的重建精度优于常规 RVQ。实验显示在大多数评测指标上都有提升：在含噪条件下的「联合语音编码 + 增强」任务里，平均意见分（MOS）从 RVQ 的 3.23 升到 3.51；在基于语音语言模型（SpeechLM）的文本到语音合成中，词错误率从 15.1% 降到 10.8%——说明重建得更准的离散码，下游生成也更好预测。",
+      "tags": ["神经音频编码", "RVQ", "波形域量化", "语音增强", "SpeechLM", "TTS", "MOS"],
+      "highlight": true,
+      "highlight_note": "RVQ 十几年都在潜空间做，这篇把残差搬回波形域，一次性在编码、增强、TTS 三个下游任务上都涨点，是 codec 设计范式级的改动",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36921"}
+      ]
+    },
+    {
+      "title": "Crossfeed：零外部数据、零教师模型——统一音频模型自己造数据自己练，理解 / 评判 / 生成三项一起涨",
+      "url": "https://arxiv.org/abs/2611.36734",
+      "date": "2026-11-27",
+      "authors": "Yu-Xiang Lin, Hung-yi Lee",
+      "abstract": "近期的后训练方法在提升大型音频语言模型的「理解」能力上做了不少探索，但普遍依赖真实音频语料或外部模型（音频合成器、教师、评委）。而统一音频模型本身既能生成文本又能生成音频，这就引出一个自然的问题：它能不能自己造训练数据、再用来提升自己？作者提出 Crossfeed——一个不依赖任何外部数据、也不需要教师模型的后训练框架。模型从自己生成的描述、转写文本和对话脚本出发，合成非语音音效与语音；再基于自己的输出构造带标注数据和偏好对，从而在理解、评判、生成三类能力上同时自我提升。作者还发现一个细节：自合并（self-merging，即每次微调只保留一半更新量）能让各项能力的提升更均衡、更一致。在 UNISON 与 Audex-2B 上，Crossfeed 在大多数覆盖理解、评判、生成的基准上都拿到了提升。",
+      "tags": ["统一音频模型", "自训练", "后训练", "偏好对", "音频 LLM", "自合并", "零外部数据"],
+      "highlight": true,
+      "highlight_note": "把「自举」推到极致：连教师和评委都用自己的输出，且三项能力同涨而非此消彼长；self-merging 的发现对小团队做音频模型后训练很实用",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36734"}
+      ]
+    },
+    {
+      "title": "潜空间 MixIT：不用文本提示、不用干净单源，直接从混合音频学出「语义化源嵌入」，顺带提出 FUSS 检索基准",
+      "url": "https://arxiv.org/abs/2611.37874",
+      "date": "2026-11-27",
+      "authors": "Dimitrios Bralios, Henry Li, Robin Scheibler, Arnaud Doucet, John R. Hershey",
+      "abstract": "基于混合不变训练（MixIT）的无监督音源分离可以在无标注混合音频上训练，但缺少语义锚定，而且容易出现「过度分离」。反方向的文本条件分离语义控制很强，代价是需要有监督的单源音频-文本对，且推理时必须人工写提示。作者提出 latent MixIT：一个免提示、混合监督的框架，直接从音频混合里学「源特定」的语义嵌入。做法是把标准波形域 MixIT 目标扩展到预训练音频嵌入空间，因此不需要任何孤立源信号就能学到潜空间的源表征。与音频域分离目标联合使用时，latent MixIT 能抑制过度分离，并在多种架构上都改善分离效果。作者还提出 FUSS Retrieval Benchmark，用于「源感知」的零样本文本-音频检索，结果显示学到的源嵌入在单次前向的情况下表现很强，大幅缩小了与「用真实源得到的 oracle 嵌入」的差距，并在低能量源上明显超过无监督嵌入。",
+      "tags": ["音源分离", "MixIT", "无监督学习", "语义嵌入", "零样本检索", "CLAP", "FUSS"],
+      "highlight": true,
+      "highlight_note": "把 MixIT 的目标函数挪进预训练音频嵌入空间，一次解决「无监督没语义」和「文本条件要标注」两头的痛点；作者阵容（DeepMind / Hershey）也说明这条线在被认真推",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37874"}
+      ]
+    },
+    {
+      "title": "日语 TTS 的「写法远超说法」鸿沟：247k 小时播客对比量化词汇差，139k 小时 ruby 引导合成数据把生僻读音准确率从 52.9% 拉到 92.3%",
+      "url": "https://arxiv.org/abs/2611.37197",
+      "date": "2026-11-27",
+      "authors": "Hikaru Asano, Yotaro Kubo, So Kuroki",
+      "abstract": "TTS 模型从「带转写的语音」里学发音，但实际要读的是「书面文本」，而后者的词汇在语音里往往很罕见。这个鸿沟在日语上尤其严重：大量书面汉字词几乎不出现在口语里，光看字形很难读对。作者先量化这个鸿沟——把 247k 小时的播客转写与书面文本做对比，发现在同等规模下书面文本里的不同汉字词数量接近两倍；含汉字的书面句子里有 9.4% 包含「在播客中出现不到十次」的词。小规模预实验显示，难读音需要「每个词数百次曝光」才能学会。于是作者构建 HardToRead（HTR）数据集：139k 小时、5900 万条已验证语句，覆盖 126k 个「语音罕见、书面高频」且被基座模型读错的词-读音对，由给定读音的 ruby 引导教师模型合成。在以转写词频分层的 15,150 句发音基准 SpeechFreq-Yomi 上，把 HTR 加入播客微调后，目标句的纯文本 TTS 准确率从 52.9% 升到 92.3%，并且在「转写中完全没出现过的词」上追平了 ruby 引导教师。",
+      "tags": ["TTS", "日语", "发音控制", "ruby", "合成数据", "数据规模", "词汇鸿沟"],
+      "highlight": true,
+      "highlight_note": "少见地把「TTS 读不准」归因到语料分布本身，并用 139k 小时合成数据给出可量化的解法；对中文多音字、专有名词读音问题几乎可以平移",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37197"}
+      ]
+    },
+    {
+      "title": "SongSculpt：先把「编曲计划」结构化再生成——把自由提示拆成全局属性 + 分段计划的歌曲生成框架",
+      "url": "https://arxiv.org/abs/2611.37668",
+      "date": "2026-11-27",
+      "authors": "Fan Wang, Yutang Feng, Shun Lei, Jiatao Chen, Mingyu Zhao, Dapeng Wu, Zijian Lin, Jinchao Zhang, Zhiyong Wu",
+      "abstract": "LLM 的进步显著提升了长音频歌曲生成，但现有系统大多采用「提示条件」范式：不同时间粒度上的异质音乐控制信号，全都被纠缠在一段自由文本里。即使近期工作通过时间提示或段落提示改善了可控性，用户意图仍是非结构化描述，生成前难以显式组织、检查和修改细粒度音乐决策。作者提出 SongSculpt：先把用户指令转成一个结构化时间计划（Structured Temporal Plan），把控制信号解耦为「全局属性」与「随时间演化的分段计划」，再让这个计划通过分段计划落地、音轨因子化实现、边界感知过渡建模三处机制联合注入自回归生成；并用 SAMP-DPO 做与层级规划结构对齐的分段感知多粒度偏好优化。客观评测与人类偏好研究都显示 SongSculpt 稳定优于现有开源歌曲生成模型。作者认为，把「音乐规划」与「音乐实现」显式分开，是细粒度可控生成更有效的条件范式。",
+      "tags": ["歌曲生成", "可控生成", "结构化规划", "自回归", "DPO", "长音频"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37668"}
+      ]
+    },
+    {
+      "title": "MusicSTAR：一条长 caption 就够——结构感知的时间注意力路由，治「段落条件串味」",
+      "url": "https://arxiv.org/abs/2611.37719",
+      "date": "2026-11-27",
+      "authors": "Fan Wang, Yutang Feng, Jiatao Chen, Shun Lei, Jiehui Luo, Mingyu Zhao, Dapeng Wu, Zijian Lin, Jinchao Zhang, Zhiyong Wu",
+      "abstract": "可控歌曲生成不只是要指定整体特征，还要指定这些特征如何随时间演化。一条长 caption 天然可以表达这种演化——把全局特征和有序的分段描述组织成一份结构化的时间规格。但这种描述本身并不能保证可靠的时间控制：自回归生成过程中，模型可能读到属于其他段落的条件，造成「时间条件错路由」。作者据此提出 MusicSTAR：把段落级条件因子化，动态把注意力路由到相关段落，同时保留对声学历史的访问；并用一个时间调度器自适应控制相邻条件之间的切换，不需要显式时间戳或时长。此外引入从局部到全局的偏好优化，先从段落级可控性推进到整曲音乐性。实验显示 MusicSTAR 在保持整体歌曲质量的同时，大幅提升细粒度时间指令遵循——说明有效的时间控制不仅取决于「指定了什么」，还取决于生成时「怎么访问这些信息」。",
+      "tags": ["歌曲生成", "长 caption", "注意力路由", "时间控制", "偏好优化", "自回归"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37719"}
+      ]
+    },
+    {
+      "title": "TAPD：把可控 TTS 当「在线」声学教师——用块级信用分配把语音 LLM 的情绪扁平、语速漂移、响度失控逐段纠回来",
+      "url": "https://arxiv.org/abs/2611.36091",
+      "date": "2026-11-27",
+      "authors": "Tianyu Peng, Yingzhuo Deng, Jiajun Zhang",
+      "abstract": "TTS 合成语音已经成为微调语音语言模型的常见监督来源。但这种「TTS 合成 SFT」只把 TTS 当成离线教师，对学生模型的在线生成不给任何反馈，于是学生在自己采样时产生的声学错误——情绪被抹平、语速不稳、响度不合适——得不到纠正。作者提出 TAPD：一个 TTS 引导的声学策略蒸馏框架，把冻结的可控 TTS 当作轻量声学教师，对语音 LLM（学生）做后训练。每次学生 rollout 之后，TAPD 在每个音频块边界评估累计语音前缀，把「新追加块」对应的尾部区域 teacher-forcing NLL 作为局部化反馈；这份反馈再映射到学生的音频 token 策略上，既不需要共享分词器、输出空间，也不需要教师 logits——因此可以做异构声学蒸馏。在多个副语言维度、两种 TTS 教师设置下，TAPD 都取得最好的学生侧平均指令遵循率，分别比匹配的 TTS 合成 SFT 高 5.53 和 5.06 个百分点。分数验证与消融进一步确认了 TTS 声学反馈、块级信用分配与选择性蒸馏三者的作用。",
+      "tags": ["语音LLM", "TTS", "知识蒸馏", "副语言", "指令遵循", "信用分配", "后训练"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36091"}
+      ]
+    },
+    {
+      "title": "Parakeet TDT 0.6B 的生产级推理引擎：每秒转写 50,058 秒音频，14 倍于 TensorRT 基线，单 GPU 能耗降 8.9 倍",
+      "url": "https://arxiv.org/abs/2611.36848",
+      "date": "2026-11-27",
+      "authors": "Aditya Chatterjee, Sanjay Singh Chauhan, Prabhsimran Singh, Arushi Dhingra, Mayank Jain, Rahul Mittal",
+      "abstract": "Token-and-duration transducer（TDT）模型能做出准确的语音转写，但要把「模型层面的效率」变成「GPU 服务层面的吞吐」，需要针对编码与解码的不同需求做执行策略。作者给出 Parakeet TDT 0.6B 在单张 NVIDIA H100 上的优化推理引擎：按阶段特化——编码侧用行打包的 FP8，加上形状特化的算子融合；解码侧用常驻 megakernel，避免每步 kernel 启动与主机同步；同时把前端处理与编码重叠，并引入「精度门控的帧合并」配合序列长度还原与选择性剪枝，全程不需要端到端微调。在 batch = 1024 条语句下，该引擎每秒可转写 50,058 秒音频，是所评测 TensorRT 基线的 14 倍吞吐，且平均词错误率更低、每音频秒的 GPU 能耗降低 8.9 倍。",
+      "tags": ["ASR", "TDT", "推理加速", "FP8", "megakernel", "GPU 服务", "能效"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36848"}
+      ]
+    },
+    {
+      "title": "E2E-SD：首个无聚类的端到端 spoof diarization——PartialSpoof 上 JER 16.01%，未知攻击场景从 36.78% 压到 22.33%",
+      "url": "https://arxiv.org/abs/2611.37187",
+      "date": "2026-11-27",
+      "authors": "Bongsu Jung, Donghee Kim, Wooil Kim",
+      "abstract": "Spoof diarization 要做的是：在「部分伪造」的语音里，同时定位被伪造的片段，并判断每段是被哪种伪造手法生成的。现有方法是「定位」和「聚类」分离的模块化管线，这种分离会带来训练-推理不一致，而且推理时聚类还得用真实的伪造类别数。作者提出 E2E-SD，据其所知是首个无聚类的端到端 spoof diarization 框架，把任务重构成「变基数的时间集合预测」：用编码器-解码器 attractor 配合匈牙利匹配训练，联合学习定位与类别指派，从而不需要后处理聚类，也不需要 oracle 类别数。框架通过 LSTM 解码器动态生成类别专属 attractor，并用 attractor 存在概率估计当前活跃的伪造类别数量。在 PartialSpoof 基准上，三次运行平均的 spoof JER 为 16.01±0.95%，比此前最好结果（24.38%）低 34.3%，类别数估计准确率 88.4%。增益最大的是未知攻击：JER 从 36.78% 降到 22.33%（相对提升 39.3%），说明端到端优化 + 动态 attractor 比模块化聚类管线更具备攻击无关的泛化能力。代码已开源。",
+      "tags": ["反欺骗", "Spoof Diarization", "端到端", "集合预测", "匈牙利匹配", "PartialSpoof", "语音安全"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37187"},
+        {"label": "GitHub", "url": "https://github.com/Bongsujung/E2E-SD"}
+      ]
+    },
+    {
+      "title": "「同一个人，但不是人」：两位在职法务声纹鉴定人面对现代克隆语音——ElevenLabs 全合成 4 条里 2 条拿到了与真人重叠的似然比",
+      "url": "https://arxiv.org/abs/2611.37073",
+      "date": "2026-11-27",
+      "authors": "Kamil Malinka, Anton Firc, Milan Šalko, Martin Perešini, Vojtěch Staněk",
+      "abstract": "合成语音已经能逼真到「一段克隆录音可以被当作此人说过话的证据」提交法庭。当这一主张被质疑时，法务声纹鉴定人的做法是把涉案录音与真实参考录音比对，给出「同一说话人 vs 不同说话人」两个命题的似然比（LR）——但 LR 本身并不检验「这段语音是人还是合成」。作者用两位在职法务声纹鉴定人来测这个缺口：两人完成协议对齐的英语与捷克语听辨任务，其中鉴定人 A 还对捷克语集做了一套案卷式完整工作流。每条录音包含四句话，可能是真实、完全合成，或只有一句合成的部分合成。结果：对 YourTTS 的全合成句子，英语识别率 94%、捷克语 84%；对 ElevenLabs v1 则只有 65% 和 63%。两种语言下降幅度相近，说明「第二语言更难」不足以解释。在案卷式工作流里，四条 ElevenLabs 全合成录音中有两条拿到的 LR 与四条真实录音的 LR 区间重叠，最终结论里也没有被标记为合成；四条部分合成里也有三条未被标记。也就是说，即便鉴定人明确考虑了合成可能性，合成语音依然可能获得「同一说话人」的支持。作者结论很明确：深度伪造检测器的分数只有在「针对案件代表性条件做过验证与校准」之后，才应该进入法务意见；否则录音来源应保持「无法确定」。",
+      "tags": ["语音取证", "深度伪造", "似然比", "ElevenLabs", "YourTTS", "司法证据", "语音安全"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37073"}
+      ]
+    },
+    {
+      "title": "GenAV-1.5M：154 万条野外音视频片段 + 182 类声源，视频转音频 FAD 从 13.85 降到 7.88",
+      "url": "https://arxiv.org/abs/2611.36699",
+      "date": "2026-11-27",
+      "authors": "Saksham Singh Kushwaha, Preet Mukeshkumar Sojitra, Ahnaf Adib, Weiguo Pian, Harsh Singh, Zijun Cui, Jia Li, Sarthak Kumar Maharana, Lujing Xie, Shijian Deng, Kai Wang, Latifur Khan",
+      "abstract": "音视频生成近期进展亮眼，但大规模、高质量、且音视频对应关系可靠的训练数据依然稀缺且大多不可获取。作者提出 GenAV-1.5M：154 万条野外音视频片段、覆盖 182 个声源类别，并配有丰富的联合 caption。规模化构建这类数据的难点在于：能听见的事件未必有可见声源，而语音与音乐又会掩盖有意义的音视频对应。作者因此设计了一条可扩展、低成本的流水线，组合「零样本单模态过滤 + 选择性音频抑制 + 用开源模型做联合音视频对应校验」。在视频转音频、音频转视频、联合音视频生成三类任务上评测：用该数据训练的模型在 GenAV-Test 上把视频转音频的 Fréchet 音频距离从 13.85 降到 7.88，音频转视频与联合生成的 Fréchet 视频距离分别从 251.08 降到 50.11、从 114.10 降到 70.52。外部基准与人类评测同样验证了数据的价值，作者表示会公开数据集与构建管线。",
+      "tags": ["音视频生成", "数据集", "数据清洗", "FAD", "FVD", "视频转音频", "开源数据"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36699"}
+      ]
+    },
+    {
+      "title": "SANA-Video 2.5：16B 音视频联合生成，单张 GB200 上 4 步出 5 秒 768p 带声视频只用 2.9 秒",
+      "url": "https://arxiv.org/abs/2611.37711",
+      "date": "2026-11-27",
+      "authors": "Junsong Chen, Shuchen Xue, Yitong Li, Jincheng Yu, Haopeng Li, Haozhe Liu, Jingyu Xin, Daquan Zhou, Ping Luo, Song Han, Enze Xie",
+      "abstract": "作者提出 SANA-Video 2.5：一个 16B 模型，能在单张 GPU 上几秒内生成 5–15 秒、768p、音画同步的视频。线性注意力在任意长度下都保持固定大小的状态，适合长时序生成，因此他们把 SANA-Video 2.0 的混合线性注意力骨干扩到 16B 参数与带声 15 秒片段。三个核心设计：（1）并行音频流——2B 音频流通过时间对齐的交叉注意力与 14B 混合视频模型的每一层交换信息；（2）分阶段预训练——先在冻结、已做 LoRA 适配的视频权重旁边把音频「带起来」，再让 16B 参数联合训练；（3）跨潜空间少步蒸馏——4 步与 8 步学生模型在 33B MiniMax-H3 自己的潜空间里向它学习，并通过学习到的适配器做 Gauss-Newton 回拉，把教师更新的实际余弦相似度从 0.33 提到 0.88。在单张 GB200 上，4 步学生生成 5 秒 768p 带声片段只需 2.9 秒，比 50 步教师快约 45 倍、比少步 H3 模型快 6–7 倍，HPSv3 分数还更高；8 步学生生成 15 秒片段 14.7 秒（快于 8 步蒸馏版 LTX-2.5 的 20.8 秒），配合 Sol-Engine、MXFP8 与微型 VAE 解码器可压到 9.0 秒。用只读参考银行微调后，模型还能按多张参考图、片段与声音生成视频与声音，每个素材绑定到提示里的一个主体。",
+      "tags": ["音视频生成", "线性注意力", "少步蒸馏", "扩散模型", "MiniMax-H3", "推理加速"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.37711"}
+      ]
+    },
+    {
+      "title": "合成语音最容易被抓的破绽是擦音：11 个 TTS 系统横向对比，擦音可分性 AUC 0.95 全面领先",
+      "url": "https://arxiv.org/abs/2611.36516",
+      "date": "2026-11-27",
+      "authors": "Sriyugesh Bhyravajjula, Ayushi Pandey, Kevin Tang",
+      "abstract": "TTS 质量通常只在整句层面评估，这无法定位「合成语音究竟在人声的哪一处偏离」。早期针对单一说话人和较老系统的研究指向擦音，本文检验这个结论能否泛化。作者把真人语音与 11 个 TTS 系统（其中 3 个做音色克隆）在两个语料（VCTK 30 位说话人、LJSpeech）与五个音素类（擦音、塞音、塞擦音、鼻音、近音）上做对比，用成对统计与「每说话人每系统一个分类器」来量化差异。六个声学特征（五个频谱/能量特征 + 时长）在擦音上给出平均 AUC 0.95，塞擦音 0.85、塞音 0.83、近音 0.76、鼻音 0.71；擦音在每种上下文与清浊类别里都领先，16 个系统配置里 15 个领先；这一优势在三个音色克隆系统（0.95）与去掉 RMS 幅度（0.94）后依然成立。换用类别中立的特征（LFCC）可提升其他类的可分性，擦音仍第一（0.98，其他 0.92–0.96）；用 MFCC 时擦音与鼻音并列（0.91 与 0.88）。擦音线索对未见说话人的泛化也优于其他类（0.86，其他 0.55–0.77）。但线索不跨语料迁移：阻塞音分类器在另一语料上低于随机，响音分类器仅达随机水平。结论：擦音是类特定与 LFCC 表征下最具判别力的辅音类，但线索必须在目标域上重新学习。",
+      "tags": ["TTS 评测", "音素级分析", "擦音", "音色克隆", "伪造检测", "声学特征"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36516"}
+      ]
+    },
+    {
+      "title": "Whisper + LoRA 的端侧领域自适应：把云端级识别精度搬到离线边缘设备上",
+      "url": "https://arxiv.org/abs/2611.36405",
+      "date": "2026-11-27",
+      "authors": "Dionysios Koulouris, Ilias Maglogiannis",
+      "abstract": "移动端语音识别一直有两难：要么依赖复杂昂贵的云端领域定制基础设施，要么部署通用端侧模型、但领域适配很差。边缘设备算力的演进为填平这个差距提供了新空间。作者提出一条面向离线端侧推理的基座语音模型领域微调流水线：具体做法是对 Whisper 架构应用低秩适配（LoRA），把优化后的模型部署到便携、资源受限的硬件上，并用真实音频数据评测。为验证方法稳健性，作者使用了跨多个领域、语言与音质的数据集。结果显示，端侧适配相比基线模型显著提升了识别准确率。作者强调其价值主要体现在高风险边缘场景：严格的数据隐私、离线可用、更低的运营成本，以及用普通商用设备就能实现的便携性。",
+      "tags": ["ASR", "Whisper", "LoRA", "端侧推理", "领域自适应", "隐私"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.36405"}
+      ]
+    },
+    {
+      "title": "基于概念的对抗音频：只拿公开 CLAP 权重、零查询就能跨系统迁移，还能扛过 MP3 压缩与户外放音重录",
+      "url": "https://arxiv.org/abs/2611.35515",
+      "date": "2026-11-27",
+      "authors": "Rasmus Torp, Manzi Fabrice Niyigaba, Adam Breuer",
+      "abstract": "本文提出「无查询」攻击：利用各家音频 AI 共同的 CLAP 依赖，在不访问也不查询目标模型的情况下操纵它们。公开的对比语言-音频预训练（CLAP）模型被广泛复用为输入音频编码器，横跨音频分类、生成、检索、描述与问答等彼此独立的系统。作者研究的威胁模型是：攻击者只对公开 CLAP checkpoint 有白盒访问，对目标模型既无访问也无查询，且不知道它的任务、架构、参数与训练数据。两类攻击都完全离线针对公开 checkpoint 优化：第一类是常规攻击，用集成 PGD 对波形加小范数扰动改变 CLAP 输出，再测向未见下游系统的迁移；第二类是首个「基于概念的对抗音频」攻击——生成的替换音频与原音保持在同一语义概念内（例如稍有不同的枪声、稍有不同的猫叫），却会被 CLAP 错误编码。实验显示两类攻击都能迁移到下游，其中概念攻击甚至能迁移到「不共享任何公开 CLAP checkpoint 参数」的外围 CLAP 系依赖系统。这些攻击在下采样、低通滤波、MP3 压缩，以及用廉价消费级音箱/麦克风在好莱坞录音区户外强环境噪声下放音重录之后依然有效。",
+      "tags": ["对抗攻击", "CLAP", "音频安全", "无查询攻击", "迁移性", "鲁棒性"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2611.35515"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "字节 Seed 发布音频创作模型 Seed Audio 1.5：首次支持视频参考，人声/音效/环境声可独立分轨，单次生成从 2 分钟拉到 6 分钟，30 多语种视频翻配已上线即梦 / 剪映",
+      "url": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+      "summary": "11-30 20:20，字节 Seed 正式发布新一代音频创作模型 Seed Audio 1.5，主打把音频生成从「创作玩具」推进到「专业生产」。三项关键升级：① 全模态参考——在原先文本 / 音频 / 图片输入基础上首次支持视频参考，模型能看懂画面再决定声音，并支持 30 多个语种的视频翻配（配音跟随画面走）；② 音频分轨——可独立输出人声、音效、环境声等分轨，后期能单轨调整而不是混在一条轨道里；③ 时长与时间戳——单次生成从约 2 分钟提升到 6 分钟，最多支持 6 个声音参考，时间戳控制扩展到全部音频要素。官方评测显示纯人声分轨可用率超过 96%，各时间戳控制任务可用率均超过 85%。产品侧已接入即梦、剪映，API 本周上线火山引擎。对音频工具链的意义在于：它首次把「画面参考 + 可分离分轨 + 长时长」三件事同时做进一个模型，直接对齐影视 / 广告 / 有声书 / 播客的真实后期流程。"
+    },
+    {
+      "title": "Apple 与 AP / BBC / CNN / 卫报 / 华盛顿邮报等建立商业合作，把新闻内容接进 Siri AI 回答并附来源链接",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "summary": "11-30 22:34，Apple 宣布与 Associated Press、BBC、CNN、The Guardian、The Washington Post 等多家新闻机构达成商业合作，把选定出版机构的历史与实时报道整合进 Siri AI 的通用知识回答中，回答会附带所引用来源的链接，用户可点入出版方平台深入阅读。随着 Siri AI 向全球用户推出，Apple 还将与更多全球与地区出版机构合作提供本地化新闻内容。对语音助手赛道而言，这是「语音入口 + 内容授权」模式的一次正式落地：语音助手的竞争点从模型能力扩展到内容供给与版权分成结构。"
+    }
+  ]
+}
