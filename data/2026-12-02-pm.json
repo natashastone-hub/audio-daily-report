@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-02-pm",
+  "note": "本期为「无新增」的诚实版：数据窗口 2026-12-02 09:30–14:00 CST，窗口内确实没有任何新的语音/音频内容上线。<br><br><b>① arXiv 侧</b>：Atom API（cat:eess.AS OR cat:cs.SD）本机仍返回 403（首级 max_results=50 与次极 25 均失败，curl 直连、换 UA 亦被拒），改用官方 RSS（rss.arxiv.org/rss/eess.AS、rss/cs.SD，本轮 lastBuildDate 2026-12-02 05:00 UTC）与 arxiv.org 列表页双向核验：eess.AS 最新公告批次仍是 <b>Tue, 1 Dec 2026（13 篇）</b>，cs.SD 最新批次同样是 <b>Tue, 1 Dec 2026（22 篇）</b>，两个 RSS 均在本轮返回 0 条 item——即 12-01 那批公告（CST 12-02 04:00–05:00 上线）已在今早版本中收录完毕，arXiv 下一批公告要等到 UTC 20:00（CST 12-03 04:00–05:00）。所以窗口内论文新增 = 0，不做任何重复收录。<br><br><b>② HuggingFace Daily Papers</b>：当日榜单 34 篇，仍由视频生成、世界模型、Agent、3D/高斯泼溅、代码评审占据，audio/speech/voice 标签零命中；text-to-speech 趋势模型榜也全部是 11-19 之前创建的仓库（最新 Ekam/Libra-TTS 2026-11-19），今日无新模型。<br><br><b>③ 新闻侧</b>：六组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）逐条独立执行，命中内容最新仍是 <b>Qwen-Audio-3.1-Live（11-30 发布）</b>与 <b>Seed TTS 3.0（12-01 发布，今早已收录）</b>，其余为 GPT-Live（7-08）、Gemini 自定义音色（11-24）、StepAudio 3（更早）等历史条目，全部落在 6 小时窗口外。<br><br><b>结论</b>：下午时段暂无新内容。今天真正的信息密度都在早上那一版（11 篇论文 + Seed TTS 3.0），值得回看。",
+  "papers": [],
+  "news": []
+}
