@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-03</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-03</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月3日 (周四) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">13</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">7</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期时间窗口：2026-12-02 09:30 — 2026-12-03 09:34（Asia/Shanghai）。arXiv 侧本批共 25 篇（eess.AS / cs.SD，提交时间集中在 12 月 1 日，于 12 月 3 日凌晨公布），已与昨日报告逐条去重，无重复收录；截至抓取时刻 arXiv 尚无 12 月 2 日提交的新条目，故本期无「当天提交」论文。HuggingFace Daily Papers 当日 87 条中无音频方向新论文（集中在视觉、Agent 与 3D），故本期该来源为空，不做旧内容填充。新闻侧：Gemini 4 Live / Live Translate 为本期头条（24 小时内）；Seed TTS 3.0 为 12 月 1 日发布、昨日早报仅收录 1 条新闻导致遗漏，本期按补录规则收录并标注。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01613" target="_blank">Mureka-Synth：1B DiT 把歌声与乐器塞进同一个零样本模型，整体 MOS 4.14 压过非零样本的 ACE Studio</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Yijin Xing, Jianyi Chen, Changhao Jiang, Heyang Xue 等</span></div>
+      <div class="abstract">现有「按谱演奏」的神经合成器里，歌声与独奏乐器一直是两条独立流水线。Mureka-Synth 用 1B 参数 DiT，在 VAE 连续隐空间上做条件流匹配，条件既能是离散 MIDI 音高、也能是连续 F0 曲线；歌声、语音、乐器共享同一隐空间与 F0 接口，于是「对着乐器哼一段就变成歌声」「说话转唱歌」「音色转换」都成了同一个模型的自然用法。三个关键设计：SingerDINO 用多槽位自蒸馏保住跨音域的音色一致性；Joint Latent Fine-Tuning 用等权的流匹配梯度与熵梯度联合微调 VAE 与 DiT；再以双评论家的残差正交分布匹配，把 20 步采样蒸到 2 步。评测：92 首双语零样本歌曲、24 位听众，音色相似度 4.05 / 音质 4.21 / 整体 MOS 4.14，对比 SoulX-Singer（3.17/3.54/3.45），音质也高于非零样本的 ACE Studio（4.02，整体 3.97）；英文词错率 5.51%、中文音节错率 1.74%。60 段未见单音乐器、13 位听众，三项 MOS 4.39/4.35/4.29，对 TokenSynth（3.23/3.52/3.47），音色一致性 100%。蒸馏版单卡实时因子降 11.9 倍至 0.0282（30 秒片段 0.0097），SingMOS 反而从 4.2431 升到 4.3152。</div>
+      <div class="tags"><span class="tag">歌声合成</span><span class="tag">零样本</span><span class="tag">扩散 Transformer</span><span class="tag">流匹配</span><span class="tag">乐器合成</span><span class="tag">模型蒸馏</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01613" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01891" target="_blank">TranscribePsy-250M：250M 端侧多语种 ASR 重新画出「精度-体积」帕累托前沿，手机上 0.026–0.075 实时因子</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Tianchi Liu, Nicholas Moratelli, Mohammadreza Zolfaghari 等</span></div>
+      <div class="abstract">技术报告，发布面向端侧的紧凑多语种识别模型族 TranscribePsy-250M。EU 版覆盖 25 种欧洲语言，用 CAFE（带语言路由适配器的特征蒸馏）；EU-sub 版覆盖 MLS 的 8 种语言。两个版本各自附两种端侧构建：8-bit（Q8_0）GGUF 与 6-bit 调色板化的 Core ML（面向 Apple 神经引擎）。起点是把 Parakeet-TDT-0.6B-v3 结构化剪枝到 250M，再用 56.4 万小时语音做知识蒸馏。结果：EU 版在 Open ASR Leaderboard 的 16 个英文与多语测试集上 WER 8.02、MLS 八语 6.58、Common Voice v25 二十四语 21.56，优于所有参评的同尺寸模型；EU-sub 把前两项进一步压到 7.50 与 5.87，在官方榜上刷新「多语种 WER vs 模型体积」的帕累托前沿。六款手机上 GGUF 版实时因子 0.026–0.075，延迟与内存均优于对比的六个系统；ANE 上 Core ML 版最高 403 倍实时。全部 Apache 2.0 开源。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">端侧推理</span><span class="tag">多语种</span><span class="tag">知识蒸馏</span><span class="tag">模型剪枝</span><span class="tag">开源</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01891" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01575" target="_blank">Xing-Audio4.0-ASR：把识别重写成「生成式语音识别」，Domino 投机解码提速 3.67–7.98 倍</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Bing Ma, Boqing Liu, Changhao Shan, Chao Wang 等</span></div>
+      <div class="abstract">传统 ASR 只做逐字转写，撑不起文本规范化、去口语赘词、方言翻译与上下文适配。作者提出「生成式语音识别」（GSR）：一个可指令跟随、以音频为落地依据的范式，分四级递进——逐字转写、规范化改写、语义改写、语音落地结构化。模型 Xing-Audio4.0-ASR 由语音编码器 + MoE 适配器 + CTC 辅助分支 + 预训练 LLM 组成；配套的 Domino 投机解码用并行块草稿与低秩 logit 空间校正，把自回归生成提速 3.67–7.98 倍。训练语料覆盖 13 种语言/方言大类、60 个地区变体，流程是 ReCoT 自蒸馏 → 结构化微调 → 可验证奖励强化学习。评测横跨 GSREval、公开基准与内部电信数据集：GigaSpeechBench WER 25.48%、WenetSpeech 方言子集 11.95%、公开会议基准 DER 4.61–5.90%、轮次状态检测准确率最高 98.92%。评测脚本与协议将开源。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">生成式识别</span><span class="tag">MoE</span><span class="tag">投机解码</span><span class="tag">方言翻译</span><span class="tag">技术报告</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01575" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01638" target="_blank">MiguMusic V1.0：双码本 tokenizer + 两级扩散，整首歌生成之外还能「听着反馈改编曲」</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Zongcai Du, Guilin Deng, Siyu Yang, Xin Gao 等</span></div>
+      <div class="abstract">从歌词与风格描述生成整首歌，要求音频 token 既能在长序列上可预测、又保留足够声学细节做高保真立体声。作者提出双目标音乐 tokenizer DoMT：双码本联合训练，一路语义流、一路对齐的残差声学流，同时服务「下一 token 预测」与「流匹配重建」。在此对齐基础上，一个共享因果 LM 并行预测两路流；渲染用两级级联扩散 Transformer——第一级做跨域重建，用两路离散 token 条件化「噪声 → 连续立体声隐空间」的流；第二级在同一隐空间内做域内精修，提升音色、瞬态与空间细节。渲染出的歌再回流做偏好优化：把 SongBench、CMI-RM、AudioBox 的分数合成奖励，用候选排序做离线 DPO。重编曲方向，一个创作 harness 规划并渲染候选编曲，分别评估提示遵循度与音乐质量，用掩码思维链在 ABC 记谱上指导修改，再渲染再评估，用户的选择/评分/编辑会反馈进后续流程。在 Artificial Analysis 音乐生成榜上接近 Mureka V9.5。</div>
+      <div class="tags"><span class="tag">音乐生成</span><span class="tag">音频编解码</span><span class="tag">扩散 Transformer</span><span class="tag">DPO</span><span class="tag">编曲重排</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01638" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01740" target="_blank">PERE：先决定「该听什么」再去描述——查询导向、推理感知的语音理解，MMAU/MMSU 开集设置 SOTA</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Weidong Chen, Yayue Deng, Rongjie Huang, Jiankun Zhao 等</span></div>
+      <div class="abstract">现有语音理解系统要么隐式感知、要么查询无关地感知，没有建模「感知与推理」的相互依赖：该感知什么取决于推理，推理又建立在感知之上。作者提出 QRPO——一种强化学习算法，训练 Perceiver 先判断「回答这个查询需要听什么」，再生成与推理对齐的描述；Reasoner 可以是任意现成 LLM，基于描述做下游推理产出最终答案。答案正确性作为奖励信号回传，鼓励 Perceiver 学会「为了下游推理好用」而描述语音。整体框架称 PERE。在 MMAU、MMSU、MMAR、AIR-Bench 上均有显著提升，并在更贴近真实的开集设置（只给语音与查询、不给候选选项）下取得 SOTA。</div>
+      <div class="tags"><span class="tag">语音理解</span><span class="tag">强化学习</span><span class="tag">音频 LLM</span><span class="tag">感知-推理</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01740" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.00824" target="_blank">UTMOST：一个模型同时给音质与「情绪传没传到」打分，VoiceMOS 2026 赛道二最优系统开源</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Joonyong Park, Hounsu Kim, Yoonjeong Park, Ryota Kawamatsu 等</span></div>
+      <div class="abstract">情绪语音合成的主观评测要打两件事：音质，以及「情绪是否传达到」。但自动预测器此前只覆盖前者。UTMOST 用单一模型同时输出音质 MOS（qMOS）、情绪相似度 MOS（eMOS）、效价/唤醒/支配度与感知情绪类别。它来自作者在 VoiceMOS Challenge 2026 赛道二的 T02 系统——该系统在 qMOS 与 eMOS 两项必需指标上均取得提交系统中最高的语句级秩相关。UTMOST 把多模型系统整合成单模型并在全训练集上训练，性能相当：在挑战赛评测集上超过官方 qMOS 基线，在开发集上超过五个公开 MOS 预测器，在通用英语与西班牙语 TTS 语料上仍有竞争力；感知情绪分类优于 emotion2vec+，情绪相似度预测也比基于 emotion2vec+ 的类别概率代理更准。代码与 T02 系统已开源。</div>
+      <div class="tags"><span class="tag">语音质量评估</span><span class="tag">情绪 TTS</span><span class="tag">MOS 预测</span><span class="tag">开源</span><span class="tag">VoiceMOS 2026</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.00824" target="_blank">🔗 arXiv</a> <a href="https://github.com/sarulab-speech/UTMOST" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01343" target="_blank">BA：标准指标选错了模型——埃及方言音色克隆里，CER 最低的那个有 93% 概率不过方言线</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Mahmoud Alyosify</span></div>
+      <div class="abstract">零样本音色克隆的选型惯例是可懂度（ASR 的 CER）、说话人相似度与预测音质三项。但对「方言」而言，这三项都不是听众最先注意到的。作者在口语埃及阿拉伯语上评测 7 个开源模型的 9 种配置，所有指标都在真实语音上校准，并把「方言线」设在真实口语埃及语的相对水平。结果刺眼：在许可可用的基座模型里，按最低 CER、最高相似度或最高预测音质来选，都会选中一个 Chatterbox 模型，而它在 93%、95%、>99% 的 bootstrap 重采样中不过方言线。三个随机种子、留出句上，VoxCPM2 与 Chatterbox V3 用 CER 或相似度无法区分，预测音质偏向 Chatterbox V3；但方言分类器把 VoxCPM2 的 85% 输出判为埃及方言，Chatterbox V3 只有 26%，另一个不同数据训练的分类器给出同样结论，18 位母语听者的盲测也一致（五分制 1.96 vs 3.83）。作者诚实交代：自己预先登记的选型规则也是按 CER 排、也选错了，并报告了修正。工程侧在 VoxCPM2 上做了 BA：不改权重，只加埃及数字规范化、外来词策略、自动参考转写、参考筛查与长文本校验，CER 从 0.060 降到 0.029、相似度 0.710 升到 0.768，追平 Chatterbox V3 的 CER 同时保住方言。消融显示增益主要来自自动转写，数字规范化对 CER 不可见。BA 发布时带同意步骤、不存储上传、每条输出加水印。</div>
+      <div class="tags"><span class="tag">声音克隆</span><span class="tag">方言</span><span class="tag">评测方法</span><span class="tag">TTS</span><span class="tag">负结果</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01343" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01594" target="_blank">冻结模型之间也能「换介质」：0.1% 参数、无注意力的小桥，让 Qwen3-TTS 直接驱动别家的解码器，ARM64 提速 6–7 倍</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Shengjie Chen, Bohan Li</span></div>
+      <div class="abstract">现在的语音系统把强生成器和它的联合训练声学解码器绑死。作者反过来问：能不能让一个严格冻结的生成器，通过一个极小的可学习接口，去驱动另一个独立预训练、同样冻结的解码器？答案是能——一个纯前馈的时序桥（无注意力、无扩散、无循环，最多 1 帧 / 80ms 前瞻）就足以在异构帧率与编码流形之间搬运自由运行的生成轨迹，参数量仅两端合计的约 0.1%（最低 0.007%）。实验覆盖 6 个生成器 × 3 个冻结解码器的 8 组配搭，横跨 FSQ-iSTFT、RVQ、Mel-iSTFT 三种范式：<0.2% 的桥就能让 Qwen3-TTS 继承 LiquidCodec 的 17.7 倍 CPU 解码加速（桥本身开销 <2%），也能让 Audio8-TTS 拿到 Vocos 的保真度。作者进一步拆解「为什么这么小的桥够用」：深层融合的源侧抽头 + 热启动适配是可懂度的关键，过早做语义-说话人解耦、或用粗糙的多帧隐变量块都会破坏它；单帧映射已能解释大部分目标方差，对应关系是帧局部的，5 小时数据单卡训 6 分钟就接近 25 小时的池子。下游收益：解除解码瓶颈后可做生成器侧协同优化，ARM64 CPU 上取得 6.1–7.4 倍加速。</div>
+      <div class="tags"><span class="tag">语音生成</span><span class="tag">模块化</span><span class="tag">声学解码器</span><span class="tag">低延迟</span><span class="tag">端侧部署</span><span class="tag">TTS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01594" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01470" target="_blank">LlaSep：把说话人分离做成「语言建模」——一次解码直接吐出每个人的码流</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Luca A. Lanzendörfer, Constantin Pinkl, Florian Grötschla, Roger Wattenhofer</span></div>
+      <div class="abstract">现有分离方法几乎都建立在连续频谱表示 + 任务专用组件上。LlaSep 反过来，完全在离散 token 域做自回归分离：以 token 化的混合语音与预训练语音编码器给出的语义特征为条件，因果语言模型在一次解码里生成「按说话人分开」的 codec token 流。训练用大规模合成多语种对话数据（7 种语言、1.5 万小时）的 ground-truth 说话人 token 做监督微调。在 LibriCSS 与 CallHome 上，分离与日志化指标与基线相当，但音频质量显著更高。结论：token 级语言建模对多说话人语音处理是一条可行范式。</div>
+      <div class="tags"><span class="tag">说话人分离</span><span class="tag">音频语言模型</span><span class="tag">离散 token</span><span class="tag">多说话人</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01470" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01480" target="_blank">DStyle：拿一段真实录音当「声学参照」，把干净语音搬到真实噪声/混响/编解码失真里做数据增广</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Jinming Zhang, Haoyang Li, Wei Rao, Eng Siong Chng, Haizhou Li</span></div>
+      <div class="abstract">真实环境部署的瓶颈是「仿真训练数据」与「目标声学条件」之间的域失配：仿真的破坏可规模化但抓不住真实录音里纠缠的声学特性，真实录音又缺配对的干净源与任务标签。作者用「参照引导迁移」破局：给一条带标签的干净源语音 + 一条无标签的真实参照录音，生成一条新语音——保留源的文本内容与说话人身份，同时忠实地采纳参照的噪声、混响、通道染色与编解码失真，从而为任意下游任务构造「标签不变」的数据。实现为 DStyle：参照条件化的流匹配扩散 Transformer，用合成三元组学会迁移，部署时对真实参照零样本泛化、不需重训。在 VoiceBank-DEMAND、CHiME-4、CHiME-7 上以 Fréchet 距离衡量的声学保真度优于此前的 GAN 基线；生成数据在语音增强、ASR、说话人确认三个下游任务上于 CHiME-7、CHiME-4、VOiCES 均带来一致提升。</div>
+      <div class="tags"><span class="tag">数据增广</span><span class="tag">域自适应</span><span class="tag">扩散模型</span><span class="tag">语音增强</span><span class="tag">ASR</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01480" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.00675" target="_blank">CD-RoPE：给 ASR 的旋转位置编码加一层卷积，时间扰动下更稳，参数还少 2.2M</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Euijin Hong, Meng-Chun Zhang</span></div>
+      <div class="abstract">RoPE 已是现代 ASR 编码器里相对位置编码的主流替代，但它离散、等间距的时间索引与语音特征的连续、语义性本质并不对齐。作者提出卷积动态 RoPE（CD-RoPE）：用轻量深度可分离卷积，依据局部声学上下文去「扭曲」旋转时间索引，作为 Branchformer 注意力路径的动态位置编码补充；加性的位置调制保留了 RoPE 的谐波结构，同时实现连续、输入相关的位移。在 LibriSpeech 全部测试集上对 RelPos 取得一致的 WER 改进，参数反而少 2.2M；在 Speech Robust Bench 上的针对性鲁棒性评测显示，CD-RoPE 的优势在时间扰动下最明显，也反向验证了「时间扭曲」机制确有其效。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">位置编码</span><span class="tag">Branchformer</span><span class="tag">鲁棒性</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.00675" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.00837" target="_blank">多通道 ASR 的可学习通道加权会「塌缩」成只选最响的麦克风：冻结的取最大值即可打平 CER</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Jian Zhu, Jun Sun, LinYao Yang, Lei Liu 等</span></div>
+      <div class="abstract">可学习通道加权能把麦克风阵列变成端到端识别器的单路输入，但联合训练下它到底学到了什么、相对固定参考通道的增益是否真来自学到的权重，并不清楚。作者研究一种「按每个时频点的自身对数幅度打分、再软选择后做复数加权求和」的方案（不使用跨通道相位或阵列几何）。结论相当反直觉：他们测出训练后的打分图在观测到的对数幅度区间上可证明严格单调递增，于是权重塌缩成每 bin「最响麦克风」的近似 one-hot 复制；在零参考偏置下，只要领先 0.35 dB，选择权重就会超过 0.997。一个完全冻结的「取最大值」方案（没有打分网络）在 AISHELL-4 上 CER 39.27% 对可学习加权的 39.44%，AliMeeting 上 29.86% 对 29.72%，都远好于匹配的参考通道（43.62%、34.63%–36.11%），且跨种子看可学习打分没有稳定优势。次大幅度、跨麦均值也保留了大部分增益。</div>
+      <div class="tags"><span class="tag">多通道 ASR</span><span class="tag">麦克风阵列</span><span class="tag">可解释性</span><span class="tag">负结果</span><span class="tag">AISHELL-4</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.00837" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.01296" target="_blank">SNOPD：老师只给文字稿会丢掉副语言信息——先让学生写「聆听笔记」，再做在策略蒸馏</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Qiyang Sun, Hao Yang, Jiabin Xue, Yupei Li 等</span></div>
+      <div class="abstract">文字稿保住了说话人的字，却丢掉了犹豫、重音与语气变化——而这些恰恰决定「该回什么」。在从纯文本 LLM 到语音语言模型（SLM）的在策略蒸馏中，只有文字稿的老师其 KL 目标会惩罚「学生回复与音频之间、在给定文字稿条件下的条件互信息」。作者提出共享笔记在策略蒸馏（SNOPD），两阶段：阶段 A 训练 SLM 写出紧凑的副语言「聆听笔记」；阶段 B 冻结声学投影器，在给定学生自己的笔记条件下用反向 KL 对齐学生与老师预测。在 EchoMind-Human Level-2 上，相同的金标笔记能把「使用线索」与「识别线索」分开：用纯文字稿老师更新 120 步，7B 学生的准确率从阶段 A 后的 75.3% 掉到 67.8%；而共享笔记则升到 78.1%。用自生成笔记时，阶段 B 把 7B 从 65.9% 提到 69.7%；30B 在阶段 A 后已达 73.9%、阶段 B 后 74.1%，两者都超过「老师在训练时能读标注线索」的特权字幕基线。六个 MMSU 副语言/韵律任务的零样本增益同样主要来自阶段 A（7B 62.4%、30B 69.4%）。EchoMind-Human 对话上，两个文本裁判都认为 7B SNOPD 优于纯文字稿蒸馏，但对阶段 B 是否进一步增益意见不一。</div>
+      <div class="tags"><span class="tag">语音语言模型</span><span class="tag">蒸馏</span><span class="tag">副语言</span><span class="tag">MMSU</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.01296" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>谷歌发布 Gemini 4 Live：首段语音 0.39 秒，实时对话还能「看着摄像头主动开口」</h4>
+      <p>12 月 2–3 日，谷歌 DeepMind 推出 Gemini 4 Live 与 Gemini 4 Live Translate 两款实时语音模型。相较 9 月的 Gemini 3.8 Live，Gemini 4 Live 在高思考模式下首次音频响应最快 0.39 秒（缩短约 67%，官方称快 3 倍以上），并提供可调思考等级；用户授权后还能读取摄像头或共享屏幕内容，画面变化时主动发起对话。开发者侧提供 2000+ 预设声音，支持授权下的声音复刻，并开放 Live API（AI Studio 与 Gemini Live API 可选用）。这是本周语音领域最重磅的产品发布。 <a href="https://news.mydrivers.com/1/1170/1170430.htm" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Gemini 4 Live Translate：70+ 语言实时互译，起播等待从 3.2 秒压到 2 秒内，新增自动回声抑制</h4>
+      <p>同场发布的 Gemini 4 Live Translate 面向语音实时互译，支持 70 多种语言。谷歌称翻译开始播报的等待时间从上一代的 3 秒以上（约 3.2 秒）缩短到 2 秒以内，并新增自动回声抑制以支持面对面双向对话场景。第三方与社区反馈指出官方口径与实测存在差距（快科技、CSDN 等均给出「数字要看清」的提醒），但 0.39 秒首响应与 2 秒内起播仍是当前同传方向公开可见的最好水平之一。值得注意的是，12 月 10 日发售的内置 Gemini 智能眼镜会同时搭载这两款模型，分别提供按需视觉语音助手与免提面对面实时翻译。 <a href="http://baijiahao.baidu.com/s?id=1883504363176132696&wfr=spider&for=pc" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>补录 | 火山引擎 Seed TTS 3.0：80+ 情感标签、1000+ 音色、17 种中文方言（12 月 1 日发布，昨日早报遗漏）</h4>
+      <p>12 月 1 日，火山引擎推出新一代豆包语音合成模型 Seed TTS 3.0，围绕表现力、还原度、覆盖度三条线升级：原生支持 80+ 情感标签（分情感、副语言、声音属性三类，写进方括号即可控制情绪强度、气息、停顿与发声方式，覆盖轻笑、叹气、耳语、呐喊等），提供 1000+ 官方音色，覆盖 100+ 语种与 17 种中文方言（粤语、上海话、四川话、闽南语等）。声音复刻分极速版（对手机随手几秒粗糙录音做韵律美化与降噪）与精品版（面向品牌 IP、头部有声书主播、数字人，强调相似度、气口细节与超长文本稳定性）。已在即梦、剪映、LibTV、TapNow 上线，API 经火山引擎对外开放。 <a href="https://www.cnblogs.com/itech/p/23845623" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-03') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
