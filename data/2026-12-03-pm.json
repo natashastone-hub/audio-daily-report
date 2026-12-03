@@ -1,0 +1,290 @@
+{
+  "papers": [
+    {
+      "title": "Optio-Audio-Jev：把「音频选择题」做成与选项数无关的统一读出，训练只见过 13 个选项，50 选项题仍保 86–90%",
+      "url": "https://arxiv.org/abs/2612.04027",
+      "date": "2026-12-02",
+      "authors": "Sergio Burdisso, Hasindri Watawana, Diego A. Moreno-Galván, Petr Motlicek 等",
+      "abstract": "音频模型越来越多被要求「做决策」而不是「写文字」：这段音频该打哪个标签、是不是同一个人、录音质量几分。Jev 这类 System One 模型用一次前向、从类型化输出头读出校准概率，Qwen-Audio-Jev 把这套接口带到了音频，但输出头大小是固定的——每个选项槽一行权重、上限硬编码（Qwen-Audio-Jev 64 个、Jev 255 个），而且每种决策类型要单独一个头，训练时没出现过那么多选项的槽就等于没训练，选项一多准确率立刻掉到随机水平。作者提出 Optio：提示里每个选项后面跟一个 [OPT] token，模型把该 token 的状态与「决策状态」做匹配来打分，于是没有任何东西依赖选项数量；是非题变成两个选项、评分题一个档位一个选项，单一读出就能覆盖所有决策类型。在与 Jev 头完全相同的数据与训练下，Qwen2-Audio-7B 与 Qwen3-Omni-30B-A3B 上域内持平，且优势随选项数扩大：只用最多 13 个选项的问题训练，在 50 选项的 ESC-50 题上仍保持 86–90%（其中 46 个选项训练中从未出现），Jev 头掉到 22–24%；219 个选项的题还能答对 73–81%，约为训练时的 17 倍、远超 Jev 头 64 的上限。它还能适配其他长度的评分量表，且不破坏骨干自身的文本生成。据作者所知这是首个开放的音频 System One 模型族，代码、模型与兼容 Jev 请求格式的服务全部放出，设计选择逐项做了消融。",
+      "tags": [
+        "音频大模型",
+        "决策接口",
+        "校准",
+        "开源",
+        "Qwen-Audio"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.04027"
+        }
+      ],
+      "highlight_note": "「输出头大小」这个没人愿意碰的工程债被一次性解掉了：选项数不再进模型结构，标签体系可以随时扩，做音频分类/打分产品的最该抄这一手"
+    },
+    {
+      "title": "NVVSpeech 挑战赛亚军方案：Qwen3-ASR-1.7B + 类感知采样，双语非言语发声识别 65.16 超官方基线 31.84 分",
+      "url": "https://arxiv.org/abs/2612.03742",
+      "date": "2026-12-02",
+      "authors": "Yun Chen, Taihui Wang, Ziyu Zhang, Mark D. Plumbley 等",
+      "abstract": "常规 ASR 会把「笑声、叹气、咳嗽」这类非言语发声（NVV）直接丢掉，而这些恰恰承载副语言信息。NVVSpeech 挑战赛 Track 1 要求对 16 类 NVV 做双语带标签转写，同时考察词汇识别、类别预测与标签在转写中的相对位置，难点是资源碎片化、长尾严重、自然录音稀缺且错误模式随语言变化。作者在三个层面改造 Qwen3-ASR-1.7B：数据层把带标签语音生成与声音转换结合，并把孤立 NVV 对齐插入自然录音；训练层在 LoRA 微调时用类感知采样与语言相关标签加权；推理层做语言与类别特定的解码校准，修正残余的精确率—召回失衡。官方测试集上中文 66.76 分（该语种第一）、英文 63.56 分（第二），双语总分 65.16 排名第二，比官方基线高 31.84 个绝对点。论文被 ISCSLP 2026 接收。",
+      "tags": [
+        "ASR",
+        "副语言",
+        "非言语发声",
+        "LoRA",
+        "挑战赛"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03742"
+        }
+      ],
+      "highlight_note": "「笑声/叹气也要转写出来」正在从可选能力变成评测项，这套三段式配方（合成数据补长尾 + 类感知采样 + 解码校准）可以直接套到自己的 ASR 上"
+    },
+    {
+      "title": "NativeFOA：把空间音频编辑搬进一阶 Ambisonics 域，一句话改声源轨迹/移除/替换且不伤周围声场，还配了评测基准",
+      "url": "https://arxiv.org/abs/2612.03408",
+      "date": "2026-12-02",
+      "authors": "Zining Liang, Junjie Shi, Runbang Wang, Shlomo Dubnov, Qiuqiang Kong 等",
+      "abstract": "沉浸式媒体里的空间音频编辑要同时管住语义内容与声场几何，还得保住周围声景，这带来三条硬要求：保留定位线索的多通道表示、只改被指令的目标而不动非目标成分的编辑模型、以及超越「整体音质 + 指令遵循」的评测协议（目标落地、空间精度、周围声景保持）。作者提出 NativeFOA，直接在一阶 Ambisonics（FOA）域作业：NativeFOA-VAE 引入新的空间重建目标，同时提升声学保真与空间一致性；在此隐表示上，NativeFOA-Editor 用条件流匹配完成声源轨迹修改、声源移除与声源替换，并保持非目标声场完整；NativeFOA-Bench 把目标空间精度、音频保真与非目标保持放在一起评。实验显示三个任务全部达到 SOTA，目标控制准确、非目标保真。代码与演示已放出（nativefoa.github.io）。",
+      "tags": [
+        "空间音频",
+        "音频编辑",
+        "Ambisonics",
+        "流匹配",
+        "评测基准"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03408"
+        },
+        {
+          "label": "项目页",
+          "url": "https://nativefoa.github.io/"
+        }
+      ],
+      "highlight_note": "空间音频编辑长期缺「怎么算改对了」的标准，这篇把表示、编辑器、基准三件套一次给齐，做 XR/影视后期空间音效的可以直接拿 FOA 域当主战场"
+    },
+    {
+      "title": "CARTSE：REAL-TSE 挑战赛在线赛道第一——架构原封不动，靠伪标签自训练 + 22.9ms 未来依赖的流式拿下",
+      "url": "https://arxiv.org/abs/2612.03370",
+      "date": "2026-12-02",
+      "authors": "Li Li, Shogo Seki",
+      "abstract": "这是提交给真实场景目标说话人提取（REAL-TSE）挑战赛在线与离线两个赛道的 CARTSE 系统。两个系统几乎不改官方 band-split RNN 基线的结构，把力气全花在训练配方上：大规模仿真数据预训练、面向无标注真实录音的伪标签生成与过滤流水线、以及带多个指标感知目标的多阶段微调。配方本质上就是自训练——每一阶段训出的模型为下一阶段生成伪标签。官方榜上两个系统在四项排名指标上都大幅超过官方基线，在线系统经核验在 22.9ms 的有效未来依赖内流式工作；在线与离线系统分别在 Track 1、Track 2 取得第一与第三。作者提炼出三条教训：(i) 真实数据上大部分收益来自精心生成并过滤的伪标签，而不是架构；(ii) 自训练有效，但建立在评测模型之上的指标感知损失与指标过滤有「过拟合评测器」的风险，指标涨了而感知质量未必跟着涨；(iii) 用大规模仿真数据预训练的基座模型是前提。",
+      "tags": [
+        "目标说话人提取",
+        "自训练",
+        "伪标签",
+        "流式",
+        "负结果警示"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03370"
+        }
+      ],
+      "highlight_note": "这篇最有价值的不是第一名，而是第二条教训：拿评测模型当损失函数，指标会涨、听感不会——做 TSE/降噪产品评测体系的人值得抄进检查清单"
+    },
+    {
+      "title": "端侧流式构音障碍 ASR：66.1M Zipformer + INT8 ONNX，CER 22.18% 打败 34.59% 基线，首 token 稳定延迟 1.38 秒",
+      "url": "https://arxiv.org/abs/2612.03556",
+      "date": "2026-12-02",
+      "authors": "Sanjid Hasan, Zaina Rahman, Md. Wasif Rahman 等",
+      "abstract": "构音障碍语音的实时识别难在两点：发音跨说话人差异极大，而流式系统必须在严格的 CPU 延迟预算内跑。这是作者在 Speech Accessibility Project Challenge 2（SAPC2）Track 2 流式 ASR 的系统：把 66.1M 参数的因果 Zipformer transducer 在 SAPC2 训练集上微调，并补入 TORGO 录音与 41,850 条来自 Qwen、Kokoro TTS 的合成语句；训练用随机因果 chunk 大小、SpecAugment 与声学扰动，词表从 500 扩到 510 以便直接输出数字且保持原有 token id 不变。部署侧导出混合精度 INT8 ONNX，用 sherpa-onnx 以 100ms chunk 流式推理：官方 Test1 榜贪心解码 CER 22.18%、WER 31.73%，优于 34.59% 的 CER 基线，首 token 稳定中位延迟 1.38 秒、末 token 延迟 117ms；100 条本地子集上 4 路 beam search 把 WER 进一步降到 19.47%（CER 12.59%）。对 437 条样本的听感标注显示，识别错误与「听起来清不清楚」的相关性（清晰 19.30% WER、不清晰 57.28%）不弱于与医学病因的相关性。最后还提出 2.70M 参数的双速率 CNN-GRU 原型 Cadrate ASR，把 CPU 计算时间压到 Zipformer 以下，点明速度与精度的取舍。",
+      "tags": [
+        "ASR",
+        "端侧推理",
+        "构音障碍",
+        "流式",
+        "INT8"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03556"
+        }
+      ],
+      "highlight_note": "无障碍语音是明年最确定的落地场景之一，这篇把「小模型 + 合成数据补数据 + INT8 ONNX + sherpa-onnx」的端侧链路和真实延迟数字全给出来了"
+    },
+    {
+      "title": "近传感器超维计算：8 个样本就能个性化，树莓派 4B 上比轻量 HDC 高 11.4%，ASIC/PIM 端到端快 5.3–59 倍",
+      "url": "https://arxiv.org/abs/2612.03244",
+      "date": "2026-12-02",
+      "authors": "Chenyu Ge, Jinlin Wu, Carlos Lazcano, Xiaofan Yu 等",
+      "abstract": "下一代设备端语音智能要在资源受限硬件上做个性化，但神经网络在边缘端太贵，专用 ASIC 又难支持个性化。作者提出基于近传感器超维计算（HDC）的高效个性化语音框架：HDC 用高维低精度向量做学习与推理，这里采用固定、免训练的 Mel 编码器，并通过无梯度的类超向量更新实现个性化；进一步给出基于 ASIC 与存内计算（PIM）的两种近传感器架构。在树莓派 4B 上的三个语音基准中，方法比轻量 HDC 基线最高提升 11.4% 准确率，比基于 CNN 的 HDC 基线快最多 2.5 倍；仅用 8 个标注样本做个性化，就能把说话人特定准确率从 89.7% 提到 95.7%，额外开销仅 8ms。近传感器 ASIC 与 PIM 设计相比树莓派取得 5.3–59.0 倍的端到端加速。分析还指出 ASIC 上瓶颈是 HDC 编码、PIM 上瓶颈变成 Mel 特征预处理，指向后续算法—架构协同设计的方向。",
+      "tags": [
+        "端侧",
+        "超维计算",
+        "个性化",
+        "存内计算",
+        "语音唤醒"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03244"
+        }
+      ]
+    },
+    {
+      "title": "AcouSplat：前馈声学高斯场，稀疏观测下给任意听者位姿合成双耳音频，不用逐场景优化",
+      "url": "https://arxiv.org/abs/2612.03694",
+      "date": "2026-12-02",
+      "authors": "Hakan Çapuk, Andrew Bond, Oğuz Kağan Hitit, Erkut Erdem, Aykut Erdem 等",
+      "abstract": "新视角声学合成（NVAS）要从稀疏观测生成未见听者位姿下的双耳音频。现有显式声学表示往往需要逐场景优化，而场景几何对声学合成的贡献也一直不清楚。作者提出 AcouSplat：以视觉为锚、前馈构建声学高斯场，不为每个场景单独优化高斯表示。深度锚定的基元编码学到的声学属性，通过 splatting 式合成与空间聚合被查询，产出以听者为条件的场景特征；这些特征再引导一个传递函数解码器，把观测音频变换成目标双耳信号。通过在共享解码器与合成流水线的条件下改变几何条件，作者系统考察了显式场景几何的作用。在 SoundSpaces-NVAS、Replay-NVAS 与 RWAVS 上，方法在幅度重建与双耳声级准确度两项领先 SOTA 基线；受控实验显示场景对齐的高斯场在合成环境稳定带来增益，在真实录音上增益更明显，并给出了「更简单的几何条件何时仍然够用」的边界。",
+      "tags": [
+        "空间音频",
+        "双耳合成",
+        "高斯泼溅",
+        "前馈",
+        "声学渲染"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03694"
+        },
+        {
+          "label": "项目页",
+          "url": "https://cyberiada.github.io/AcouSplat/"
+        }
+      ]
+    },
+    {
+      "title": "BL3SS：双耳定位同时破几何歧义与房间混响，还能一次定位多个同时发声的声源（AAAI 2027）",
+      "url": "https://arxiv.org/abs/2612.03887",
+      "date": "2026-12-02",
+      "authors": "Hongju Jeong, Jung-Woo Choi",
+      "abstract": "双耳定位只用两个声学传感器估计声源方位，是人类空间听觉的高效替代。但混响环境与多声源并发下的类人定位仍未达成：双耳构型把两只麦克风放在同一轴上，天然产生前后、仰角这类几何歧义；单轴通道间线索又缺少区分并发声源所需的空间多样性。作者提出 BL3SS（Binaural Localization for 3D Spatial Sounds）多声源双耳定位框架：编码器层用「捕获通道特定谱线索的单声道编码器 + 动态建模双耳关系的双耳融合编码器」组合，从源头削弱几何歧义；再把得到空间特征接入 object-centric 框架，同时定位多个声源。严格评测显示 BL3SS 有效减少方向歧义、对房间混响鲁棒，多声源定位性能优于已有方法并能泛化到真实环境。论文被 AAAI 2027 接收，含补充材料。",
+      "tags": [
+        "声源定位",
+        "双耳听觉",
+        "空间音频",
+        "多声源",
+        "AAAI 2027"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03887"
+        }
+      ]
+    },
+    {
+      "title": "FrankenAMT：把音乐生成器的第 8 层状态蒸馏成 24.4M 节拍跟踪器，24 个数据集平均 beat F 72.5 超 PM2S/M2BERT",
+      "url": "https://arxiv.org/abs/2612.04163",
+      "date": "2026-12-02",
+      "authors": "Marin Jezidžić, Matej Mihelčić",
+      "abstract": "符号音乐的节拍/强拍跟踪器通常用节拍标签训练，且多在钢琴数据上。作者换个问法：一个从没用节拍标签训练过的音乐生成器（Anticipatory Music Transformer），能不能当跟踪器的底座？做法是取它在每个音符处第 8 个 block 之后的状态，把生成器这一部分（158M 参数）蒸馏进一个 24.4M 参数、同样不用节拍标签训练的模型来复现该状态；再在蒸馏模型的隐状态上用 PM2S 与 M2BERT 相同的训练集与节拍标签训分类器，所有模型输出都用 PM2S 的后处理解码。在 24 个数据集（8 个钢琴 + 16 个吉他、旋律、弦乐、合唱、合奏、鼓与转录音频）上，配 SVM 分类器的 FrankenAMT 平均 beat F 值 72.5、强拍 65.2，超过对比方法（PM2S 为 65.0/45.5，微调后的 M2BERT 为 64.2/58.1）；在 8 个钢琴数据集上 beat 赢 5 个、强拍赢 7 个，对 M2BERT 各赢 5 个。分类器只用钢琴标签训练，却在全部 16 个非钢琴数据集上超过两个基线，泛化性明显更好。",
+      "tags": [
+        "节拍跟踪",
+        "知识蒸馏",
+        "符号音乐",
+        "音乐生成",
+        "泛化"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.04163"
+        }
+      ]
+    },
+    {
+      "title": "合成参考音频（SRA）：AI 只用来「找声音」而不用来直接生成，声音设计师的署名感与自豪感保住了",
+      "url": "https://arxiv.org/abs/2612.03517",
+      "date": "2026-12-02",
+      "authors": "Christoph Johannes Weber, Ludwig Degenhardt, Sylvia Rothe 等",
+      "abstract": "AI 生成音频在影视声音设计里已经很可行，但它会影响设计师对「这是不是我做的」的感受。作者访谈了 5 位专业人士，把他们设想的三个概念做成 Pro Tools 插件，随后 13 位专业设计师在自己的工作环境中累计使用近 24 小时。当系统只标出「哪里需要声音」（spotting）时，感知署名、心理所有权、表现力与真实自豪感与无辅助工作无显著差异；一旦系统直接给声音（推荐、生成），这三项都大幅下降（效应量大），而且真实录音与生成音相比并没有更好，但人更偏好真实录音。于是作者提出「合成参考音频」（SRA）：生成的声音只用于检索匹配的素材库录音。5 位受访者中 4 位认为这是改进，且所有人都预期声音设计仍然归自己。插件、服务与索引全部开源。",
+      "tags": [
+        "声音设计",
+        "人机协作",
+        "AI 伦理",
+        "检索",
+        "HCI"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03517"
+        }
+      ]
+    },
+    {
+      "title": "gMuVAP：给多人对话轮次预测补上「说话人画像」，人脸被遮挡、出画时仍能判对谁该说话",
+      "url": "https://arxiv.org/abs/2612.03513",
+      "date": "2026-12-02",
+      "authors": "Hien Ohnaka 等",
+      "abstract": "多方对话里的轮次切换预测对真实场景的语音对话系统很关键。此前方法 MuVAP（多模态多方语音活动投影）能用单通道混合语音加人脸 embedding，为任意人数对话预测轮次事件；但它只靠人脸 embedding 识别说话人，一旦遮挡或人走出画面，性能就急剧下降。作者提出 gMuVAP：从混合语音中为每位说话人提取画像，与人脸 embedding 一起作为身份标识；并用自己预测出的各说话人语音活动作为引导，迭代更新这些画像。训练时进一步引入 identifier dropout——随机丢弃人脸 embedding 与说话人画像，提高缺少某一种标识时的鲁棒性。实验显示人脸可见时 gMuVAP 与 MuVAP 表现相当，而在视觉信息缺失时准确率更高。代码已开源（github.com/OU-sigma-dis/gmuvap）。",
+      "tags": [
+        "轮次预测",
+        "语音活动投影",
+        "说话人 embedding",
+        "多模态",
+        "开源"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.03513"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/OU-sigma-dis/gmuvap"
+        }
+      ]
+    },
+    {
+      "title": "GRAVITY：从视频里删掉一个物体，还要把「因此新产生的声音」一起生成对——配套 49.6 小时反事实音视频数据集 IsaacWave",
+      "url": "https://arxiv.org/abs/2612.00215",
+      "date": "2026-11-30",
+      "authors": "Zijun Cui 等",
+      "abstract": "从交互场景里删掉一个物体会改变世界状态，而不同的状态通向不同的未来：其他物体会走新路径、碰到新材质的物体、发出新的声音。现有视频物体擦除方法能顺带删掉一些物体的「效果」（删掉手，手里的气球会飘走），但当删除导致新的接触时就会失败，而且完全不生成这些新接触的声音。作者提出「物理落地的音视频物体移除」这一新任务：编辑后的音频与视频必须与移除指令所描述的因果后果一致，且符合力学与声学。做法是在 Isaac Sim 里分别对有/无目标物体的同一场景各仿真一次，用模态合成与 GPU 加速波动求解器求解声音，由此构建 IsaacWave——首个此类数据集，含 49.6 小时音视频反事实对。随后在预训练的联合音视频扩散模型 LTX-2.5 上微调得到 GRAVITY，用视觉 mask 与音频 mask 两条控制分支做条件。在仿真场景中，同样的指令下 GRAVITY 比视频擦除、音视频编辑与级联方法（包括在 IsaacWave 上微调过的）更忠实地生成新接触及其声音；只在仿真中训练，也能泛化到真实世界录像。IsaacWave 将开源，作者希望它成为音视频世界模型研究的试验台。",
+      "tags": [
+        "音视频生成",
+        "物体移除",
+        "物理仿真",
+        "数据集",
+        "HF Daily Papers"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.00215"
+        },
+        {
+          "label": "项目页",
+          "url": "https://zijuncui.com/GRAVITY/"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Gemini 4 Live 补齐第三方口径：Tau-Voice 2.0 高思考档 79.6%（上代 65.1%）、榜单位列第四；Live Translate 语音自然度 3.08，反被 Qwen 3.8 LiveTranslate 的 3.23 压住",
+      "url": "https://cloud.tencent.com/developer/article/2800653",
+      "summary": "在上午发布后，Gemini 4 Live 的评测细节在今日中午陆续补齐：语音智能体基准 Tau-Voice 2.0 上，高思考档得分 79.6%，明显高于前代 Gemini 3.8 Live 的 65.1%，但在该榜仅列第四——说明「首音频 0.39 秒」换来的速度优势没有同步换成任务完成率第一。翻译侧的对比更有意思：Gemini 4 Live Translate 在 S2S AutoMQM 翻译质量基准上得 0.64，却在语音自然度指标上只测到 3.08，低于 Qwen 3.8 LiveTranslate 的 3.23，即「译得对」与「听着像人」在这代产品上仍未被同时拿到。落地节奏也清晰了：两款模型已接入 Google Translate 与 Google Meet，并将随 12 月 10 日发售的内置 Gemini 智能眼镜上线。有分析指出厂商自测的 79.6% 尚无真实呼叫场景验证，且发布页未给企业定价，采购侧仍缺依据。"
+    },
+    {
+      "title": "字节 Seed TTS 3.0 登顶 Artificial Analysis 受控音色竞技场（Elo 1216），与 Qwen-Audio-3.1-TTS-Plus 基本持平，定价 1.5 元/万字符",
+      "url": "https://www.zhihu.com/pin/2111474961864996279",
+      "summary": "12 月 1 日发布的豆包 Seed TTS 3.0，其榜单成绩今日中午被集中报道：Artificial Analysis 的 Controlled Voice Arena（受控音色竞技场）最新榜单显示该模型以 Elo 1216 登顶，与阿里 Qwen-Audio-3.1-TTS-Plus 基本持平，领先 HeyGen Voice 与 Simba 3.5，这是 Seed 系列首次在该榜第一。补充信息是价格——API 经火山引擎对外开放，付费单价 1.5 元/万计费字符，折算下来生成 1 分钟配音约 0.035 元；模型原生支持 80+ 情感/副语言/声音属性控制标签、1000+ 官方音色、100+ 语种与 17 种中文方言，已在即梦、剪映、LibTV、TapNow 上线。对做中文配音与数字人的团队，这基本把「效果上限」和「成本下限」同时重设了一遍。"
+    }
+  ],
+  "note": "本期时间窗口：2026-12-03 09:30 — 14:00（Asia/Shanghai）。arXiv 侧：截至抓取时刻（06:01 UTC）eess.AS / cs.SD 最新提交仍停留在 2026-12-02 16:56 UTC，6 小时内无全新投稿；但 12 月 2 日提交的整批 11 篇是在今晨早报抓取之后才进入 arXiv API 的（早报当时只能看到 12 月 1 日批次），故本期按「早报未覆盖的新批次」全量收录并逐条去重，未与早报重复。HuggingFace Daily Papers（2026-12-03）当日 28 条中仅 1 篇音频相关（GRAVITY，arXiv 提交于 11 月 30 日），已收录并标注来源。新闻侧：Gemini 4 Live 本身为早报头条，本期只收录其今日中午新增的第三方评测口径（Tau-Voice 2.0 / S2S AutoMQM / 自然度横向对比）与落地节奏；Seed TTS 3.0 早报按「发布」收录，本期补的是今日才被集中报道的登顶成绩与定价。"
+}
