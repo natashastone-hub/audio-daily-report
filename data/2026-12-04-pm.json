@@ -1,0 +1,151 @@
+{
+  "papers": [
+    {
+      "title": "Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs",
+      "url": "https://arxiv.org/abs/2612.06192",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Haoning Xu, Zhaoqing Li, Shuang Liu, Huimeng Wang, Youjun Chen, Wenqian Cui, Jiajun Deng, Tianzi Wang, Wang Geng, Xiang Wen, Xunying Liu",
+      "abstract": "语音语言模型把几秒音频编码成上百个声学 token，一次前向预测多个 token 能缩短合成时间，但训练时插入额外预测位会挤占每条序列里真实语音的空间。MSMTP 换了个做法：把连续的语音 token 片段在原位替换成 mask，让解码器学会「历史缺失一部分也要预测下一个真实 token」。推理时由原生输出头从最后一个真实位置加 K 个追加 mask 预测最多 K+1 个 token，直接提交并从 cache 里删掉 mask，不需要草稿模型也不需要验证阶段。VocalNet-8B 上四个 epoch 的 MSMTP 只花 116 GPU 小时（TiDAR 适配 161、YLKF 适配 467）；SEED-TTS 中英文在 K=2 时把波形合成加速 1.34-1.77 倍，CosyVoice 3 上字/词错率仅涨 1.23/1.38 个百分点，五人听测自然度 4.40-4.95。论文已被 AAAI 2027 接收。",
+      "tags": ["语音语言模型", "多 token 预测", "TTS 加速", "AAAI 2027"],
+      "highlight": true,
+      "highlight_note": "把「多 token 预测」从推理技巧变成训练目标：mask 原位替换既省训练成本又不需要草稿模型，116 GPU 小时的训练账单是这条路线最有说服力的数字",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.06192"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.06192"}
+      ]
+    },
+    {
+      "title": "Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech",
+      "url": "https://arxiv.org/abs/2612.05410",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Bagzhan Karl",
+      "abstract": "多数 TTS 在朗读语料上训练，所以听起来也像朗读：均匀、干净、过于完美。Caesura 先「学说话再学认字」：第一阶段用 515M 语音语言模型在约 9.6 万小时无转写的对话语音（Mimi codec token）上预训练；第二阶段把文稿、音色 prompt、可选的对家一轮话拼在目标语音前做单序列微调（7,053 小时转写数据），新输入全零初始化，等于严格从预训练模型出发。同等朗读数据预算下，预训练起点首个码本验证损失低 0.19 nats、声学码本低 0.86 nats，UTMOS 高 0.9；单次采样的读音准确率并未因此提升，真正修掉难词错误的主要是文本归一化而不是音素输入。模型语速接近真实对话、会自己加语气词，音色 prompt 用得很重而对家那一轮几乎不被利用。30 条测试集上词错率 0.016（单次 0.025），代码与权重以 Apache-2.0 放出。",
+      "tags": ["语音合成", "对话语音预训练", "低资源文本", "开源权重"],
+      "highlight": true,
+      "highlight_note": "「先听 9.6 万小时对话、再学 7 千小时转写」这个两段式，回答了一个具体问题：TTS 那股朗读腔到底能不能靠无标注对话数据洗掉——答案是一半能（自然度涨），但读音准确还得靠文本归一化",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05410"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05410"}
+      ]
+    },
+    {
+      "title": "TurnBench (v1) Can Be Solved Without Predicting Turn-Taking: Lessons for Turn-Taking Benchmarks",
+      "url": "https://arxiv.org/abs/2612.05869",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Gabriel Skantze",
+      "abstract": "这篇是给「全双工」「轮次预测」类评测泼冷水的一篇。作者指出 TurnBench 原版打分（现称 v1）根本不预测轮次也能接近满分：基于语音活动的因果规则在误报上限内达到 EOT 召回 0.984、打断召回 0.997，而 VAP 预测基线几乎没额外贡献——因为系统能同时观察双方、窗口开放 3 秒，对方一开口就能判定轮次结束。更严的 event-based 变体又引入新捷径：正负样本过滤方式不同，一个 VAD 门控就能把 VAP 分数翻倍。作者改为在固定决策点对概率打分、两类样本同口径过滤、用无阈值指标，此时当前语音活动接近随机，VAP 的 AUC 只有 0.80（EOT）/0.76（INT），但「最近说话时长」和语音概率仍有信息量。TurnBench 作者已采纳该协议。",
+      "tags": ["全双工", "轮次预测", "评测基准", "对话交互"],
+      "highlight": true,
+      "highlight_note": "做全双工 / 语音 Agent 的都该读：很多「能预测打断」的漂亮分数其实是打分口径的产物，作者最后给出的固定决策点协议已经被 TurnBench 原作者接受",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05869"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05869"},
+        {"label": "GitHub", "url": "https://github.com/gabriel-skantze/turnbench-shortcuts"}
+      ]
+    },
+    {
+      "title": "EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech",
+      "url": "https://arxiv.org/abs/2612.05671",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Yiyang Chen, Tianze Xu, Aref Farhadipour, Sergio Burdisso, Pawel Cyrta, Volker Dellwo, Srikanth Madikeri, Ricard Marxer, Petr Motlicek",
+      "abstract": "零样本 TTS 能从几秒参考音克隆音色，但要「有感情」仍得人工给情绪 prompt，长篇生成里每句都要换情绪就变成体力活。已有自动化方案把文本映射到离散情绪标签，可这种抽象会把细微不同的表演压成同一类。EmoPilot 干脆不要标签：直接从目标文本（可叠加说话人 prompt）预测 TTS 后端的情感 embedding，训练信号只用成对音频 embedding，不需要情绪类别也不需要 VAD 标注；预测出的 embedding 支持音频 prompt 检索或直接做隐空间条件。在 MSP-Podcast + IndexTTS2 上，最好的无标签检索方案拿到 0.81 的 prompt 级余弦相似度和 3.42 的 G-MOS，逼近用真情绪 prompt 的 3.67 上限。论文被 SLT 2026 接收。",
+      "tags": ["语音合成", "情感控制", "零样本", "SLT 2026"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05671"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05671"}
+      ]
+    },
+    {
+      "title": "Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training",
+      "url": "https://arxiv.org/abs/2612.05670",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Hsiao-Ying Huang, Abdelrahman Mohamed, Hung-yi Lee",
+      "abstract": "语音语言模型在语音到语音交互里常常「副语言不合适」，但问题出在哪一层一直不清楚。作者把响应生成拆成感知、决策、实现三段来查：副语言属性其实可以线性解码出来，却不稳定地指导响应决策；Behavior-Warning 提示能改善回答内容多于表达方式，而与属性相关的区分在最后的语音生成层还会衰减，提示也补不回来。为此提出 Warning-Elicited DPO：用模型自己按 guideline 生成的响应作为偏好监督，让单次生成就带上副语言意识、不需要额外引导。最好变体在 SpeechParaling-Bench 上对固定参考的胜率从 37.0% 提到 58.1%，EchoMind 上从 33.2% 到 53.6%，同时超过它的两遍提示版本，且在 VoiceBench 上保持通用能力。",
+      "tags": ["语音语言模型", "副语言", "DPO", "语音到语音"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05670"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05670"}
+      ]
+    },
+    {
+      "title": "Listen, Then Resynthesize: Streaming Target Speaker Extraction with Target-Aware Semantic Conditioning",
+      "url": "https://arxiv.org/abs/2612.05293",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Xu Li, Yanglin Zhang, Mingdong Yu, Zhizheng Wu",
+      "abstract": "生成式目标说话人提取大多以整段语音为条件，不适合流式；上下文一短，现有流式模型的可懂度和听感就掉。这篇的做法是「先听清再重合成」：TS-ASR 逐 chunk 转写目标说话人的内容，再由 codec 语言模型逐帧生成目标语音，条件是识别出的文本、TS-ASR 的 target-aware 语义特征和混合信号的 codec token。单个模型支持 80 ms 到 2 s 的 chunk，也能离线推理。Libri2Mix 上每个 chunk size 的可懂度都优于以往流式生成式 TSE，听感接近离线生成模型，并且在单张 GPU 上实时、首包延迟很低。代码与模型在 AmphionTeam/Listen-Then-Resynthesize 开源。",
+      "tags": ["目标说话人提取", "流式", "生成式", "开源"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05293"},
+        {"label": "GitHub", "url": "https://github.com/AmphionTeam/Listen-Then-Resynthesize"}
+      ]
+    },
+    {
+      "title": "Reveal Time Distribution Distillation: Accelerating Masked Diffusion Text to Speech",
+      "url": "https://arxiv.org/abs/2612.05282",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Akash Paswan, Srinivasan Umesh",
+      "abstract": "掩码离散扩散 TTS 并行预测神经 codec token，但少步推理会强迫模型在上下文没定型前就做不可逆决定。作者提出 reveal-time 分布蒸馏（RTD）：从一个完整细化轨迹里为每个 cell 抽取专属目标，训练低秩的少步适配器。冻结的 32 步教师与学生共享同阶段的 corrupted 真值画布，每个 mask cell 学的是教师在自己 reveal 时刻的软后验。在 OmniVoice 上，8 步推理把 LibriSpeech-PC 的 WER 从 2.332% 降到 1.604%，4 步从 7.733% 降到 2.318%，同时保留 3.360 倍 / 5.819 倍加速；只用英文训练的适配器还顺带改善了印地语和泰米尔语合成。",
+      "tags": ["扩散 TTS", "蒸馏", "少步推理", "多语言"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05282"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05282"}
+      ]
+    },
+    {
+      "title": "When the Output Goes Silent: Diagnosing Temporal Readout Mismatch in Streaming Sortformer",
+      "url": "https://arxiv.org/abs/2612.05889",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Wenxuan He, Zewei Li, Yongke Yang, Yunpeng Li, Yuze Li, Yin Cao, Shan Liang",
+      "abstract": "流式端到端说话人日志里，「漏输出」本身不告诉你语音证据是丢了还是没读出来。作者在 Streaming Sortformer 上追查这个歧义：单说话人语音时所有说话人槽位同时失活的「全槽抑制」占漏检时长的 48.2%。往里追发现正确的说话人往往仍是排名最高的，被抑制的语音在说话人头之前也仍可与静音分开；能拿到更早的隐状态会明显改善分离，保留顺序再涨一点。作者称之为「时序读出失配」：证据分布在多个隐状态里，却没被逐帧头充分利用。据此提出 HTR（Hidden-Evidence Top-Slot Recovery）：不重训 Sortformer，只用一个轻量因果 reader 读 head 前的状态序列检测漏检语音，再用原始排序定说话人。三个语料上 pooled DER 降 4.08-4.64 个点。论文投 ICASSP 2027。",
+      "tags": ["说话人日志", "流式", "读出接口", "ICASSP 2027"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05889"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05889"}
+      ]
+    },
+    {
+      "title": "Long-Form Joint Speech and Gesture Synthesis from Text with Diffusion Forcing",
+      "url": "https://arxiv.org/abs/2612.05689",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Sen Yan, Éva Székely, Jonas Beskow, Gustav Eje Henter",
+      "abstract": "面对面交流同时用语音和手势，因此有把两者从文本一起生成的研究，但长时段保持多模态连贯很难。Mahjong 是一个统一的 flow-matching 框架，直接从文本联合生成长篇语音和 3D 手部/身体动作，核心是受 Diffusion Forcing 启发的三层噪声调度，使 chunk 级自回归能稳定接续；它也支持音色与手势风格模仿。与 9 个语音驱动手势系统及 2 个文本条件联合生成系统对比，语音质量高、手势生成强于 TTSG 同类，手势质量与跨模态对齐与 SDG 系统可比；长文生成里分段质量稳定、边界处时间连续。",
+      "tags": ["语音合成", "手势生成", "流匹配", "长文生成"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05689"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05689"}
+      ]
+    },
+    {
+      "title": "2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling",
+      "url": "https://arxiv.org/abs/2612.04940",
+      "date": "2026-12-04（12 月 3 日投稿）",
+      "authors": "Yuhan Liu, Jun Xu, Fengxi Zhang, Zhengxue Cheng, Li Song",
+      "abstract": "神经语音编解码器多把语音压成一维序列，跨采样率时难以显式建模时频结构。CA2D 把学到的图像压缩搬到复数 STFT 的二维时频场上：按局部内容组织 token、稳定熵跳过、把多路码流合并成紧凑比特流。一个 69M 参数模型统一处理 16 / 24 / 48 kHz，不需要分采样率分支。约 800 bps 下质量与 BigCodec（159M、1040 bps）相当或更好；48 kHz 下与 6 kbps 的 FlowDec 可比。",
+      "tags": ["神经音频编解码", "时频建模", "低码率"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.04940"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.04940"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "谷歌 Gemini 4 Live / Live Translate 持续发酵：首包音频 0.39 秒，τ-Voice 2.0 高思考档 79.6%",
+      "url": "https://aideepthink.cn/news/202612-google-gemini-4-live-latency-translate",
+      "summary": "Google DeepMind 12 月 2 日发布两款原生音频模型：实时对话的 Gemini 4 Live 与同传的 Gemini 4 Live Translate。第三方 Artificial Analysis 测试里，Gemini 4 Live 从用户说完到开口仅 0.39 秒（上代 3.8 Live 1.18 秒，Grok Voice 3.0 0.81 秒，GPT-Live-1 1.24 秒），并引入按轮可调的思考档位；高思考档在语音 Agent 基准 τ-Voice 2.0 上从 65.1% 升到 79.6%。Live Translate 覆盖 70 多种语言，起译等待从 3 秒以上压到 2 秒内，新增自动回声消除。今天上午仍有中文媒体复核这批数字，热度未退。注意：79.6% 为厂商/第三方自测，发布页未给企业定价。"
+    },
+    {
+      "title": "Inworld Inference 日处理超 1 万亿 Token，实时语音基础设施开始按「量」说话",
+      "url": "https://blog.csdn.net/agora_cloud/article/details/171821607",
+      "summary": "与 Gemini 4 Live 同日被记录的行业数据：Inworld 的推理服务日处理量已超 1 万亿 token，主要服务需要实时交流的消费级语音产品。对做实时语音 Agent 的团队来说，这个数字比模型榜单更能说明「全双工/低延迟」已经从 demo 进入规模化账单阶段。"
+    }
+  ],
+  "note": "本期是「12 月 4 日批次正式上线」后的第一份日报。截至发稿（12 月 4 日 14:00 北京时间），arXiv 12 月 4 日这批（收录 12 月 3 日投稿，eess.AS + cs.SD 共 80 条）已可抓取，本报告从 2612.04940 - 2612.06192 区间筛出 10 篇与语音/音频强相关的论文，均为今晨 9:30 早报截稿后新增，无重复。HuggingFace Daily Papers 今日（2026-12-04 收录）audio 标签仅命中一篇，即 Caesura（2612.05410），与 arXiv 侧交叉一致。必搜的六个重磅关键词（GPT-Live 全双工、OpenAI 语音发布、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）逐条执行：本 6 小时内无新发布事件，唯一仍在发酵的是 12 月 2 日的 Gemini 4 Live / Live Translate，已作为头条新闻收录并标注事件时间。"
+}

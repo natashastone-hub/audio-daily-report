@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-04-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-04-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月4日 (周五) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">10</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期是「12 月 4 日批次正式上线」后的第一份日报。截至发稿（12 月 4 日 14:00 北京时间），arXiv 12 月 4 日这批（收录 12 月 3 日投稿，eess.AS + cs.SD 共 80 条）已可抓取，本报告从 2612.04940 - 2612.06192 区间筛出 10 篇与语音/音频强相关的论文，均为今晨 9:30 早报截稿后新增，无重复。HuggingFace Daily Papers 今日（2026-12-04 收录）audio 标签仅命中一篇，即 Caesura（2612.05410），与 arXiv 侧交叉一致。必搜的六个重磅关键词（GPT-Live 全双工、OpenAI 语音发布、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）逐条执行：本 6 小时内无新发布事件，唯一仍在发酵的是 12 月 2 日的 Gemini 4 Live / Live Translate，已作为头条新闻收录并标注事件时间。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.06192" target="_blank">Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Haoning Xu, Zhaoqing Li, Shuang Liu, Huimeng Wang, Youjun Chen, Wenqian Cui, Jiajun Deng, Tianzi Wang, Wang Geng, Xiang Wen, Xunying Liu</span></div>
+      <div class="abstract">语音语言模型把几秒音频编码成上百个声学 token，一次前向预测多个 token 能缩短合成时间，但训练时插入额外预测位会挤占每条序列里真实语音的空间。MSMTP 换了个做法：把连续的语音 token 片段在原位替换成 mask，让解码器学会「历史缺失一部分也要预测下一个真实 token」。推理时由原生输出头从最后一个真实位置加 K 个追加 mask 预测最多 K+1 个 token，直接提交并从 cache 里删掉 mask，不需要草稿模型也不需要验证阶段。VocalNet-8B 上四个 epoch 的 MSMTP 只花 116 GPU 小时（TiDAR 适配 161、YLKF 适配 467）；SEED-TTS 中英文在 K=2 时把波形合成加速 1.34-1.77 倍，CosyVoice 3 上字/词错率仅涨 1.23/1.38 个百分点，五人听测自然度 4.40-4.95。论文已被 AAAI 2027 接收。</div>
+      <div class="tags"><span class="tag">语音语言模型</span><span class="tag">多 token 预测</span><span class="tag">TTS 加速</span><span class="tag">AAAI 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.06192" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.06192" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05410" target="_blank">Learning to Speak Before Learning to Read: Conversational Speech Pretraining for Text-to-Speech</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Bagzhan Karl</span></div>
+      <div class="abstract">多数 TTS 在朗读语料上训练，所以听起来也像朗读：均匀、干净、过于完美。Caesura 先「学说话再学认字」：第一阶段用 515M 语音语言模型在约 9.6 万小时无转写的对话语音（Mimi codec token）上预训练；第二阶段把文稿、音色 prompt、可选的对家一轮话拼在目标语音前做单序列微调（7,053 小时转写数据），新输入全零初始化，等于严格从预训练模型出发。同等朗读数据预算下，预训练起点首个码本验证损失低 0.19 nats、声学码本低 0.86 nats，UTMOS 高 0.9；单次采样的读音准确率并未因此提升，真正修掉难词错误的主要是文本归一化而不是音素输入。模型语速接近真实对话、会自己加语气词，音色 prompt 用得很重而对家那一轮几乎不被利用。30 条测试集上词错率 0.016（单次 0.025），代码与权重以 Apache-2.0 放出。</div>
+      <div class="tags"><span class="tag">语音合成</span><span class="tag">对话语音预训练</span><span class="tag">低资源文本</span><span class="tag">开源权重</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05410" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05410" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05869" target="_blank">TurnBench (v1) Can Be Solved Without Predicting Turn-Taking: Lessons for Turn-Taking Benchmarks</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Gabriel Skantze</span></div>
+      <div class="abstract">这篇是给「全双工」「轮次预测」类评测泼冷水的一篇。作者指出 TurnBench 原版打分（现称 v1）根本不预测轮次也能接近满分：基于语音活动的因果规则在误报上限内达到 EOT 召回 0.984、打断召回 0.997，而 VAP 预测基线几乎没额外贡献——因为系统能同时观察双方、窗口开放 3 秒，对方一开口就能判定轮次结束。更严的 event-based 变体又引入新捷径：正负样本过滤方式不同，一个 VAD 门控就能把 VAP 分数翻倍。作者改为在固定决策点对概率打分、两类样本同口径过滤、用无阈值指标，此时当前语音活动接近随机，VAP 的 AUC 只有 0.80（EOT）/0.76（INT），但「最近说话时长」和语音概率仍有信息量。TurnBench 作者已采纳该协议。</div>
+      <div class="tags"><span class="tag">全双工</span><span class="tag">轮次预测</span><span class="tag">评测基准</span><span class="tag">对话交互</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05869" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05869" target="_blank">🔗 PDF</a> <a href="https://github.com/gabriel-skantze/turnbench-shortcuts" target="_blank">🔗 GitHub</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05671" target="_blank">EmoPilot: Label-Free Emotion Cue Prediction for Zero-Shot Text-to-Speech</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Yiyang Chen, Tianze Xu, Aref Farhadipour, Sergio Burdisso, Pawel Cyrta, Volker Dellwo, Srikanth Madikeri, Ricard Marxer, Petr Motlicek</span></div>
+      <div class="abstract">零样本 TTS 能从几秒参考音克隆音色，但要「有感情」仍得人工给情绪 prompt，长篇生成里每句都要换情绪就变成体力活。已有自动化方案把文本映射到离散情绪标签，可这种抽象会把细微不同的表演压成同一类。EmoPilot 干脆不要标签：直接从目标文本（可叠加说话人 prompt）预测 TTS 后端的情感 embedding，训练信号只用成对音频 embedding，不需要情绪类别也不需要 VAD 标注；预测出的 embedding 支持音频 prompt 检索或直接做隐空间条件。在 MSP-Podcast + IndexTTS2 上，最好的无标签检索方案拿到 0.81 的 prompt 级余弦相似度和 3.42 的 G-MOS，逼近用真情绪 prompt 的 3.67 上限。论文被 SLT 2026 接收。</div>
+      <div class="tags"><span class="tag">语音合成</span><span class="tag">情感控制</span><span class="tag">零样本</span><span class="tag">SLT 2026</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05671" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05671" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05670" target="_blank">Heard but Not Spoken: Locating and Mitigating the Paralinguistic Bottleneck in Spoken Language Models with Warning-Elicited Preference Training</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Hsiao-Ying Huang, Abdelrahman Mohamed, Hung-yi Lee</span></div>
+      <div class="abstract">语音语言模型在语音到语音交互里常常「副语言不合适」，但问题出在哪一层一直不清楚。作者把响应生成拆成感知、决策、实现三段来查：副语言属性其实可以线性解码出来，却不稳定地指导响应决策；Behavior-Warning 提示能改善回答内容多于表达方式，而与属性相关的区分在最后的语音生成层还会衰减，提示也补不回来。为此提出 Warning-Elicited DPO：用模型自己按 guideline 生成的响应作为偏好监督，让单次生成就带上副语言意识、不需要额外引导。最好变体在 SpeechParaling-Bench 上对固定参考的胜率从 37.0% 提到 58.1%，EchoMind 上从 33.2% 到 53.6%，同时超过它的两遍提示版本，且在 VoiceBench 上保持通用能力。</div>
+      <div class="tags"><span class="tag">语音语言模型</span><span class="tag">副语言</span><span class="tag">DPO</span><span class="tag">语音到语音</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05670" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05670" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05293" target="_blank">Listen, Then Resynthesize: Streaming Target Speaker Extraction with Target-Aware Semantic Conditioning</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Xu Li, Yanglin Zhang, Mingdong Yu, Zhizheng Wu</span></div>
+      <div class="abstract">生成式目标说话人提取大多以整段语音为条件，不适合流式；上下文一短，现有流式模型的可懂度和听感就掉。这篇的做法是「先听清再重合成」：TS-ASR 逐 chunk 转写目标说话人的内容，再由 codec 语言模型逐帧生成目标语音，条件是识别出的文本、TS-ASR 的 target-aware 语义特征和混合信号的 codec token。单个模型支持 80 ms 到 2 s 的 chunk，也能离线推理。Libri2Mix 上每个 chunk size 的可懂度都优于以往流式生成式 TSE，听感接近离线生成模型，并且在单张 GPU 上实时、首包延迟很低。代码与模型在 AmphionTeam/Listen-Then-Resynthesize 开源。</div>
+      <div class="tags"><span class="tag">目标说话人提取</span><span class="tag">流式</span><span class="tag">生成式</span><span class="tag">开源</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05293" target="_blank">🔗 arXiv</a> <a href="https://github.com/AmphionTeam/Listen-Then-Resynthesize" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05282" target="_blank">Reveal Time Distribution Distillation: Accelerating Masked Diffusion Text to Speech</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Akash Paswan, Srinivasan Umesh</span></div>
+      <div class="abstract">掩码离散扩散 TTS 并行预测神经 codec token，但少步推理会强迫模型在上下文没定型前就做不可逆决定。作者提出 reveal-time 分布蒸馏（RTD）：从一个完整细化轨迹里为每个 cell 抽取专属目标，训练低秩的少步适配器。冻结的 32 步教师与学生共享同阶段的 corrupted 真值画布，每个 mask cell 学的是教师在自己 reveal 时刻的软后验。在 OmniVoice 上，8 步推理把 LibriSpeech-PC 的 WER 从 2.332% 降到 1.604%，4 步从 7.733% 降到 2.318%，同时保留 3.360 倍 / 5.819 倍加速；只用英文训练的适配器还顺带改善了印地语和泰米尔语合成。</div>
+      <div class="tags"><span class="tag">扩散 TTS</span><span class="tag">蒸馏</span><span class="tag">少步推理</span><span class="tag">多语言</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05282" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05282" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05889" target="_blank">When the Output Goes Silent: Diagnosing Temporal Readout Mismatch in Streaming Sortformer</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Wenxuan He, Zewei Li, Yongke Yang, Yunpeng Li, Yuze Li, Yin Cao, Shan Liang</span></div>
+      <div class="abstract">流式端到端说话人日志里，「漏输出」本身不告诉你语音证据是丢了还是没读出来。作者在 Streaming Sortformer 上追查这个歧义：单说话人语音时所有说话人槽位同时失活的「全槽抑制」占漏检时长的 48.2%。往里追发现正确的说话人往往仍是排名最高的，被抑制的语音在说话人头之前也仍可与静音分开；能拿到更早的隐状态会明显改善分离，保留顺序再涨一点。作者称之为「时序读出失配」：证据分布在多个隐状态里，却没被逐帧头充分利用。据此提出 HTR（Hidden-Evidence Top-Slot Recovery）：不重训 Sortformer，只用一个轻量因果 reader 读 head 前的状态序列检测漏检语音，再用原始排序定说话人。三个语料上 pooled DER 降 4.08-4.64 个点。论文投 ICASSP 2027。</div>
+      <div class="tags"><span class="tag">说话人日志</span><span class="tag">流式</span><span class="tag">读出接口</span><span class="tag">ICASSP 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05889" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05889" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05689" target="_blank">Long-Form Joint Speech and Gesture Synthesis from Text with Diffusion Forcing</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Sen Yan, Éva Székely, Jonas Beskow, Gustav Eje Henter</span></div>
+      <div class="abstract">面对面交流同时用语音和手势，因此有把两者从文本一起生成的研究，但长时段保持多模态连贯很难。Mahjong 是一个统一的 flow-matching 框架，直接从文本联合生成长篇语音和 3D 手部/身体动作，核心是受 Diffusion Forcing 启发的三层噪声调度，使 chunk 级自回归能稳定接续；它也支持音色与手势风格模仿。与 9 个语音驱动手势系统及 2 个文本条件联合生成系统对比，语音质量高、手势生成强于 TTSG 同类，手势质量与跨模态对齐与 SDG 系统可比；长文生成里分段质量稳定、边界处时间连续。</div>
+      <div class="tags"><span class="tag">语音合成</span><span class="tag">手势生成</span><span class="tag">流匹配</span><span class="tag">长文生成</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05689" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05689" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.04940" target="_blank">2D Learned Speech Compression with Content-Adaptive Time-Frequency Modeling</a></h4>
+      <div class="meta"><span>📅 2026-12-04（12 月 3 日投稿）</span><span>👥 Yuhan Liu, Jun Xu, Fengxi Zhang, Zhengxue Cheng, Li Song</span></div>
+      <div class="abstract">神经语音编解码器多把语音压成一维序列，跨采样率时难以显式建模时频结构。CA2D 把学到的图像压缩搬到复数 STFT 的二维时频场上：按局部内容组织 token、稳定熵跳过、把多路码流合并成紧凑比特流。一个 69M 参数模型统一处理 16 / 24 / 48 kHz，不需要分采样率分支。约 800 bps 下质量与 BigCodec（159M、1040 bps）相当或更好；48 kHz 下与 6 kbps 的 FlowDec 可比。</div>
+      <div class="tags"><span class="tag">神经音频编解码</span><span class="tag">时频建模</span><span class="tag">低码率</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.04940" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.04940" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>谷歌 Gemini 4 Live / Live Translate 持续发酵：首包音频 0.39 秒，τ-Voice 2.0 高思考档 79.6%</h4>
+      <p>Google DeepMind 12 月 2 日发布两款原生音频模型：实时对话的 Gemini 4 Live 与同传的 Gemini 4 Live Translate。第三方 Artificial Analysis 测试里，Gemini 4 Live 从用户说完到开口仅 0.39 秒（上代 3.8 Live 1.18 秒，Grok Voice 3.0 0.81 秒，GPT-Live-1 1.24 秒），并引入按轮可调的思考档位；高思考档在语音 Agent 基准 τ-Voice 2.0 上从 65.1% 升到 79.6%。Live Translate 覆盖 70 多种语言，起译等待从 3 秒以上压到 2 秒内，新增自动回声消除。今天上午仍有中文媒体复核这批数字，热度未退。注意：79.6% 为厂商/第三方自测，发布页未给企业定价。 <a href="https://aideepthink.cn/news/202612-google-gemini-4-live-latency-translate" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Inworld Inference 日处理超 1 万亿 Token，实时语音基础设施开始按「量」说话</h4>
+      <p>与 Gemini 4 Live 同日被记录的行业数据：Inworld 的推理服务日处理量已超 1 万亿 token，主要服务需要实时交流的消费级语音产品。对做实时语音 Agent 的团队来说，这个数字比模型榜单更能说明「全双工/低延迟」已经从 demo 进入规模化账单阶段。 <a href="https://blog.csdn.net/agora_cloud/article/details/171821607" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-04-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
