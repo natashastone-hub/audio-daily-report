@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-04</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-04</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月4日 (周五) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">4</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期 arXiv 侧是「空窗 + 补录」。截至发稿（12 月 4 日 09:40 北京时间），arXiv 最新一批公告仍是 12 月 3 日那一批（eess.AS 新投稿仅 3 条 + 1 条 cross-list，cs.SD 新投稿 9 条），且这批内容昨日早报与午报已基本覆盖；12 月 4 日这一批（收录 12 月 3 日投稿）在发稿时尚未上线，因此今日无真正「新增」条目。为不空手，本期补录 4 篇昨日午报截稿（12 月 2 日 16:56 UTC）之后才挂出的论文：SparkStreamer（18:04）、VoxPivot（17:14）、希腊方言 Whisper（14:55，cs.CL 分类下故此前未扫到），以及 12 月 3 日首次上架 cs.SD 的 Swarlekha。另附观察：Hugging Face 上 higurashi-ai 的 Haru 全双工语音系列已从 4B 扩到 Haru-122B-A10B-Preview（GGUF 版 12 月 2 日上线，热度尚低），开源全双工正在往大参数侧试探，但目前既无技术报告也无可比评测，暂不作为今日正式条目。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.04263" target="_blank">SparkStreamer：把 33B 音视频扩散模型改成「边生成边播」——4 张 5090 上 20 秒片子 96.6 秒出，单卡也能跑完整模型</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Yuxi Liu, Zhengyang Huang, Haiming Sun, Shikun Ruan, Tengxu Sun, Tianle Liu, Baole Ai, Ang Wang 等</span></div>
+      <div class="abstract">MiniMax-H3 是 33B 的扩散模型，能生成带立体声的视频，质量是小模型做不到的，但它只能整段离线渲染，权重也塞不进消费级显卡。SparkStreamer 把它改造成流式：冻结的 H3 一次只生成一个 chunk（5 个 latent 对应 0.7 秒 24fps 画面，4 步去噪），条件可以是文本、首帧加相机轨迹，可连续生成 20 秒视频。关键做法是把稀疏注意力和 MXFP8 量化当作「训练阶段」而不是事后手术，各自插在流式化之后才可学的位置，于是发布出来的就是加速后的模型本身。效果：4 张 H200 上 20 秒 rollout 比原生 H3 快 22.0 倍（DiT 33.0 秒、14.6 fps）；4 张无 NVLink 的消费级 RTX 5090 上，Stage-5 模型端到端 96.62 秒生成 20 秒视频（比 50 步原生 H3 的 2250 秒快 23.3 倍），且每 chunk 延迟恒定；单张 RTX 5090 就能跑这个完整 33B 音视频模型，6.6 秒的请求用 126.7 秒完成、峰值显存 29.1 GiB。代码已开源在 AlibabaResearch/SparkDiffusion，项目页带 demo。</div>
+      <div class="tags"><span class="tag">音视频生成</span><span class="tag">流式生成</span><span class="tag">扩散 Transformer</span><span class="tag">稀疏注意力</span><span class="tag">量化</span><span class="tag">端侧部署</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.04263" target="_blank">🔗 arXiv</a> <a href="https://github.com/AlibabaResearch/SparkDiffusion" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.04187" target="_blank">VoxPivot：单路采集下「该切哪个摄像头」本身也要学——按干扰人反转机位，SI-SDRi 比最佳固定机位高 0.83 dB，吃掉 94.2% 的 oracle 上限</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Haoyang Wu, Ziqian Wang, Shoudong Han, Taoran Fu, Chaoyue Li, Heng Li, Wen Yang 等</span></div>
+      <div class="abstract">音视频目标说话人提取（AV-TSE）用面部视频从单麦混合信号里捞回指定的人，但在「只能开一路摄像头」的约束下，系统必须只用已经听到的音频和当前画面来决定看哪儿。作者先给了一个反直觉的观察：即使目标视频和提取器都不变，只换掉干扰说话人，就可能把「哪个视角更好」整个反转过来——所以固定选一个「最优机位」在原理上就不够。VoxPivot 是一个因果的机位选择策略：用音视频前缀统计量预测两个视角之间的提取质量差，训练信号来自离线双视角重放（混合信号与提取器都固定），推理时只用音频统计、嘴部运动以及两者的相关性，不看备选视角、也不看未来帧。理论侧给出必要条件：要超过最佳固定机位，前缀条件下的期望质量差必须同时取到正值和负值，仅有「视角反转」不够。在 1,248 条留出演员的混合信号上，VoxPivot 比最佳固定机位把 SI-SDRi 提高 0.829 dB，拿回逐条 oracle 上限的 94.2%；相比只用音频的 ridge 选择器多 0.121 dB，并把「有害切换」从 79 次压到 35 次；优势在 6 个演员折和 3 个提取骨干上都成立。</div>
+      <div class="tags"><span class="tag">目标说话人提取</span><span class="tag">音视频</span><span class="tag">主动感知</span><span class="tag">机位选择</span><span class="tag">因果推理</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.04187" target="_blank">🔗 arXiv</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.03953" target="_blank">给 Whisper 补方言课：借邻近语言做增广 + 识别/翻译多任务 + 分阶段课程，三种低资源希腊方言全面超过常规微调</a></h4>
+      <div class="meta"><span>📅 2026-12-02</span><span>👥 Antigoni Klimi, Dimitrios Damianos, Stavros Bompolas, Vivian Stamou, Stella Markantonatou, Vassilis Katsouros, Georgios Paraskevopoulos</span></div>
+      <div class="abstract">低资源方言 ASR 的老问题是：方言标注少、标准语数据多，直接微调容易把模型拽回标准语。作者提出一个由三根柱子组成的统一框架：（1）用相邻的「供体语言」做数据增广；（2）多任务学习，把语音识别和语音翻译放在一起联合训练，让跨语言监督成为正则；（3）分阶段课程——先做跨语言翻译和供体语言监督，再逐步过渡到方言专属 ASR。在塞浦路斯、克里特、麦西尼亚三种低资源设置上，该方法在不同模型规模下都稳定优于常规微调；消融显示「课程学习」与「多任务监督」的协同是有效适配的必要条件，单独拿掉任一项收益就大幅缩水。论文 5 页，已被 Interspeech 2026 接收。</div>
+      <div class="tags"><span class="tag">语音识别</span><span class="tag">低资源</span><span class="tag">方言</span><span class="tag">Whisper</span><span class="tag">课程学习</span><span class="tag">多任务学习</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.03953" target="_blank">🔗 arXiv</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.02468" target="_blank">Swarlekha：一张卡 60 小时把 Chatterbox 改成尼泊尔语 TTS——Devanagari BPE + r8 LoRA，MOS 4.09、音色余弦 0.92</a></h4>
+      <div class="meta"><span>📅 2026-11-04（12 月 3 日首次上架）</span><span>👥 Indra Prasad Sapkota, Sneha Chhetri, Ashish Sigdel, Sijan Paudel, Nabin Lamichhane</span></div>
+      <div class="abstract">把预训练语音合成模型迁移到低资源语言，是最便宜也最容易被低估的一条路。Swarlekha 是 Resemble AI 的 Chatterbox 的尼泊尔语适配：自建 Devanagari 字节对编码分词器，只对 T3 语音 token 预测器做 rank-8 LoRA，说话人编码器、声学生成器和声码器全部保持预训练权重不动。语料来自 OpenSLR 的公开尼泊尔语音频与转写，流程包括音频标准化、VAD、切分和 manifest 构建；训练/验证集分别 9,213 / 484 条，平均时长 3.52 / 3.55 秒。训练用 FP16、microbatch 为 1、16 步梯度累积，跑了 60 多小时、在 50,000 步计划的第 35,900 步停止，最佳验证损失 2.1919（第 35,000 步）。30 份有效听测在自然度、发音、音质、音色相似度四项上综合 MOS 4.09/5；客观侧说话人嵌入余弦相似度 0.92、基频 RMSE 6.68 Hz、音高相关 0.93。作者还做了带尼泊尔语/英语双通道、参考音频输入、进度回显与下载的 Web 应用，代码已开源。结论是「在受限算力下适配预训练语音 token 流水线」确实可行，接下来要优先解决参考音频质量、发音与评测可复现性。</div>
+      <div class="tags"><span class="tag">语音合成</span><span class="tag">低资源语言</span><span class="tag">LoRA</span><span class="tag">零样本声音克隆</span><span class="tag">Chatterbox</span><span class="tag">开源</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.02468" target="_blank">🔗 arXiv</a> <a href="https://github.com/bishal2059/swarlekha" target="_blank">🔗 GitHub</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Salesforce 开源 SOV-Omni-1-Mini：Whisper 编码器 + Gemma 4 31B 缝成单模型，语音直接进、工具直接调，三个语音榜开源第一</h4>
+      <p>Salesforce 的 Missionforce Sovereign AI 团队 12 月 3 日以 Apache 2.0 放出 SOV-Omni-1-Mini：把语音编码器（Whisper 系）与 Gemma 4 31B 骨干拼成单一模型，省掉「ASR → LLM」交接时的信息损耗，两条用法——单向的 speech-to-action（听一句请求、规划步骤、调工具，比如用语音改 CRM 记录）与双向的 speech-to-speech（自己理解每一轮并组织回复，再由任选 TTS 发声），并给了把两者串成可用语音 Agent 的初始 harness。榜单口径（截至 2026-12-03）：τ-Voice 2.0 解决率 44.9%，开源第一（总榜第 12）；Scale AI 的 Audio MultiChallenge 通过 59.69%，开源第一（文本输出总榜第 5）；VoiceBench 90.60，开源第一；Artificial Analysis 的 Big Bench Audio 97.0%，开源第二（总榜第 11），高于 GPT-Live-1（Astra, medium）的 90.1% 与 GPT-Realtime-2.1（High）的 95.8%。边界也说清楚了：仅支持英文、按轮次交互不支持打断、需单张 80GB H100/H200，多语言与全双工版本没有时间表。 <a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-04') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
