@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-05</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-05</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月5日 (周六) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">7</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为周六早报。arXiv 的「Fri 4 Dec」公告批（12 月 3 日投稿）昨天 14:03 的午报已覆盖过一轮，本日 09:34 前无新一批公告，因此 24 小时内没有全新论文；今日重点是把昨日午报漏掉的 7 篇（含 12 月 2 日晚过截止时间、随该批上架的 2 篇）补齐。新闻侧 24 小时内未检索到重大语音/Audio 发布（OpenAI GPT-Live、Gemini 4 Live 均在 12 月 2–3 日已发布并收录），以下 3 条为此前早报/午报未收录的补录。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05123" target="_blank">EduCS：1456 小时中英混说教学语料 + IPA 标注，微调 CosyVoice3 后混说 WER 与发音准确率双赢</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-03 投稿）</span><span>👥 Chang Liu, Yuan-Jie Dong, Rui Song, Ya-Jun Hu, Lei Sun, Jian-Qing Gao</span></div>
+      <div class="abstract">针对中英混说（code-switched）语音生成缺少大规模高质量数据的问题，作者构建 EduCS：1456 小时教学场景中英混说语料，处理长音频的流水线把人生分离、说话人日志、多模态大模型上下文标注和基于 ASR 的文本过滤串起来，转写保留标点、真实口语形式，并用 IPA 标注音素示范。同时给出 EduCS-eval 与 EduCS-eval-IPA 两个评测集，分别考察混说生成质量与 IPA 发音准确率。用离散语音 token 微调 CosyVoice3、用连续表示微调 dots.tts-soar 后，混说可懂度与自然度均有提升；在相同数据时长与训练预算下，用 EduCS 子集微调比用 TALCS 微调 WER 更低、自然度偏好更高；在 EduCS-eval-IPA 上，其 IPA 发音准确率显著高于支持英文音素输入的开源 TTS。</div>
+      <div class="tags"><span class="tag">TTS</span><span class="tag">Code-Switching</span><span class="tag">语料库</span><span class="tag">IPA</span><span class="tag">CosyVoice3</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05123" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05123" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05198" target="_blank">Paxa PoopeyASR：50.5M 参数按「音节速率」算的泰英识别器，泰语加权 CER 13.33 拿下开源最低、CPU 上 161 倍实时</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-03 投稿）</span><span>👥 Pakorn Nathong, Phatrasek Jirabovonvisut, Chompakorn Chaksangchaichot</span></div>
+      <div class="abstract">论文回答两个问题：一个准确识别器最少需要多少算力，以及小模型如何向大模型学习。作者指出在公开泰语基准上，0.6B–1.7B 的多语种微调模型反而不如 114M/337M 的泰语 FastConformer，且在 CPU 上慢得多。Paxa PoopeyASR 把算力按音节分配：50 fps 的浅层编码器预测音素并定位音节边界，深层编码器每音节只跑一次（约 4.4 次/秒），再由 CTC 解码出字符；训练时两个速率的蒸馏头对齐 Qwen3-ASR 音频编码器的中间层，文本全部从转写中学。六个公开泰语测试集上加权 CER 13.33，为开源模型最低（337M 的 VISAI OpenSpeech 为 13.48），每秒钟音频仅耗 2.0 GFLOP，官方代码在 8 线程 CPU 上 161 倍实时，int8 引擎可达 394 倍；与同尺寸同数据、25 fps 的 CTC 识别器相比，误差相对降低 13%、算力少 39%。权重与推理代码已开源。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Efficient</span><span class="tag">On-Device</span><span class="tag">Distillation</span><span class="tag">Thai</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05198" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05198" target="_blank">🔗 PDF</a> <a href="https://huggingface.co/paxalabs/paxa-poopeyasr-50m" target="_blank">🔗 HuggingFace</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.04530" target="_blank">GASA：把「文生音频」拆成 25 个字段逐个打分——11 个模型在 2500 条 prompt 上，字段间差距远大于模型间差距</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-02 晚投稿，过截止时间顺延）</span><span>👥 Yuan Zhang, Sripathi Sridhar, Amy K. Hoover, Swen E. Gaudl, Mark J. Nelson, Mark Cartwright</span></div>
+      <div class="abstract">文生音频的生成能力已经跑在评测方法前面：现有指标把整段生成与整条 prompt 对比，无法指出漏了哪一部分。作者提出 GASA 基准，把场景描述的属性组织成 25 个字段，用大型音频语言模型逐字段判定对齐程度；为防止判官「只听文本先验」，先在高斯噪声对照下筛出真正依赖音频的探针，再由人工在同一批探针上标注生成音频，确认判官能识别 25 个字段中的 23 个并给出每个字段的分数上限。用这套判官评测 11 个模型、2500 条生成 prompt（每字段 100 条）后发现：分数在字段之间的差异远大于在模型之间的差异，且每个模型都有若干字段贴近对照水平；声源身份最强、静态声学属性最弱，音高与音色「变化」比「静态水平」还原得更准。代码、数据与 demo 均公开。</div>
+      <div class="tags"><span class="tag">Text-to-Audio</span><span class="tag">Benchmark</span><span class="tag">Evaluation</span><span class="tag">Audio LLM</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.04530" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.04530" target="_blank">🔗 PDF</a> <a href="https://github.com/sinc-laboratory/gasa-benchmark" target="_blank">🔗 GitHub</a> <a href="https://sinc-lab.com/gasa-demo/" target="_blank">🔗 Demo</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.06005" target="_blank">Eclipsa Audio 的开放双耳渲染器 OBR 做感知调优：v2_Ambient 追平或超过三款商业渲染器</a></h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-03 投稿）</span><span>👥 Katarzyna Sochaczewska, Tomasz Rudzki, Luca Resti, Jan Skoglund, Felicia Lim, Jani Huoponen, Gavin Kearney</span></div>
+      <div class="abstract">论文给出对 Open Binaural Renderer（OBR，为基于 IAMF 规范的空间音频容器 Eclipsa Audio 开发）做大规模听测与调优的方法论，对象是 7.1.4 声道的基于声道内容。评测分三段：预实验收集整体听感（OLE）评分与定性反馈，中段研究 Ambisonic 阶数的影响，主实验考察包围感、外化感、音色平衡、人声质量与 OLE，并与成熟渲染方案对比。作者同时提出基于熵与耳间相干的客观分析框架（能量熵 EE、谱熵 SE、球面声学空间熵 SASE、耳间相干 IC）：SE 稳定跟踪音色平衡，IC 能区分 OBR 各配置与基准渲染器，SASE 可预测 OLE 与音色平衡。经过迭代调优得到的 OBR v2_Ambient 在三款商业渲染器面前达到或超过其水平。</div>
+      <div class="tags"><span class="tag">Spatial Audio</span><span class="tag">Binaural Rendering</span><span class="tag">IAMF</span><span class="tag">Listening Test</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.06005" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.06005" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05860" target="_blank">audioDIME：音乐 QA 里音频到底「必要」还是「充分」——单模态贡献常够用但很少必需，交互特征才关键</a></h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-03 投稿）</span><span>👥 Flavio Ingenito, Luca Comanducci, Francesca Ronchini, Paolo Bestagini</span></div>
+      <div class="abstract">音频大模型在音乐理解上进展很快，但它们如何融合音频与文本仍不清楚，常规归因方法也无法检验被归因的特征在扰动后是否必要或充分。作者把 DIME 适配到 Qwen2.5-Omni-7B 与 AudioFlamingo3，在 HumMusQA 上拆解单模态贡献与多模态交互项，并通过掩码评估其必要性与充分性。结果显示：两个模型上音频的单模态贡献往往「充分」但很少「必要」，而交互特征的必要性显著更高，在完整输入下其贡献接近文本。作者据此认为，音频主要通过「与问题的交互」而非作为独立决策信号来影响预测。</div>
+      <div class="tags"><span class="tag">Audio LLM</span><span class="tag">Music QA</span><span class="tag">Interpretability</span><span class="tag">Attribution</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05860" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05860" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.04554" target="_blank">把耳蜗做成可微分层：Slaney 提出可进标准训练循环的生物物理听觉模型，为「超个性化助听」铺路</a></h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-02 晚投稿，过截止时间顺延）</span><span>👥 Malcolm Slaney, Matthew B. Fitzgerald</span></div>
+      <div class="abstract">人耳能在近 100 dB 动态范围上工作，靠机械与电生理机制把宽动态音频压成低动态的神经脉冲串；常规神经网络难以复现这种自适应性，往往依赖会损失参数精度与动态范围的蒸馏。作者给出可完全微分的生物物理模型：把耳蜗滤波与自适应反馈环结合，并证明这种「非矩阵式」网络可以无缝嵌入标准机器学习训练循环，通过优化拟合单个受试者特有的听觉能力。论文详述架构、展示针对特定受试者的拟合结果，并给出将其集成进完整超个性化助听器的路线。</div>
+      <div class="tags"><span class="tag">Auditory Model</span><span class="tag">Hearing Aid</span><span class="tag">Differentiable</span><span class="tag">Cochlear</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.04554" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.04554" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05214" target="_blank">自监督语音表征里的「全球英语口音地图」：中间层口音距离与地理、人群遗传、词汇距离显著相关</a></h4>
+      <div class="meta"><span>📅 2026-12-04 上架（12-03 投稿）</span><span>👥 Tuukka Törö, Antti Suni, Juraj Šimko</span></div>
+      <div class="abstract">作者研究二语（L2）英语口音在自监督语音模型（S3M）潜空间中的结构。用受控的朗读英语数据集，比较预训练模型与语种识别微调模型的逐层表征，发现中间 Transformer 层的口音表征，其两两距离与说话人母语背景语言之间的地理距离、人群遗传距离和词汇距离显著相关；与母语（L1）数据对比显示语言距离结构与口音距离结构高度对应，但口音表征聚类更紧密，可能是因为控制语言内容后共享音段特征更清晰。聚类主要反映地域与接触关系，其紧密度随英语在当地制度化程度变化，且更多体现地理邻近与历史人群关系而非语系亲缘；音素级分析显示不同音段对口音分组的贡献不均，部分音段呈现可解释的 L1 迁移模式。</div>
+      <div class="tags"><span class="tag">Self-Supervised</span><span class="tag">Accent</span><span class="tag">Speech Representation</span><span class="tag">Phonetics</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05214" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05214" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>补录 | 聆芯智语 LingX-Live-1 双杀 GPT-Live-1：τ-Voice 2.0 拿 80.7%、对话动态 98.8%（12 月 2–3 日，昨日早报未收录）</h4>
+      <p>清华系公司聆芯智语（黄民烈团队，2026 年 5 月成立）的全双工实时语音模型 LingX-Live-1 在 Artificial Analysis 两项评测上超过 OpenAI GPT-Live-1（Astra, medium）：语音 Agent 任务执行 τ-Voice 2.0 得 80.7% vs 80.4%（电信场景 94.7%，高出 8.7 个百分点，航空/零售仍落后），对话动态 Conversational Dynamics 98.8% 居第二，其中轮次接续与用户附和 100%、用户打断 99.0%、停顿处理 96.4%，四项均高于对标配置；自测 Big Bench Audio 语音理解准确率 96.8%。架构为原生全双工 Thinker–Talker：Thinker 含 LM 与控制模块，在 Idle/Listen/Speak/Overlap 四态间切换，输出按语音、文本、工具调用分 Channel；流式 Talker 把内容分块转连续音频。长任务交给自研前后台 Harness（记忆、任务管理、定时提醒），后台可并行起 Agent，前台继续对话。支持声音克隆与笑声、叹息、呼吸等副语言表达。背景：11 月 30 日千问刚发布 Qwen-Audio-3.1-Live，国内全双工语音 Agent 已进入集体冲刺阶段。 <a href="https://baijiahao.baidu.com/s?id=1883453076048644503&wfr=spider&for=pc" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>补录 | Fish Audio S3 Pro：发音鲁棒性 95.8%（S2.1 为 88.1%），首包中位 80ms，另发两款转写模型（12 月 2 日）</h4>
+      <p>Fish Audio 12 月 2 日发布面向语音 Agent 的 TTS 模型 S3 Pro，并同步推出实时转写 Transcribe Stream 2 与录音转写 Transcribe 2 Pro，三者均通过 API 提供（s3-pro 定价 15 美元/百万 UTF-8 字节）。S3 Pro 主打「读错一个数字就毁掉一通电话」的场景：默认开启上下文感知归一化，按上下文判断一串数字是日期、价格、百分比、时长还是编号，并处理缩写、符号、电话号码与邮箱。官方数据：Artificial Analysis Pronunciation Robustness 总体 95.8%（S2.1 Pro 88.1%），简写 97.4%、上下文敏感词 97.1%、精确序列（代码/邮箱）91.1%；Cekura 语音 Agent 基准中电话号、价格、代码、地址、医疗术语类别 100%；首包音频中位约 40ms（自有低延迟架构）、从美西公网约 80ms、默认设置 102ms；Speech Arena 盲测 1342 Elo。支持 68 种语言（11 种原生带归一化），保留 S2.1 Pro 的风格指令、多说话人对话与短样本克隆。Transcribe Stream 2 主打边聊边识别：字母/成组念出的邮箱、订单号、金额重点优化，轮次结束信号中位 293ms，8kHz 电话录音 WER 7.22%，噪声条件下数字/人名/代码识别率 80.9%。 <a href="https://explainx.ai/blog/fish-audio-s3-pro-pronunciation-voice-agents-december-2026" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>补录 | Deepgram Flux TTS 英文音色扩到 126 个，Nova-3 新增加泰米尔语等一批语种模型（12 月 1–2 日）</h4>
+      <p>Deepgram 12 月 2 日的发布说明显示，Flux TTS（/v2/speak）新增 90 个英文音色，目录总数达 126 个且口音覆盖更广，同一版模型更新还改善了生僻词与领域专有词的发音、以及停顿节奏。同期 Nova-3 为荷兰语、法语、瑞士德语、希伯来语、意大利语、波兰语、俄语、土耳其语、祖鲁语等推出改进模型；12 月 1 日则为 22 种语言（含保加利亚语、卡纳达语、英语）更新批量与流式模型，并对 Nova-3 新增奥迪亚语、桑塔利语、南恩德贝莱语、西弗里西语。合规侧，四套自托管服务均已提供 FIPS 140-3 镜像。整体信号是：语音基础设施厂商的竞争点正从「有没有模型」转向音色库规模、发音细节与合规部署形态。 <a href="https://releases.fru.dev/companies/deepgram" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-05') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
