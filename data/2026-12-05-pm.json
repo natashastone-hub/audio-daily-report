@@ -1,0 +1,27 @@
+{
+  "note": "本期为周六午报。arXiv 周末不发布新公告批次：eess.AS 与 cs.SD 的 /new 列表在 14:00 仍停留在「Friday, 4 December 2026」（eess.AS 8 篇新投稿 + 4 篇 cross-list，cs.SD 5 篇新投稿 + 4 篇 cross-list），这批共十余篇已被昨日午报与今早报逐篇覆盖；API 侧 export.arxiv.org 本时段持续返回 429，已用列表页 + HF Daily Papers 交叉核对。因此本时段唯一新增并非新投稿，而是 HuggingFace Daily Papers 今日才上架、此前两份日报均未收录的 1 篇音视频证据定位工作（PunctumOmni）。新闻侧 09:30–14:00 无重大语音/Audio 发布：GPT-Live、Gemini 4 Live、Seed TTS 3.0、Qwen-Audio-3.1 双榜第一等均为此前已收录内容，按关键词逐条复核无新进展。",
+  "papers": [
+    {
+      "title": "PunctumOmni：不看答对没答对，只看「证据在第几秒」——音视频问答要求模型指出支撑答案的时间片段，Qwen2.5-Omni 微调 + RL 后 mIoU 38.02%，超 Gemini-2.5-Pro 13.4 个点",
+      "url": "https://arxiv.org/abs/2612.05855",
+      "date": "2026-12-04 上架（HF Daily Papers 今日收录；12-03 投稿）",
+      "authors": "Abduljalil Radman, Iram Fatima Aulakh, Ines Riahi, Zixin Guo, Jorma Laaksonen",
+      "abstract": "论文指出一个被忽略的问题：全模态大模型答对题，并不等于它真的定位到了支撑答案的音视频证据。作者构建 PunctumOmni 数据集，全部用开放权重模型自动生成，同时提供「时间证据定位」与「答案预测」两路显式监督；配套的 PunctumOmni-Bench 经人工复核，专门同时考察这两种能力。在此数据上，作者对 Qwen2.5-Omni、Qwen3-Omni、MiniCPM-o-4.5 做监督微调，并对 Qwen2.5-Omni 追加强化学习。结果：Qwen2.5-Omni 经 SFT+RL 训练后的 PunctumOmni 模型在 Bench 上时间证据定位 mIoU 达 38.02%，比基座模型提升 29.93 个百分点，分别高出 Gemini-2.5-Pro 与 Gemini-3.5-Flash 13.41 与 5.27 个百分点；外部基准上还观察到时间定位能力的迁移与答案准确率提升。同时作者强调该榜仍然很难——最好的模型也只有 38.02% mIoU，音视频「指哪打哪」远未解决。代码与项目页已公开。",
+      "tags": ["Audio-Visual QA", "Temporal Grounding", "Omni-MLLM", "Qwen2.5-Omni", "Benchmark"],
+      "highlight": true,
+      "highlight_note": "把评测从「答对率」推到「证据定位」：38.02% mIoU 这个绝对值说明连 Gemini-2.5-Pro 级别的模型在「指出第几秒」上都还很弱，这是多模态音频理解当下最真实的天花板",
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05855"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05855"},
+        {"label": "GitHub", "url": "https://github.com/abdurad/PunctumOmni"},
+        {"label": "项目页", "url": "https://abdurad.github.io/PunctumOmni/"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "⏳ 下午时段（09:30–14:00）暂无新增语音/Audio 新闻",
+      "summary": "已按「OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI」逐条独立检索，命中结果均为 12 月 1–3 日及更早的既有发布（GPT-Live 系列 7 月、Gemini 4 Live 12 月 2 日、Seed TTS 3.0 12 月 1 日、Qwen-Audio-3.1-TTS-Plus 12 月 2 日双榜第一、Fish Audio S3 Pro 12 月 2 日、Deepgram 音色扩容 12 月 1–2 日），已在昨日与今早报收录，故本轮不重复。周末厂商发布节奏本身偏慢，属正常情况。"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-05-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-05-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月5日 (周六) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">1</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为周六午报。arXiv 周末不发布新公告批次：eess.AS 与 cs.SD 的 /new 列表在 14:00 仍停留在「Friday, 4 December 2026」（eess.AS 8 篇新投稿 + 4 篇 cross-list，cs.SD 5 篇新投稿 + 4 篇 cross-list），这批共十余篇已被昨日午报与今早报逐篇覆盖；API 侧 export.arxiv.org 本时段持续返回 429，已用列表页 + HF Daily Papers 交叉核对。因此本时段唯一新增并非新投稿，而是 HuggingFace Daily Papers 今日才上架、此前两份日报均未收录的 1 篇音视频证据定位工作（PunctumOmni）。新闻侧 09:30–14:00 无重大语音/Audio 发布：GPT-Live、Gemini 4 Live、Seed TTS 3.0、Qwen-Audio-3.1 双榜第一等均为此前已收录内容，按关键词逐条复核无新进展。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05855" target="_blank">PunctumOmni：不看答对没答对，只看「证据在第几秒」——音视频问答要求模型指出支撑答案的时间片段，Qwen2.5-Omni 微调 + RL 后 mIoU 38.02%，超 Gemini-2.5-Pro 13.4 个点</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04 上架（HF Daily Papers 今日收录；12-03 投稿）</span><span>👥 Abduljalil Radman, Iram Fatima Aulakh, Ines Riahi, Zixin Guo, Jorma Laaksonen</span></div>
+      <div class="abstract">论文指出一个被忽略的问题：全模态大模型答对题，并不等于它真的定位到了支撑答案的音视频证据。作者构建 PunctumOmni 数据集，全部用开放权重模型自动生成，同时提供「时间证据定位」与「答案预测」两路显式监督；配套的 PunctumOmni-Bench 经人工复核，专门同时考察这两种能力。在此数据上，作者对 Qwen2.5-Omni、Qwen3-Omni、MiniCPM-o-4.5 做监督微调，并对 Qwen2.5-Omni 追加强化学习。结果：Qwen2.5-Omni 经 SFT+RL 训练后的 PunctumOmni 模型在 Bench 上时间证据定位 mIoU 达 38.02%，比基座模型提升 29.93 个百分点，分别高出 Gemini-2.5-Pro 与 Gemini-3.5-Flash 13.41 与 5.27 个百分点；外部基准上还观察到时间定位能力的迁移与答案准确率提升。同时作者强调该榜仍然很难——最好的模型也只有 38.02% mIoU，音视频「指哪打哪」远未解决。代码与项目页已公开。</div>
+      <div class="tags"><span class="tag">Audio-Visual QA</span><span class="tag">Temporal Grounding</span><span class="tag">Omni-MLLM</span><span class="tag">Qwen2.5-Omni</span><span class="tag">Benchmark</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05855" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05855" target="_blank">🔗 PDF</a> <a href="https://github.com/abdurad/PunctumOmni" target="_blank">🔗 GitHub</a> <a href="https://abdurad.github.io/PunctumOmni/" target="_blank">🔗 项目页</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>⏳ 下午时段（09:30–14:00）暂无新增语音/Audio 新闻</h4>
+      <p>已按「OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI」逐条独立检索，命中结果均为 12 月 1–3 日及更早的既有发布（GPT-Live 系列 7 月、Gemini 4 Live 12 月 2 日、Seed TTS 3.0 12 月 1 日、Qwen-Audio-3.1-TTS-Plus 12 月 2 日双榜第一、Fish Audio S3 Pro 12 月 2 日、Deepgram 音色扩容 12 月 1–2 日），已在昨日与今早报收录，故本轮不重复。周末厂商发布节奏本身偏慢，属正常情况。</p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-05-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
