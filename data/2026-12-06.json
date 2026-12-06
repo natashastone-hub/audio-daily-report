@@ -1,0 +1,5 @@
+{
+  "note": "本期为周日早报（时间窗口 2026-12-05 09:30 — 2026-12-06 09:34，Asia/Shanghai）。arXiv 周末不发布新的公告批次：eess.AS 与 cs.SD 的 /new 列表截至发稿仍停留在「Friday, 4 December 2026」（eess.AS 12 篇 = 8 篇新投稿 + 4 篇 cross-list，cs.SD 9 篇 = 5 篇新投稿 + 4 篇 cross-list，按 arXiv ID 去重后 17 篇），这 17 篇已被 12 月 4 日午报、12 月 5 日早报与 12 月 5 日午报逐篇覆盖，本时段无新增。HuggingFace Daily Papers 侧同样冻结在 2026-12-04：当日 78 条里 audio 相关仅 3 条（Learning to Speak Before Learning to Read、PunctumOmni 等），均已收录。抓取路径方面，export.arxiv.org 首次请求返回 429，已改用「最新 50 条 Atom 输出 + arxiv /recent 列表页 + HF Daily Papers」三路交叉核对，三路结论一致：过去 24 小时没有新的论文。新闻侧按「OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI」六组关键词逐条检索，24 小时窗口内无新的语音 / Audio 产品发布或重大动态；Gemini 4 Live 与 Live Translate、聆芯智语 LingX-Live-1、Fish Audio S3 Pro、Deepgram Flux 等均为此前日报已收录内容（12 月 2—4 日）。下一批 arXiv 公告预计在北京时间 12 月 7 日（周一）上午到达，其中包含 12 月 4 日（周五）投稿，将在明日早报补齐。今日日报如实留空，不用旧内容填充。",
+  "papers": [],
+  "news": []
+}
