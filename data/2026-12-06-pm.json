@@ -1,0 +1,10 @@
+{
+  "note": "本期为周日午报（时间窗口 2026-12-06 09:30—14:00，Asia/Shanghai）。arXiv 周末不发布公告批次，三条路径交叉确认：① export.arxiv.org API（cat:eess.AS OR cat:cs.SD，max_results=50）成功返回完整 50 条，最新一条提交时间为 2026-12-03T18:12:36Z（2612.06192，Mask-Driven Multi-Token Prediction for Speech LLMs），此后近 60 小时无任何新提交；② arxiv.org/list/eess.AS/new 与 /list/cs.SD/new 仍显示「Showing new listings for Friday, 4 December 2026」（eess.AS 8 篇新投稿 + 4 篇 cross-list + 替换，cs.SD 5 篇新投稿 + 交叉 + 替换），ID 与 12 月 4 日午报、12 月 5 日早晚报、12 月 6 日早报所覆盖的批次完全一致；③ HuggingFace Daily Papers 的 2026-12-06 页面直接 302 回 2026-12-04，即 12 月 5—6 日两天无新上架条目，audio 标签自然为零新增。三路结论一致：本时段音频向论文零新增，不是抓取被截断。新闻侧按规程逐条执行 6 组必搜关键词（OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI），窗口内命中项全部为旧闻：GPT-Live 系 7 月 8—9 日发布（Advanced Voice 将于 12 月 11 日停用）、Gemini 4 Live / Live Translate 为 12 月 3 日、Qwen-Audio-3.1-Live 为 11 月 30 日、腾讯混元 Hy Realtime 为 11 月 13 日、Gemini 自定义音色为 11 月 24 日爆料，均已在此前日报收录。周末厂商发布节奏偏慢，本版如实留空，不用旧内容填充。下一批 arXiv 公告预计北京时间 12 月 8 日（周二）凌晨发布，含 12 月 4 日（周五）投稿的补充批次，将在明日早报补齐。",
+  "papers": [],
+  "news": [
+    {
+      "title": "⏳ 下午时段（09:30–14:00）暂无新增语音 / Audio 新闻",
+      "summary": "六组必搜关键词逐条独立检索后，6 小时窗口内零命中：GPT-Live 系列（7 月 8—9 日发布，ChatGPT Voice 三代目，全双工 + 同传）、Gemini 4 Live / Gemini 4 Live Translate（12 月 3 日，首包音频延迟 0.39s、实时翻译起播 <2s，覆盖 70+ 语言）、Qwen-Audio-3.1-Live（11 月 30 日）、腾讯混元 Hy Realtime（11 月 13 日，能说会唱可调工具）、Gemini 自定义音色爆料（11 月 24 日）均为既有发布并已收录。周末为厂商发布低峰，属正常情况。"
+    }
+  ]
+}
