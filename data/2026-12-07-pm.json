@@ -1,0 +1,143 @@
+{
+  "note": "本期为周一午报（时间窗口 2026-12-07 09:30—14:00，Asia/Shanghai）。与早报不同，本期赶上了 arXiv 周一公告批次**刚刚上线**：arxiv.org/list/eess.AS/new 与 /list/cs.SD/new 在 14:00 已刷新为「Showing new listings for Monday, 7 December 2026」（eess.AS 9 条、cs.SD 17 条，去重后 21 篇），这批主要是 12 月 4 日（周五）投稿、被周末冻结、今晨 06:00 UTC 才放出公告的论文，此前 12 月 5—7 三份日报因公告未上线全部漏收。API 侧 export.arxiv.org（cat:eess.AS OR cat:cs.SD，max_results=50）返回完整 50 条，最新提交时间 2026-12-04T16:53:33Z，与列表页新批完全对齐；其中 3 篇是旧文新交叉挂载（2612.06350 经济学、2606.11386 全双工激活引导、2606.11631/19398/27698 等 6 月旧稿）、2 篇为替换版，均已按需精选。HF Daily Papers 仍冻结在 2026-12-03，无新增 audio 条目。新闻侧逐条执行 6 组必搜关键词（OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）并追加一轮常规检索，6 小时窗口内零命中新发布：GPT-Live 系列（7 月 8—9 日）、Gemini 4 Live / Live Translate（12 月 3 日）、Qwen-Audio-3.1-Live（11 月 30 日）、Salesforce SOV-Omni-1-Mini（12 月 3 日）、Hy Realtime（11 月 13 日）均为既有发布并已收录。日程提示：OpenAI 将于 12 月 11 日停用 Advanced/Standard Voice，全面切到 GPT-Live。",
+  "papers": [
+    {
+      "title": "VoXtream3: Efficient Streaming Multilingual TTS",
+      "url": "https://arxiv.org/abs/2612.07804",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Nikita Torgashov, Gustav Eje Henter, Gabriel Skantze",
+      "abstract": "80 语言零样本 TTS，文本流和音频流同时流式进出。核心两招：① 混合头每帧 4 步生成 Mimi 编解码器的 32 个码本——3 步自回归 + 1 步混合高斯，一次预测剩下 28 个码本的连续潜变量，而不是每个码本走一步自回归；② 文本改用 IPA 音素而非 subword，每个音素拆成根 + 重音/长音/声调/发音部位属性，157 个根音素全语言共享，再逐音素加语言嵌入。只用 10.33 万小时语音训练（同类系统 60 万到 1000 万小时），在英文、中文、多语种、跨语种零样本基准上与大得多的模型打平；评测的 72 个 FLEURS 语种里 71 个 CER < 10%。消费级 GPU 上 11 倍实时、首包延迟 20 ms，单核 CPU 也能实时跑，几分钟长语音里音色和可懂度都不漂。",
+      "tags": ["TTS", "Zero-shot", "Streaming", "多语种", "IPA"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.07804"},
+        {"label": "GitHub", "url": "https://github.com/herimor/voxtream"},
+        {"label": "HF Model", "url": "https://huggingface.co/herimor/voxtream3"}
+      ]
+    },
+    {
+      "title": "Rethinking Text-First Pretraining for Audio Language Models",
+      "url": "https://arxiv.org/abs/2612.06721",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Joosung Lee, Shukjae Choi, Cheonbok Park 等 8 人",
+      "abstract": "做音频大模型时，预训练算力该先砸在纯文本上、再续训音频，还是一开始就双模态一起练？本文在端到端预算严格对齐的前提下做了受控对照：text-first 续训（CPT）vs 从头联合预训练（SPT），并把预算、文音配比、模型规模、架构和数据源全部固定。结论是 SPT 普遍在「文本能力 vs 音频能力」之间取得更好平衡；由于累计配比已对齐，差距不能归因于文本回放吃掉的预算，关键在「两个目标什么时候被引入」。SPT 的优势也不是简单的跨模态正向迁移——两个目标仍会互相干扰。结论在 MoE 架构、语音生成目标上同样成立，语音问答 SFT 之后依然保持。",
+      "tags": ["Audio LM", "预训练策略", "多模态"],
+      "highlight": true,
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.06721"}]
+    },
+    {
+      "title": "DAR-Dub: A Multi-Agent Director-Actor-Reviewer Framework for Scenario-level Emotionally Consistent Movie Dubbing",
+      "url": "https://arxiv.org/abs/2612.06997",
+      "date": "2026-12-04 投稿 / 12-07 公告（AAAI 2027）",
+      "authors": "Qinglei Wang, Fan Yang, Yuhang Cheng 等 7 人",
+      "abstract": "影视配音不是一句一句配，而是照着剧本演一整场戏。作者先建 DAR-Animation 基准：100 部电影、约 2400 个场景、约 120 小时语音，并定义 SECT（说话人情绪转场自然度）与 SEACCC（全局情绪一致性）两个指标；再搭「导演—演员—审片」闭环多智能体，靠反馈迭代 + 基于 RAG 的知识积累越配越准。演员里的 EmotionGateformer 做两段式：先把多模态引导与场景上下文融合做「情绪酝酿」，再逐句生成。情绪一致性、交互质量、场景级自然度全面超过现有 SOTA。",
+      "tags": ["配音", "多智能体", "情感一致", "AAAI 2027"],
+      "highlight": true,
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.06997"}]
+    },
+    {
+      "title": "Overcoming State Inertia in Full-Duplex Spoken Language Models via Activation Steering",
+      "url": "https://arxiv.org/abs/2606.11386",
+      "date": "2026-06-09 投稿 / 12-07 交叉挂载 eess.AS",
+      "authors": "Cheng-Kuang Chang, Kai-Wei Chang, Alexander H. Liu 等 4 人",
+      "abstract": "全双工语音模型边说边听，但「说话时真的听懂用户插进来的话了吗」？作者发现：用户打断时，模型输入通道明明是活的，却会漏掉开头那句最关键的信息。为此提出 Zero-Buffer Benchmark（ZBB），把语义关键词放在打断语句最前面、不给任何语气词缓冲。分析隐状态发现两条流各自的预测偏好——听的时候偏向用户流（感知态），说的时候偏向自己的输出流（生成态），被打断后模型会卡在生成态、切换不过来，作者称之为「状态惯性」。解法是构造感知向量、在打断瞬间做免训练激活引导：PersonaPlex 上正确率 28%→45%，首词识别率 IWOR 40%→72%。",
+      "tags": ["全双工", "打断处理", "激活引导", "可解释"],
+      "highlight": true,
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2606.11386"}]
+    },
+    {
+      "title": "How Much Data Does Uzbek Speech Synthesis Need? Fine-Tuning F5-TTS Versus Training VITS",
+      "url": "https://arxiv.org/abs/2612.07608",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Ilyos Khujayarov, Mannon Ochilov",
+      "abstract": "低资源语言到底要多少小时语音才能做 TTS？作者在 FeruzaSpeech 上切出 1—30 小时的嵌套子集，同预算下对比「微调 flow-matching 的 F5-TTS」与「从头训 VITS」。只要 1 小时语音，F5-TTS 就能拿到 CER 1.96% / WER 8.24%（30 小时才 1.44% / 7.16%）；VITS 至少要 2.5 小时，且各尺寸下可懂度都低 2.3—7.1 个 WER 点，虽然合成快 19 倍。两者都不弱于公开的 MMS-TTS。顺带实测一个坑：某常用 TTS 工具包默认的静音裁剪会在长停顿处把句子剪断，把一条 CER 从 2.40% 抬到 28.62%。19 位母语者盲听给三个系统的自然度打分持平（MOS 3.62—3.78，真人 4.08）。",
+      "tags": ["TTS", "低资源", "乌兹别克语", "数据效率"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07608"}]
+    },
+    {
+      "title": "ChainSep: Iterative Sound Separation by Leveraging Aggregated Acoustic Information",
+      "url": "https://arxiv.org/abs/2612.06959",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Tianhao Wang, Xiaoxue Luo, Lantian Li 等 4 人",
+      "abstract": "文本查询的通用声源分离，现有方法把每个事件独立抠出来，浪费了「已经分离出来的声音其实是后续任务的声学上下文」这一点。ChainSep 借人耳「由易到难」的解析习惯：先用音频事件检测（AED）模型排出从易到难的顺序，再逐个恢复；每一轮把已恢复事件聚合成 audio-pool 表征，作为恢复下一个事件的条件。AudioSet 与 VGGSound 上 2—5 源混合稳定超过强基线，还支持「不知道混合里有哪些事件」的免查询模式。消融显示增益来自迭代顺序 + 聚合声学上下文两方面。",
+      "tags": ["声源分离", "文本查询", "迭代"],
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.06959"},
+        {"label": "GitHub", "url": "https://github.com/asip-cslt/chainsep"}
+      ]
+    },
+    {
+      "title": "Neural Microphone-Beamforming Fusion for Array-Agnostic Speech Enhancement with Smart Glasses",
+      "url": "https://arxiv.org/abs/2612.07338",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Yuval Bar Ilan, Vladimir Tourbabin, Boaz Rafaely",
+      "abstract": "智能眼镜麦克风阵列形状各异，增强模型要么绑死某一种几何，要么得靠海量多样数据硬扛。本文系统比较「原始麦克风信号」与「波束成形输出」两类输入，发现两者在不同频段互补，于是提出混合麦克风—波束融合模型（含可学习融合策略）。在两种增强骨干上跨多种阵列构型与导向函数实测，收益与骨干强相关；同时提出「声学均衡 SI-SDR」指标，抵消不同声学条件下初始 SI-SDR 分布差异带来的评估偏差。",
+      "tags": ["语音增强", "波束成形", "阵列无关", "智能眼镜"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07338"}]
+    },
+    {
+      "title": "Why Do Audio Deepfake Detectors Fail Out-of-Distribution? A Mechanistic Analysis Across Languages and Generators",
+      "url": "https://arxiv.org/abs/2612.06349",
+      "date": "2026-11-18 投稿 / 12-07 公告",
+      "authors": "Waleed Umar, Ayesha Sahar, Tahir Mustafa Madni 等 5 人",
+      "abstract": "换语言、换合成器，音频深伪检测器就掉点——到底是「没表征出伪造证据」还是「表征了但不会用」？作者用 Top-K 稀疏自编码器探 WavLM 中间层，找到 4 个分别对应相位不连续、韵律伪影、频谱伪影的特征：正确判伪的样本激活显著高于漏检样本，作者命名为「表征缺失」（Representation Deficit）。跨 2 个编码器（WavLM / Wav2Vec 2.0）、4 种语言（英/乌尔都/阿/德）、3 种合成架构（Bark、XTTS-v1.1/v2）做零样本验证：不重训、不调特征，仅做定向潜变量干预即可救回 48.2%—49.5% 的漏检（XTTS-v2 上 77.8%）；反过来把这些特征消融，会让 27.1%—27.4% 正确判伪的样本被误判为真人。",
+      "tags": ["深伪检测", "可解释", "稀疏自编码器", "OOD"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.06349"}]
+    },
+    {
+      "title": "Right for the Wrong Reasons: Trivial Shortcuts in Audio Deepfake Datasets",
+      "url": "https://arxiv.org/abs/2612.07089",
+      "date": "2026-12-04 投稿 / 12-07 公告（AAAI 2027）",
+      "authors": "Nicolas M. Müller, Piotr Kawa, Horia Cucu 等 8 人",
+      "abstract": "「对了，但理由错了」。作者审计 20 个常用语料共 290 万条音频，发现时长、静音、响度甚至说话内容这类表层属性与「真/假」标签强相关，单特征就能大幅超过随机。三个层级验证连锁反应：① 在受捷径污染的语料上训的白盒检测器（AASIST、TCM-ADD、Nes2Net）表现出与该时长捷径一致的「越短越假」行为，截短真人语音就推高误报；② 时长归一化等对策去不掉这个效应；③ 商用黑盒检测器把真人 CommonVoice 语音从 4 秒截到 1 秒，误报率从 2.1% 飙到 20.1%。结论很硬：脏数据集要清洗，有些得直接弃用。",
+      "tags": ["深伪检测", "数据集偏差", "捷径学习", "AAAI 2027"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07089"}]
+    },
+    {
+      "title": "Multiple Instance Learning for Interpretable Frame-Dependent Synthetic Speech Detection",
+      "url": "https://arxiv.org/abs/2612.07309",
+      "date": "2026-12-04 投稿 / 12-07 公告",
+      "authors": "Eros Roselló, Iván López-Espejo, Antonio M. Peinado 等 4 人",
+      "abstract": "把「可解释」做进结构里：判决本身就是逐帧概率的固定无参组合，帧分数即判决依据，不用事后归因。作者把检测形式化为多实例学习——帧若携带可检测的伪造证据即为正例——并在显式假设下推导出真人、全伪造、局部伪造三类语句的单一似然，因此不需要帧级标注。为让帧分数贴近局部证据，训练时用同说话人的真/伪录音即时拼出「局部伪造」语句来惩罚非局部解。ASVspoof 2019 训练，EER 与同前端基线相当，在 2021 hidden 子集上更好；未见的 PartialSpoof 验证子集上 90%—98% 的活跃帧落在伪造区间。",
+      "tags": ["深伪检测", "多实例学习", "帧级可解释", "ASVspoof"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07309"}]
+    },
+    {
+      "title": "Evaluating the Intelligibility-Articulatory Fidelity Trade-Off in Speaker-Dependent Articulatory Copy Synthesis",
+      "url": "https://arxiv.org/abs/2612.07208",
+      "date": "2026-12-04 投稿 / 12-07 公告（IEEE SLT 2026）",
+      "authors": "Henry Grafé, Vipul Arora, Hugo Van hamme",
+      "abstract": "发音复制合成（ACS）如果是为了做发音学研究，光「听得清」不够——声学到发音的逆问题是多对一的，反推出来的轨迹可能跟真实发音动作对不上。作者在 Haskins 语料（含 EMA 电磁发音记录）上做说话人相关的 VocalTractLab ACS：编码器从梅尔谱预测运动轨迹与说话人解剖结构，再加一个发音到声学的解码器，在迭代训练的第二阶段提供冻结的可微声学损失。加适中权重后 WER 74.7%→43.9%、STOI 0.719→0.815、MCD 7.024→5.771，但平均 EMA 相关从 0.289 掉到 0.260——可懂度与发音保真度确实在打架，且退化集中在特定记录维度。",
+      "tags": ["发音合成", "EMA", "可解释", "SLT 2026"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07208"}]
+    },
+    {
+      "title": "Diffugue: Discrete Diffusion Language Modeling for Symbolic Music Representation and Generation",
+      "url": "https://arxiv.org/abs/2612.06339",
+      "date": "2026-11-13 投稿 / 12-07 公告",
+      "authors": "Langchu Huang, Yang Xu",
+      "abstract": "符号音乐天然适合离散扩散：双向注意力 + 灵活生成顺序，可以从保留的上下文重建任意小节。Diffugue 用交错 ABC 记谱、结构感知 BPE 分词、25 亿 token 的双向掩码预训练，并提出 bar-hop 解码——按「声部 × 小节」结构协调并行更新，兼顾扩散的并行性与局部音乐依赖。声部填空（voice infilling）任务提升最明显，bar-hop 大幅降推理延迟而不掉质量；冻结骨干做探针还显示扩散生成目标能学到可迁移的音乐表征。",
+      "tags": ["音乐生成", "离散扩散", "符号音乐"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.06339"}]
+    },
+    {
+      "title": "Post-hoc FX Registration and Rendered Verification for Audio Effect Transfer",
+      "url": "https://arxiv.org/abs/2612.07092",
+      "date": "2026-12-04 投稿 / 12-07 公告（ICASSP 2027 投稿）",
+      "authors": "Xinlu Liu, Huibin Lin, Zhenhai Yan",
+      "abstract": "音频效果迁移要找到能复现参考录音处理的「可执行效果链」。现有做法要么直接预测参数、要么逐条查询优化。本文提出 post-hoc FX 配准：效果编码器与处理器库全部冻结，只学一个轻量头把效果表征映射到可执行候选，候选渲染后再由冻结编码器验证——既不用查询时优化，也不需要渲染器梯度。配套 CounterFX-200 基准（相邻窗口 + 精确音频目标）可直接比较效果表征。只提 16 组效果链设置，就追平 512 采样随机搜索（拓扑已知），拓扑未知时反超，同时比 CMA-ES 更快更准；听感实验支持该指标的感知相关性。",
+      "tags": ["音频效果", "效果链", "可执行渲染"],
+      "links": [{"label": "arXiv", "url": "https://arxiv.org/abs/2612.07092"}]
+    }
+  ],
+  "news": [
+    {
+      "title": "⏳ 下午时段（09:30—14:00）暂无新增语音 / Audio 产品新闻，但 arXiv 周一公告批次刚刚上线",
+      "summary": "六组必搜关键词（OpenAI GPT-Live 全双工语音模型 / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）逐条独立检索，6 小时窗口内零命中新发布：GPT-Live-1 / GPT-Live-1 mini 系 2026 年 7 月 8—9 日发布，Gemini 4 Live / Live Translate 为 12 月 3 日，Qwen-Audio-3.1-Live 为 11 月 30 日，Salesforce SOV-Omni-1-Mini 为 12 月 3 日，腾讯混元 Hy Realtime 为 11 月 13 日，Gemini 自定义音色爆料为 11 月 24 日——均已在此前日报收录。今日真正的大事件在论文侧：arXiv 周一公告批次于北京时间 14:00 前后上线（eess.AS 9 条 + cs.SD 17 条），12 月 4 日投稿的 21 篇被周末冻结的论文一次性放出，本期收录 13 篇。"
+    },
+    {
+      "title": "📅 日程提醒 | OpenAI Advanced / Standard Voice 将于 12 月 11 日停用，全面切到 GPT-Live",
+      "summary": "按官方 Help Center 的 release notes，ChatGPT 语音将从 12 月 11 日起停止 Advanced 与 Standard 语音模式，统一由 GPT-Live-1（付费）/ GPT-Live-1 mini（免费）承载；Live 的视频与屏幕共享能力在切换后仍暂时保留在 Advanced 语音侧。距离生效还有 4 天，做语音产品对接的同学需提前核对 API 与客户端兼容路径。"
+    }
+  ]
+}
