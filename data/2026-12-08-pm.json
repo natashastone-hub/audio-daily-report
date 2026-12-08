@@ -1,0 +1,10 @@
+{
+  "note": "本期为 2026-12-08 午报（时间窗口 09:30—14:00，Asia/Shanghai）。arXiv 两类别（eess.AS / cs.SD）本时段零新增，三条路径交叉确认：① export.arxiv.org API（cat:eess.AS OR cat:cs.SD，max_results=50）完整返回，最新一条为 2612.10371（Do Vowels Last Longer in Older Speakers?），提交时间 2026-12-07T05:31:08Z，即窗口内无任何新提交；② 追加 cache-buster 的 max_results=8 复核查询返回同一首条，排除 CDN 缓存截断；③ arxiv.org/list/eess.AS/recent 在 14:00 仍停留在「Mon, 7 Dec 2026」（eess.AS 6 条），12-08（周二）公告批次尚未生成，与 API 结论一致。HuggingFace Daily Papers 2026-12-08 接口共 19 条，其中唯一音频相关为 Omni-H3-AV（2612.10365，音视频联合修复，提交时间 2026-12-07T05:21:21Z），已落在 6 小时窗口之外且此前批次已覆盖，故不计入。新闻侧按规程逐条执行 6 组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI），窗口内零命中：GPT-Live 系列为 7 月 8—9 日发布、Gemini 4 Live 与 Gemini 4 Live Translate 为 12 月 3 日、Cohere Transcribe 2 / Transcribe 2 Nano 开源已于今早报收录；另有若干 KM 内部文章（IEGG 4B 端到端同传模型、WeMM-Video 全模态开源）因需 OA 登录无法核实确切发布时间，且非窗口内一手发布，不予收录。结论：本时段音频向论文与新闻均为零新增，如实留空，不用旧内容填充。12-08 的 arXiv 公告批次（含周五至周一投稿）预计在北京时间今晚至明晨生成，将在 12 月 9 日早报补齐。",
+  "papers": [],
+  "news": [
+    {
+      "title": "⏳ 下午时段（09:30–14:00）暂无新增语音 / Audio 新闻",
+      "summary": "六组必搜关键词逐条独立检索后，6 小时窗口内零命中。近期存量动态供参考：Google Gemini 4 Live / 4 Live Translate（12 月 3 日，首包音频延迟 0.39s、70+ 语言近实时同传，较上代 1.18s 提速约 67%）、OpenAI GPT-Live 全双工系列（7 月 8—9 日发布，付费 GPT-Live-1 / 免费 GPT-Live-1 mini）、Cohere 开源 Transcribe 2（2B）与 Transcribe 2 Nano（450M），后者英文 WER 4.39% 居开源榜首——以上均已在此前日报收录。当前为工作日下午发布低峰，属正常情况。"
+    }
+  ]
+}
