@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-08</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-08</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月8日 (周二) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">6</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>arXiv 于 12-08 的 eess.AS / cs.SD 公告期无新增投稿（周末投稿低谷，12-05 至 12-08 该两类别新增为 0 篇）。本期为 12-07 公告期及此前被早报/午报遗漏论文的补录，并附最新前沿新闻。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.07578" target="_blank">Known in Latent, Lost in Decoding: The Representation--Execution Gap in Full-Duplex Speech</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-04 投稿</span><span>👥 Haoyu Zhang, Jiajun Deng, Zongxian Yang et al.</span></div>
+      <div class="abstract">全双工语音对话模型需要持续协调「说」与「听」，但现有系统在不同架构、不同对话阶段表现出相互矛盾的轮次切换失败。作者对四种范式的冻结隐状态做探针分析（MiniCPM-o 4.5、Freeze-Omni、Moshi、13B Lychee-FD），发现普遍存在「表征-执行鸿沟」：模型内部激活已经能清晰区分真实轮次转换与干扰，但原生解码器却把这种认知投射成方向相反的执行错误。为此提出 BRIDGE（双向读出接口 + 双门控），用轻量可学习门从每步隐状态及其时间变化中读出说话门（真实打断时让出话轮、维持话轮时屏蔽）与听话门（阻断旁听者干扰），在多种全双工模型上显著改善轮次切换表现。</div>
+      <div class="tags"><span class="tag">Full-Duplex</span><span class="tag">Spoken Dialogue</span><span class="tag">Turn-Taking</span><span class="tag">Voice Agent</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.07578" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.07578" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.07711" target="_blank">Q-MUSE: Auditing Semantic Leakage from 5 Hz Sensor Interfaces with Measurement-Aware Uncertainty</a></h4>
+      <div class="meta"><span>📅 2026-12-04 投稿</span><span>👥 Tarikul Islam Tamiti, Sajid Fardin Dipto, Jannat Jahan Pretosi et al.</span></div>
+      <div class="abstract">手机与嵌入式系统的运动传感器/加速度计被限制到低至 5 Hz 采样率，以防止窃听与侧信道攻击，但已有工作证明攻击者仍能从 5 Hz 信号做语义推断（数字分类、场景识别、说话人/情感/性别/指令分类等）。5 Hz 下的多对一映射会带来标签歧义与信息损失。本文用量子测量不确定思路（Born 熵）构造 Q-MUSE，把测量不确定性量化后与证据空置度融合，作为反馈信号对经典预测器做「有保护的校正」。在活动、情感、性别、说话人、数字与指令等分类任务上全面优于经典模型与 Watch the Rhythm 基线。</div>
+      <div class="tags"><span class="tag">Audio Privacy</span><span class="tag">Side-Channel</span><span class="tag">Uncertainty</span><span class="tag">Security</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.07711" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.07711" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.05554" target="_blank">TurnMaster: A Synthetic Spoken Dialogue Benchmark for Voicebot End-Of-Turn detection</a></h4>
+      <div class="meta"><span>📅 2026-12-03 投稿（补录）</span><span>👥 Camille Lavigne, Youness Dkhissi, Valentin Vielzeuf et al.</span></div>
+      <div class="abstract">端到端轮次结束（EOT）检测让实时语音机器人既能快速响应，又不会在句内停顿时抢话，但现有资源难以同时提供规模、任务导向结构与时间可控性。本文基于 Taskmaster 对话构建大规模合成口语对话语料 TurnMaster：合成用户语音、参考转写、对话级说话人一致性、说话人不交叉切分，以及可控的流畅度扰动与延长停顿变体，并通过双 ASR 校验与时长过滤筛选。同时提出「响应时间条件化」的流式 Conformer-Transducer，可在推理时调节 EOT 行为；实验表明预算条件化训练在延迟/截断权衡上优于固定预算模型。</div>
+      <div class="tags"><span class="tag">End-of-Turn Detection</span><span class="tag">Voicebot</span><span class="tag">Benchmark</span><span class="tag">Streaming ASR</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.05554" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.05554" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.07074" target="_blank">LC-Beating: An Online System for Beat and Downbeat Tracking using Latency-Controlled Mechanism</a></h4>
+      <div class="meta"><span>📅 2026-12-04 投稿（ICME 2023）</span><span>👥 Xinlu Liu, Jiale Qian, Qiqi He, Yi Yu, Wei Li</span></div>
+      <div class="abstract">节拍与重拍跟踪需要从音乐片段预测拍点与重拍时刻。带空洞结构的深度学习模型（TCN、空洞自注意力 DSAN）效果出色，但推理时通常必须看到整段音乐上下文，难以部署到在线系统。本文提出 LC-Beating：一种延迟受控（latency-controlled）机制，模型只需向前看若干帧，并辅以有限的上文，即可实现在线节拍/重拍跟踪，在保持精度的同时把算法延迟压到可控范围。代码已开源。</div>
+      <div class="tags"><span class="tag">Music Information Retrieval</span><span class="tag">Beat Tracking</span><span class="tag">Online</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.07074" target="_blank">🔗 arXiv</a> <a href="https://github.com/meteroad/LC-beating" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.06464" target="_blank">AutoG2P: Efficient and Automated Sentence-Level Grapheme-to-Phoneme Annotation for Low-Resource Languages with Persian as a Case Study</a></h4>
+      <div class="meta"><span>📅 2026-12-03 投稿（补录）</span><span>👥 Mehrdad Naderi, Mohammadreza Molavi, Mohammadsadegh Safari et al.</span></div>
+      <div class="abstract">字素到音素（G2P）转换是 TTS 与 ASR 前端的核心环节。高资源语言已有成熟方案，但波斯语等低资源语言仍是难题：正式/口语体差异、同形异音词、Kasre Ezafe 位置、半空格写法不一致等，使传统词典与规则方法效果不佳。本文提出 AutoG2P 框架，用自动化流程在句子级别为低资源语言生成高质量 G2P 标注，并以波斯语为案例验证其在 TTS/ASR 前端数据构建上的效率与可用性。</div>
+      <div class="tags"><span class="tag">G2P</span><span class="tag">Low-Resource</span><span class="tag">TTS Frontend</span><span class="tag">Persian</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.06464" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.06464" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.06184" target="_blank">DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark</a></h4>
+      <div class="meta"><span>📅 2026-12-03 投稿（补录）</span><span>👥 Sanae Belfrouh, Fatima Zahra Salmam, Rahhal Errattahi et al.</span></div>
+      <div class="abstract">想象语音脑机接口几乎只在印欧语系和单次采集的语料上评估。本文发布 DarijaEEG：首个摩洛哥达里贾语（Darija）想象语音与发声语音 EEG 语料，单名母语者完成 15 个照护类词汇，每个条件每天重复 15 次、跨 8 个不同日期会话，共产出 1797 个想象试次与 1796 个发声试次的 64 通道 EEG 并同步音频（XDF 与 BIDS 格式）。配套基准预定义留一会话交叉验证与子块划分、给出样本量可检测性上界，以及 10 种表征与 2 个卷积网络的参考结果。</div>
+      <div class="tags"><span class="tag">Speech BCI</span><span class="tag">EEG</span><span class="tag">Low-Resource</span><span class="tag">Dataset</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.06184" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.06184" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Cohere 开源 Transcribe 2 与 Transcribe 2 Nano：2B/450M 双档语音识别，英文 7 数据集 WER 4.39% 登顶开源榜首</h4>
+      <p>12 月 7 日 Cohere 发布两个 Apache 2.0 开放权重 ASR 模型：Transcribe 2（2B，FastConformer 变体 + RoPE/RMSNorm/SwiGLU 与 GQA decoder，从零训练）与 Transcribe 2 Nano（450M，精度追平原版而体积仅四分之一）。英文 7 数据集平均 WER 4.39%（比原版降 1.87 个点、比 Whisper large-v3 低 3.45 点），六种欧洲语言平均 2.55%，FLEURS 14 语言平均 2.99%；Nano 英文 WER 5.22%，超过 ElevenLabs Scribe v3 与 Mistral Voxtral Mini Transcribe 3。同时提供词级时间戳、自动语种识别、verbatim/clean 双模式，CHiME-6 远场多人对话 13.26% WER 为评测最优。可直接端侧部署。 <a href="https://cohere.com/blog/transcribe-2" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>咪咕音乐发布「咕得国风音乐模型（MGC Music）」：首个立足中华传统音乐体系的国风音乐大模型</h4>
+      <p>12 月 5 日在 2026 中国人工智能大会「AI 音乐技术前沿与产业变革」论坛上，咪咕音乐正式发布自研「咕得国风音乐模型（MGC Music）」，主打五声音阶、民族调式与地方戏曲等中华传统音乐体系，支持东方乐曲生成与精细化编辑，具备强可控生成能力。官方称其在 Artificial Analysis 音乐榜单进入全球总榜前五、企业榜前四，是国内首个中国特色音乐大模型。 <a href="https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6b1665dee4b0e14252fcfc75.html" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Google Gemini 4 Live / Live Translate：首包 0.39 秒、70+ 语言近实时同传，智能眼镜 12 月 10 日开售</h4>
+      <p>Google 本周持续推进 Gemini 4 Live 与专用同传模型 Gemini 4 Live Translate：语音首包延迟降到 0.39 秒（比上代快 3 倍以上），Live Translate 支持 70+ 语言、首次翻译输出 <2 秒，S2S AutoMQM 从 0.54 提升到 0.64，并改进回声抑制（避免把自身播报再翻译一遍）。Gemini Live API 与 AI Studio 提供 2000+ 预置音色，Tier 3 项目可做品牌音色复制（需语音授权核验），全部音频带 SynthID 水印。搭载该模型的 Google 智能眼镜 12 月 10 日开售（395 美元起），同传首发美国—韩国语言对。 <a href="https://goo.gle/4Czb8KI" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-08') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>

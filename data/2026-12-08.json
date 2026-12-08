@@ -1,0 +1,100 @@
+{
+  "note": "arXiv 于 12-08 的 eess.AS / cs.SD 公告期无新增投稿（周末投稿低谷，12-05 至 12-08 该两类别新增为 0 篇）。本期为 12-07 公告期及此前被早报/午报遗漏论文的补录，并附最新前沿新闻。",
+  "papers": [
+    {
+      "title": "Known in Latent, Lost in Decoding: The Representation--Execution Gap in Full-Duplex Speech",
+      "url": "https://arxiv.org/abs/2612.07578",
+      "date": "2026-12-04 投稿",
+      "authors": "Haoyu Zhang, Jiajun Deng, Zongxian Yang et al.",
+      "abstract": "全双工语音对话模型需要持续协调「说」与「听」，但现有系统在不同架构、不同对话阶段表现出相互矛盾的轮次切换失败。作者对四种范式的冻结隐状态做探针分析（MiniCPM-o 4.5、Freeze-Omni、Moshi、13B Lychee-FD），发现普遍存在「表征-执行鸿沟」：模型内部激活已经能清晰区分真实轮次转换与干扰，但原生解码器却把这种认知投射成方向相反的执行错误。为此提出 BRIDGE（双向读出接口 + 双门控），用轻量可学习门从每步隐状态及其时间变化中读出说话门（真实打断时让出话轮、维持话轮时屏蔽）与听话门（阻断旁听者干扰），在多种全双工模型上显著改善轮次切换表现。",
+      "tags": ["Full-Duplex", "Spoken Dialogue", "Turn-Taking", "Voice Agent"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.07578"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.07578"}
+      ]
+    },
+    {
+      "title": "Q-MUSE: Auditing Semantic Leakage from 5 Hz Sensor Interfaces with Measurement-Aware Uncertainty",
+      "url": "https://arxiv.org/abs/2612.07711",
+      "date": "2026-12-04 投稿",
+      "authors": "Tarikul Islam Tamiti, Sajid Fardin Dipto, Jannat Jahan Pretosi et al.",
+      "abstract": "手机与嵌入式系统的运动传感器/加速度计被限制到低至 5 Hz 采样率，以防止窃听与侧信道攻击，但已有工作证明攻击者仍能从 5 Hz 信号做语义推断（数字分类、场景识别、说话人/情感/性别/指令分类等）。5 Hz 下的多对一映射会带来标签歧义与信息损失。本文用量子测量不确定思路（Born 熵）构造 Q-MUSE，把测量不确定性量化后与证据空置度融合，作为反馈信号对经典预测器做「有保护的校正」。在活动、情感、性别、说话人、数字与指令等分类任务上全面优于经典模型与 Watch the Rhythm 基线。",
+      "tags": ["Audio Privacy", "Side-Channel", "Uncertainty", "Security"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.07711"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.07711"}
+      ]
+    },
+    {
+      "title": "TurnMaster: A Synthetic Spoken Dialogue Benchmark for Voicebot End-Of-Turn detection",
+      "url": "https://arxiv.org/abs/2612.05554",
+      "date": "2026-12-03 投稿（补录）",
+      "authors": "Camille Lavigne, Youness Dkhissi, Valentin Vielzeuf et al.",
+      "abstract": "端到端轮次结束（EOT）检测让实时语音机器人既能快速响应，又不会在句内停顿时抢话，但现有资源难以同时提供规模、任务导向结构与时间可控性。本文基于 Taskmaster 对话构建大规模合成口语对话语料 TurnMaster：合成用户语音、参考转写、对话级说话人一致性、说话人不交叉切分，以及可控的流畅度扰动与延长停顿变体，并通过双 ASR 校验与时长过滤筛选。同时提出「响应时间条件化」的流式 Conformer-Transducer，可在推理时调节 EOT 行为；实验表明预算条件化训练在延迟/截断权衡上优于固定预算模型。",
+      "tags": ["End-of-Turn Detection", "Voicebot", "Benchmark", "Streaming ASR"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.05554"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.05554"}
+      ]
+    },
+    {
+      "title": "LC-Beating: An Online System for Beat and Downbeat Tracking using Latency-Controlled Mechanism",
+      "url": "https://arxiv.org/abs/2612.07074",
+      "date": "2026-12-04 投稿（ICME 2023）",
+      "authors": "Xinlu Liu, Jiale Qian, Qiqi He, Yi Yu, Wei Li",
+      "abstract": "节拍与重拍跟踪需要从音乐片段预测拍点与重拍时刻。带空洞结构的深度学习模型（TCN、空洞自注意力 DSAN）效果出色，但推理时通常必须看到整段音乐上下文，难以部署到在线系统。本文提出 LC-Beating：一种延迟受控（latency-controlled）机制，模型只需向前看若干帧，并辅以有限的上文，即可实现在线节拍/重拍跟踪，在保持精度的同时把算法延迟压到可控范围。代码已开源。",
+      "tags": ["Music Information Retrieval", "Beat Tracking", "Online", "Open Source"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.07074"},
+        {"label": "GitHub", "url": "https://github.com/meteroad/LC-beating"}
+      ]
+    },
+    {
+      "title": "AutoG2P: Efficient and Automated Sentence-Level Grapheme-to-Phoneme Annotation for Low-Resource Languages with Persian as a Case Study",
+      "url": "https://arxiv.org/abs/2612.06464",
+      "date": "2026-12-03 投稿（补录）",
+      "authors": "Mehrdad Naderi, Mohammadreza Molavi, Mohammadsadegh Safari et al.",
+      "abstract": "字素到音素（G2P）转换是 TTS 与 ASR 前端的核心环节。高资源语言已有成熟方案，但波斯语等低资源语言仍是难题：正式/口语体差异、同形异音词、Kasre Ezafe 位置、半空格写法不一致等，使传统词典与规则方法效果不佳。本文提出 AutoG2P 框架，用自动化流程在句子级别为低资源语言生成高质量 G2P 标注，并以波斯语为案例验证其在 TTS/ASR 前端数据构建上的效率与可用性。",
+      "tags": ["G2P", "Low-Resource", "TTS Frontend", "Persian"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.06464"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.06464"}
+      ]
+    },
+    {
+      "title": "DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark",
+      "url": "https://arxiv.org/abs/2612.06184",
+      "date": "2026-12-03 投稿（补录）",
+      "authors": "Sanae Belfrouh, Fatima Zahra Salmam, Rahhal Errattahi et al.",
+      "abstract": "想象语音脑机接口几乎只在印欧语系和单次采集的语料上评估。本文发布 DarijaEEG：首个摩洛哥达里贾语（Darija）想象语音与发声语音 EEG 语料，单名母语者完成 15 个照护类词汇，每个条件每天重复 15 次、跨 8 个不同日期会话，共产出 1797 个想象试次与 1796 个发声试次的 64 通道 EEG 并同步音频（XDF 与 BIDS 格式）。配套基准预定义留一会话交叉验证与子块划分、给出样本量可检测性上界，以及 10 种表征与 2 个卷积网络的参考结果。",
+      "tags": ["Speech BCI", "EEG", "Low-Resource", "Dataset"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.06184"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.06184"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Cohere 开源 Transcribe 2 与 Transcribe 2 Nano：2B/450M 双档语音识别，英文 7 数据集 WER 4.39% 登顶开源榜首",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "summary": "12 月 7 日 Cohere 发布两个 Apache 2.0 开放权重 ASR 模型：Transcribe 2（2B，FastConformer 变体 + RoPE/RMSNorm/SwiGLU 与 GQA decoder，从零训练）与 Transcribe 2 Nano（450M，精度追平原版而体积仅四分之一）。英文 7 数据集平均 WER 4.39%（比原版降 1.87 个点、比 Whisper large-v3 低 3.45 点），六种欧洲语言平均 2.55%，FLEURS 14 语言平均 2.99%；Nano 英文 WER 5.22%，超过 ElevenLabs Scribe v3 与 Mistral Voxtral Mini Transcribe 3。同时提供词级时间戳、自动语种识别、verbatim/clean 双模式，CHiME-6 远场多人对话 13.26% WER 为评测最优。可直接端侧部署。"
+    },
+    {
+      "title": "咪咕音乐发布「咕得国风音乐模型（MGC Music）」：首个立足中华传统音乐体系的国风音乐大模型",
+      "url": "https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/sz8srm/stories/WS6b1665dee4b0e14252fcfc75.html",
+      "summary": "12 月 5 日在 2026 中国人工智能大会「AI 音乐技术前沿与产业变革」论坛上，咪咕音乐正式发布自研「咕得国风音乐模型（MGC Music）」，主打五声音阶、民族调式与地方戏曲等中华传统音乐体系，支持东方乐曲生成与精细化编辑，具备强可控生成能力。官方称其在 Artificial Analysis 音乐榜单进入全球总榜前五、企业榜前四，是国内首个中国特色音乐大模型。"
+    },
+    {
+      "title": "Google Gemini 4 Live / Live Translate：首包 0.39 秒、70+ 语言近实时同传，智能眼镜 12 月 10 日开售",
+      "url": "https://goo.gle/4Czb8KI",
+      "summary": "Google 本周持续推进 Gemini 4 Live 与专用同传模型 Gemini 4 Live Translate：语音首包延迟降到 0.39 秒（比上代快 3 倍以上），Live Translate 支持 70+ 语言、首次翻译输出 <2 秒，S2S AutoMQM 从 0.54 提升到 0.64，并改进回声抑制（避免把自身播报再翻译一遍）。Gemini Live API 与 AI Studio 提供 2000+ 预置音色，Tier 3 项目可做品牌音色复制（需语音授权核验），全部音频带 SynthID 水印。搭载该模型的 Google 智能眼镜 12 月 10 日开售（395 美元起），同传首发美国—韩国语言对。"
+    }
+  ]
+}
