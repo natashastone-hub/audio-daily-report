@@ -1,0 +1,176 @@
+{
+  "note": "arXiv eess.AS / cs.SD 在 12-08 公告期仍无新增投稿（最新编号 2612.11383 时间为 12-07 16:13 UTC），因此本期为 12-07 公告期论文的完整补录（前一日早报/午报仅覆盖 12-04 及更早的 6 篇），同时补录一条 12-07 晚发布、此前未收录的开源产品新闻。",
+  "papers": [
+    {
+      "title": "Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-Taking",
+      "url": "https://arxiv.org/abs/2612.10640",
+      "date": "2026-12-07 投稿",
+      "authors": "Xuanxuan Lin",
+      "abstract": "面向全双工语音对话的纯因果、纯音频 48 kHz 双声道轮次切换系统，在 Sesame TurnBench v1 的「话轮结束（EOT）」与「打断（INT）」两项任务上评测。方案用三个 25 Hz 因果 stereo Transformer 检查点跨两种架构集成（1 个 10 层 RoPE 模型 + 2 个 10 层 SwiGLU ALiBi 模型，含多尺度因果膨胀卷积，共 93.88M 预测器参数），在加权对数几率空间融合后与原生 32 ms 解码时钟耦合，并接入 Silero VAD 6.3 权重。在官方 TurnBench v1 隐藏测试榜（2026-12-02 快照，116 段对话）上，INT 任务 31 支队伍中排名第 1（recall 0.991、FPR 0.073、p50 568 ms），EOT 任务第 2（recall 0.981、FPR 0.066、p50 634 ms）；相比作者上一版 Pikaia-Duplex Pro v6，EOT recall +5.4 个点、INT recall +2.6 个点。论文还给出 Dev 集首次命中计数、关闭 confirm 与去除 EOF 发射后的消融，以及 12 段原始 48 kHz 前缀审计（1307 条事件零回填、零错配）。",
+      "tags": ["Full-Duplex", "Turn-Taking", "Voice Agent", "Stereo Audio", "Benchmark"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10640"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10640"}
+      ]
+    },
+    {
+      "title": "One Voice, Unlimited Singing: Zero-Shot Speech-Based Singing Voice Cloning",
+      "url": "https://arxiv.org/abs/2612.10275",
+      "date": "2026-12-07 投稿",
+      "authors": "Chaolei Han, Hongsong Wang, Lei Zhang et al.",
+      "abstract": "零样本歌声克隆目标：仅凭一段短参考音频，用未见说话人的音色唱出新歌。现有方法要么需要目标说话人的歌声数据，要么需要显式旋律条件（乐谱、音符级音高时长、帧级 F0 曲线），要么依赖同时用语音与歌声训练的专用模型，门槛高、非专业用户难用。作者提出 R²Sing：一个免训练框架，让预训练音乐生成模型直接用一段「说话」参考生成该音色的歌声，推理时只需语音参考 + 歌词 + 风格描述，不需要目标歌声、不需要旋律条件、不需要参数更新。为跨越语音-歌声条件鸿沟，引入低秩方向迁移与奖励引导的条件采样，并保持目标音色身份；同时提出 CDTS-Prob 概率指标衡量参考语音与生成歌声的跨域音色一致性。实验显示其优于同类生成方法，可与专用歌声转换系统比肩，在歌声质量、歌词准确度、音色一致性三者间取得更好平衡。代码已开源。",
+      "tags": ["Singing Voice Cloning", "Zero-Shot", "Voice Cloning", "Music Generation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10275"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10275"},
+        {"label": "Code", "url": "https://github.com/Chaolei98/R2Sing"}
+      ]
+    },
+    {
+      "title": "SONATINE: Spatial Audio Understanding via Tool-Integrated Reasoning in Audio LLMs",
+      "url": "https://arxiv.org/abs/2612.10637",
+      "date": "2026-12-07 投稿",
+      "authors": "Donghun Kang, Che Hyun Lee, Sangkwon Park et al.",
+      "abstract": "通用音频大模型大多只吃单声道，用不上声道间空间线索；现有空间音频方案把一阶 Ambisonics（FOA）多通道稠密特征塞进模型内部，可能损害通用音频理解能力。作者反过来把「空间测量」外置：让传统信号处理估计器直接从 FOA 算出声源方向等物理量，作为工具供未改动的音频 LLM 调用。难点在于估计器必须在「目标声清晰、重叠较少」的时间窗上工作，因此提出 SONATINE：音频 LLM 只接收问题与单声道音频，但要在每次工具调用时自己指定时间窗参数。为教会这种自适应选窗与通用空间工具使用，构建 14990 条工具调用轨迹数据集 SONATINE-15k，先 SFT 再用 GRPO 强化。7B 模型在 SO-Bench 上全面超过所有内部化空间基线，且用的空间 QA 样本远少，声源强重叠时优势最大；由于测量被外置，闭源模型仅靠提示即可获得空间理解能力，还能在只替换工具实现的情况下从 FOA 迁移到六通道格式而无需再训练。",
+      "tags": ["Spatial Audio", "Audio LLM", "Tool Use", "Reasoning", "Ambisonics"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10637"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10637"}
+      ]
+    },
+    {
+      "title": "Speak Better via Simultaneous Listening and Speaking in Unified Decoder-Only LLMs",
+      "url": "https://arxiv.org/abs/2612.10604",
+      "date": "2026-12-07 投稿",
+      "authors": "Chung Tran, Bagus Tris Atmaja, Sakriani Sakti",
+      "abstract": "CosyVoice2、Spark-TTS 这类系统要 10 万小时以上训练数据才能说得好，低资源语言难以复制。作者主张 TTS 要「说得更好」，关键不是加数据，而是与它的「听」搭档——ASR——联合训练。此前机器语音链（MSC）已验证 TTS-ASR 联合训练对低资源有效，但依赖两个独立模型与复杂流水线。本文提出统一语音链（USC）：单个 decoder-only LLM 把文本与语音都当作 token 序列处理，同一架构内同时做合成与识别；并设计多阶段链式循环（MSCL），用未配对、未标注的文本和语音做自我提升。低资源实验中 USC 显著提升 TTS 可懂度、降低词错率与字错率，MSCL 进一步利用无标注数据带来额外收益。",
+      "tags": ["TTS", "ASR", "Unified Model", "Low-Resource", "Speech Chain"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10604"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10604"}
+      ]
+    },
+    {
+      "title": "ACMAudio: Navigating Reference-Induced Desynchronization in Audio-Conditioned Video-to-Audio Generation",
+      "url": "https://arxiv.org/abs/2612.10648",
+      "date": "2026-12-07 投稿",
+      "authors": "Insung Lee, Minsu Kang, Taeyoung Jeong et al.",
+      "abstract": "视频到音频（V2A）生成开始支持「参考音频」：既要跟画面同步，又要像给定参考。但已有音频条件 V2A（AC-V2A）把参考注入到语义贫乏、或与其他条件模态本就不对齐的表征里，且只分给它极少的联合注意力预算。作者基于在视频/音频/文本上对比训练的基础编码器族 PE_AV 改造：用互相对齐的 PE_AV 特征替换 MMAudio 的 CLIP 特征，并把浪费在 padding 文本 token 上的注意力预算重新分配给扩充后的参考流，用 Q-Former 式自适应 Token 重采样器聚合。论文进一步指出「参考诱发失同步（RID）」现象——注入参考会损害音画同步，并证明这本质上是受参考 token 预算支配的「贴合度-同步性」权衡，据此设计选择落在帕累托前沿上。最终模型 ACMAudio 取贴合度最大点，而同步性仍持平或超过所有参考条件基线，且跨参考条件最稳定；在 FoleyBench 与 VGGSound-test 的参考条件场景多数指标最优，人工评测也确认有效。",
+      "tags": ["Video-to-Audio", "Audio Generation", "Foley", "Multimodal"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10648"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10648"}
+      ]
+    },
+    {
+      "title": "UniGen: Towards Unified Multimodal Generative Modeling for Simultaneous Language-Guided Speech and Image Synthesis",
+      "url": "https://arxiv.org/abs/2612.10625",
+      "date": "2026-12-07 投稿",
+      "authors": "Chung Tran, Xiaoxue Gao, Sakriani Sakti et al.",
+      "abstract": "图文并茂的有声故事有助于儿童认知发展与情境词汇习得，但现有方案要么把 T2I 与 TTS 两个独立流水线拼起来（架构复杂），要么依赖近期大模型（资源受限设备跑不动）。作者提出 UniGen：一个统一且轻量的模型，从同一段文本同时生成高保真图像与自然语音。它用一个共享语言模型 + 两条专用分支做多模态合成，并提出「突触自适应层」这种参数高效适配机制，在获得新模态能力的同时不破坏模型原有生成内核；此外还设计多模态排序指标评估跨模态语境对齐，实验显示 UniGen 同步输出的「文本-图像-语音」三模态确实提升了知识获取效果。",
+      "tags": ["Multimodal", "TTS", "Image Generation", "Unified Model", "Efficient"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10625"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10625"}
+      ]
+    },
+    {
+      "title": "AccentGrad: Diffusion-Based Accent Conversion with Density Ratio Guidance and Phonetic Embedding Conversion",
+      "url": "https://arxiv.org/abs/2612.10594",
+      "date": "2026-12-07 投稿",
+      "authors": "Hirokazu Kameoka, Takuhiro Kaneko, Kou Tanaka et al.",
+      "abstract": "研究免参考口音转换（AC）：把一句话的口音改成指定目标口音，同时保持语言内容与说话人身份，推理阶段不需要目标口音参考语音；训练为非平行设定，不需要成对的源/目标口音语料。方法 AccentGrad 在分布层与表征层同时显式控制口音特征：其一是密度比引导——把目标口音样本当正例、非目标口音样本当负例，让反向扩散过程朝「按正负分布密度比对整体数据分布加权」后的分布走，从而强化目标口音、抑制非目标口音；其二是音素嵌入转换（PEC），变换条件用的音素嵌入序列，使其更强反映目标口音而保留语言内容。多说话人、多转换方向的实验验证了有效性。",
+      "tags": ["Accent Conversion", "Diffusion", "Voice Conversion", "Non-Parallel"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10594"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10594"}
+      ]
+    },
+    {
+      "title": "Continual Multilingual Automatic Speech Recognition Expansion via Identity-Guided Acoustic Modulation",
+      "url": "https://arxiv.org/abs/2612.10498",
+      "date": "2026-12-07 投稿",
+      "authors": "Hong Han, Bo-Lin Zhang, Xin Luo et al.",
+      "abstract": "持续多语言 ASR 扩展要在加入新语种的同时不遗忘旧语种。主流做法冻结编码器、只调解码器，但作者指出两个在「语种无关推理」下才致命的隐患：解码器侧语种识别（LID）会被声学相近的已见语种带偏；声学漂移会让编码器输出与预训练解码器失配。为此提出 IGA：冻结编码器下的身份引导声学残差调制框架。它用与解码器无关的双尺度注意力（DSA）路由器同时抓全局与局部时序线索做 LID，并用相似性防御动态加权（SD-DW）缓解易混历史语种的 LID 遗忘；再以路由器给出的身份特征为条件施加语种专属声学残差调制（ARM），在 LoRA 解码前减小编码器-解码器失配。在 CL-MASR 基准上（Whisper-small、Whisper-large-v2）一致优于现有 SOTA 持续 MASR 方法，稳定性-可塑性平衡更好。",
+      "tags": ["ASR", "Multilingual", "Continual Learning", "LoRA"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10498"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10498"}
+      ]
+    },
+    {
+      "title": "Lightweight Structured Chain-of-Thought Learning for Low-Resource Taiwanese Hokkien ASR",
+      "url": "https://arxiv.org/abs/2612.10578",
+      "date": "2026-12-07 投稿",
+      "authors": "Wei-Jun Mao, Kuan-Tang Huang, Tien-Hong Lo et al.",
+      "abstract": "把 ASR 表述为「上下文生成」后，辅助文本线索可以引导转写；但在低资源场景显式生成思维链依旧难落地——通常要外挂大模型为每句话合成上下文，还要足够数据让 ASR 学会「上下文→转写」的依赖。作者提出 LSCoT-ASR，在保留「先推理再转写」思路的同时不依赖 LLM 自由生成：在输入前拼接一个紧凑的结构化前缀，表示说话领域、话语长度、是否语码转换，所有标签都由转写文本经确定性规则得到。在 TAT-MOE 闽南语基准上，用 LoRA 同时微调 Qwen3-ASR-0.6B 的音频编码器与解码器，得到 12.48% 字错率，相对强 audio-LoRA 基线下降 11.4%，参数量不到微调 Whisper-large-v3 的 40% 却达到相近 CER。消融显示连「空占位」前缀都优于 LLM 生成上下文，说明收益来自前缀充当隐式解码正则，而非语义内容本身。",
+      "tags": ["ASR", "Low-Resource", "Chain-of-Thought", "LoRA", "Taiwanese Hokkien"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10578"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10578"}
+      ]
+    },
+    {
+      "title": "Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models",
+      "url": "https://arxiv.org/abs/2612.10316",
+      "date": "2026-12-07 投稿",
+      "authors": "Jia-Kai Dong, Zhao Xu, Tong Xie et al.",
+      "abstract": "基于优化的声学越狱对无防护的大型音频语言模型（LALM）成功率很高，但在测试时防御下的效果一直不清楚。作者采用严格迁移协议：每个对抗输入只针对无防护模型优化一次并冻结，不再适配，直接在 4 种防御、3 个 LALM 上评测——发现已有声学扰动攻击一旦上防御就大幅失效。于是提出行为声学斗篷（Cloak）：把「目标延续损失」（促使模型固定输出肯定式回答）与「行为损失」（把隐表征拉向由拒绝/服从样本校准出的「服从区域」）结合。论文还揭示扰动设计显著影响防御迁移性：无防护成功率相近的攻击，在波形域 vs log-Mel 域优化、或固定区域 vs 整句注入时表现差异很大。在可直接写 log-Mel 特征时，Cloak（log-Mel）在三个模型上对四种防御的平均攻击成功率最高：Qwen2-Audio 64.5%、Kimi-Audio 79.4%、Qwen2.5-Omni 40.1%，相对各模型最强基线分别提升 21.9、42.2、11.4 个百分点。代码已开源。",
+      "tags": ["Audio-Language Model", "Jailbreak", "Safety", "Adversarial Attack"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10316"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10316"},
+        {"label": "Code", "url": "https://github.com/snooow1029/cloak"}
+      ]
+    },
+    {
+      "title": "Who Is AI Singing As? Singer-Timbre Misuse Detection in AI Music",
+      "url": "https://arxiv.org/abs/2612.10455",
+      "date": "2026-12-07 投稿",
+      "authors": "Xiaoyi Chen, Yitong Guo, Haixu Tang et al.",
+      "abstract": "AI 音乐能模仿真实歌手的嗓音身份，于是问题不再只是「是不是 DeepFake」，而是「AI 是在以谁的声音唱歌」。作者把它定义为「真实-合成歌手核验」任务，并发现明显的身份鸿沟：在真实歌声上表现很好的说话人核验模型，遇到合成歌声会严重失效。为量化该鸿沟，提出 TIMBRETRACE，用真实-合成混合监督适配预训练说话人核验模型。分析表明：预训练模型的表征仍保留源歌手特征——即使转换后的歌声在听感上已被认为是目标歌手；后训练会把表征推向目标歌手并提升真实-合成核验效果。作者进一步评估这些增益如何迁移到「零日 AI 歌曲」。结论是真实-合成歌手身份鸿沟是歌手核验的真实挑战，而真实-合成监督可显著缩小它。",
+      "tags": ["AI Music", "Voice Cloning", "Deepfake Detection", "Speaker Verification", "Safety"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10455"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10455"}
+      ]
+    },
+    {
+      "title": "Which Sounds Should Be Seen? Class-Conditional Audio-Visual Pre-Screening for Speech and Music Models",
+      "url": "https://arxiv.org/abs/2612.10622",
+      "date": "2026-12-07 投稿",
+      "authors": "Ziyang Chen, Taihui Wang, Zihao Yi et al.",
+      "abstract": "为语音与音乐生成模型筛选训练数据，需要在音频里识别并定位四类声音：说话、人声歌唱、乐器、环境声。视觉信息能提供线索，但「哪几类声音真的受益于画面」此前不清楚。作者在同一个冻结音视频骨干上对比纯音频与音视频检测通路，发现视觉信息对说话、歌唱、乐器的检测有帮助，而环境声反而纯音频更好——进一步分析显示环境声源「在画外」的比例远高于其他类别，引入视觉反而增加这些片段的误报。据此提出 AVPick：类别条件音视频预筛模型，在共享冻结骨干上挂两个轻量检测头，用融合的音视频特征预测说话/歌唱/乐器，用纯音频特征预测环境声，输出帧级多标签预测，支持同帧多类共存。同时发布人工标注数据集 AudioSet-FrameGold 以支持可复现的帧级多标签评测。在两个人工标注测试集与映射到四类的 AudioSet 上，AVPick 优于多模态大模型、同任务纯音频检测器与强监督 AudioSet 检测器。",
+      "tags": ["Data Curation", "Audio-Visual", "Speech", "Music", "Dataset"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.10622"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.10622"},
+        {"label": "Project", "url": "https://avpick.github.io"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Google DeepMind 开源 Magenta RealTime 3：2.3B 实时「伴奏」音乐模型，权重 CC-BY 4.0、可端侧运行",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "summary": "12 月 7 日晚（UTC）Google DeepMind 在 HuggingFace 放出 Magenta RealTime 3，代码 Apache 2.0、权重 CC-BY 4.0，是 Magenta RealTime 1/2 之后第三代「实时音乐模型」。与前代主打「无中生有」不同，MRT3 的定位是实时、可响应的同步伴奏：以现场音频流 + 文本/音频风格提示（如 \"flute\"）+ 目标声部（bass / drums / other 及其组合）为条件，25 Hz 帧级生成 12 个 RVQ token，解码为 48 kHz 立体声，每帧 40 ms。系统由 SpectroStream 编解码、MusicCoCa 风格嵌入与一个 2.3B 流式 encoder-decoder Transformer 组成（编码器 10 层 3072 维、时序解码器 10 层、深度解码器 6 层 1024 维），注意力回看 50 帧≈2 秒，最大感受野为 40 秒历史输入 + 20 秒历史输出；官方给出温度 1.0、top-k 30、引导系数 1.4/0.6/3.6 的推荐配置，面向现场演出即兴、音乐治疗与音乐教育等场景，支持用自有曲库微调。此前几期日报未收录，本期补录首报。"
+    },
+    {
+      "title": "Cohere Transcribe 2 开源 12 小时内被社区「端侧化」：ONNX / CoreML / GGUF / Metal / sherpa-onnx 十余个移植版本涌现",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=createdAt&direction=-1",
+      "summary": "Cohere 12 月 7 日开源的 Transcribe 2 / Transcribe 2 Nano（Apache 2.0）在过去 24 小时内引发了密集的社区工程化改造：HuggingFace 上 12-08 至 12-09 新增十余个衍生仓库，覆盖 ONNX（含 int8 量化）、CoreML、GGUF、Metal、sherpa-onnx、TensorRT 等后端，Nano（450M）与 2B 两个档位均有人移植，同时出现新加坡英语、印地英语等本地化微调版本。这意味着上一期日报里「可直接端侧部署」的判断已在一天内被社区兑现，浏览器/手机/嵌入式离线 ASR 的可用版本基本齐备。对想在端侧替换 Whisper 的团队来说，现在可以直接从这些量化版本起步。"
+    }
+  ]
+}
