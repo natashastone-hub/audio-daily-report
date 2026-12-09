@@ -1,0 +1,281 @@
+{
+ "note": "本期为 2026-12-09 午报（时间窗口 09:30—14:00，Asia/Shanghai）。窗口内 arXiv 真正新增只有 1 篇（2612.13684 AmphionLive，提交 2026-12-08T18:56:50Z，即北京时间今晨 02:56）。但更要紧的是：12-08 投稿的 19 篇（含 2612.12517 Speak Early Commit Late、2612.12071、2612.12906、2612.12745、2612.12673、2612.12661 等）在今晨 09:00 前后才随公告上线，今晨 09:30 的早报读到的最新编号仍是 2612.11383（12-07T16:13Z），整批被漏收——本期按「早报未覆盖」原则一并补全，所以本期论文数明显多于典型午报。三条路径交叉确认无截断：① export.arxiv.org API（cat:eess.AS OR cat:cs.SD，max_results=60）完整返回 60 条，最新提交时间 18:56:50Z，与列表页 arxiv.org/list/eess.AS/2026-12 一致；② 追加 web_search 复核（arxiv 2612 eess.AS，命中 arxiv.org 列表页与 papers.cool）未见 API 之外的更新条目；③ HF Daily Papers 2026-12-09 共 28 条，音频相关 3 条——AmphionLive（已收录为头条）、Speak Early Commit Late（已收录）、Cloak（12-07 稿，早报已收）。同批音乐/非语音向论文（MultiCover 音乐改编、BiggerGeoSound 生物声学地理定位、JyutFit 粤语词曲拟合、Sounding Stage 交互装置、Dense Pinna Landmarks）已审阅但按语音优先原则未逐条展开。新闻侧 6 组必搜关键词 + 2 轮追加检索，窗口内零命中一手发布，如实留空。",
+ "papers": [
+  {
+   "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+   "url": "https://arxiv.org/abs/2612.13684",
+   "date": "2026-12-09 02:56 CST 投稿",
+   "authors": "Jiaqi Li, Yutong Bian, Yanglin Zhang, Zihao Wang, Wancheng Niu 等 10 人",
+   "abstract": "Amphion 团队开源的全双工语音交互 Agent，数据、模型、agent harness 全套放出。架构是「快速常在线的语音前端 + 异步后端 LLM agent」：前端做对话与打断，后端负责工具调用和长任务，用户可以随时插话、听到进度、中途改需求；同时支持语音与键盘/粘贴文本交错输入（代码、精确标识符、通话中纠错）。配套 EmiliaDuplex 数据集 5.58 万小时合成多语种双声道对话，号称首个带「异步委派」的公开交互语料。AmphionLive-1.0 含 1.7B / 4B / 9B 三档，用单机 LoRA 把公开文本 LLM 改造成 Thinker-Talker 前端，每 80 ms 做一次轮次与 barge-in 决策，说话、调工具、听三件事真并发。在 Full-Duplex-Bench v1.0/1.5/v3、τ-Voice、VoiceBench、OpenAudioBench 上 9B 版延迟低、轮次自然，工具使用一项领先所有已评测开源全双工模型；harness 可直接接 DeepSeek Harness、Pi、Claude Code、Codex CLI。",
+   "tags": [
+    "全双工",
+    "语音 Agent",
+    "开源",
+    "工具调用",
+    "数据集"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.13684"
+    },
+    {
+     "label": "GitHub",
+     "url": "https://github.com/AmphionTeam/AmphionLive"
+    },
+    {
+     "label": "Demo",
+     "url": "https://amphionlive.github.io"
+    }
+   ]
+  },
+  {
+   "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+   "url": "https://arxiv.org/abs/2612.12517",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song 等 8 人",
+   "abstract": "Sophon-Realtime v2：单卡单模型 27B 做「边想边说」。用新闻直播打比方——主播不能空场，耳返里的制片人在算事实、数字和结论。模型同时扮演两个角色：判断用户是否说完、在内部以「制片人」身份从音频推理、再以「主播」身份一小句一小句把已到达的推理说出来。核心是承诺策略（commitment policy）：主播可以随便聊，但没拿到制片人支撑前不许给结论、不许报数字。同一权重、1000 道 Big Bench Audio，只加这一条策略就把口头答案准确率从 83.1% 抬到 97.6%、撤回率从 11.6% 压到 2.2%（159 题被纠正、14 题丢失），代价是首个声音晚 0.34 s；再叠加「节拍控制」（队列语音快放完才写下一句），Big Bench Audio 从直接回答的 52.7% 升到 97.6%，VoiceBench BBH 68.0→88.5、MMSU 59.2→82.3，且比「先想后说」早开口 4.4 s。已放出 29B 系统按实际说出的音频评判得 97.1%，高于公开榜上所有 OpenAI realtime 模型；权重/代码/评测脚本 Apache-2.0。",
+   "tags": [
+    "全双工",
+    "推理",
+    "实时语音",
+    "Thinking-while-Speaking"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12517"
+    }
+   ]
+  },
+  {
+   "title": "Beyond Mel-Spectrograms: Continuous Codec Latents as Acoustic Targets for Alignment-Free Flow-Matching TTS",
+   "url": "https://arxiv.org/abs/2612.12071",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Gauri Tripathi, Akash Paswan, Adarsh Arigala, Srinivasan Umesh",
+   "abstract": "把无对齐 flow-matching TTS 的声学目标从梅尔谱换成连续神经编解码器潜变量。做法很直接：在 A-DMA 框架里把 mel 目标替换为 AudioDec 连续潜变量，再用冻结的 codec 解码器重建波形。LibriSpeech-PC test-clean 上 WER 1.74%（mel 基线 2.24%）、UTMOS 4.16（4.05）；23 人听测 MOS 从 3.90 升到 4.14。收敛也更快：按该帧级 batching 配置，约 18 万步就达到基线 40 万步的最终 WER。噪声与带宽退化参考条件下的可懂度和预测质量同样改善，并在 AudioDec / EnCodec / DAC 之间做了重建对比、补了 DAC 学习式 bottleneck 实验，说明「声学目标怎么选」本身就是无对齐 TTS 的一条实用改进轴。",
+   "tags": [
+    "TTS",
+    "神经编解码器",
+    "Flow Matching",
+    "声学目标"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12071"
+    }
+   ]
+  },
+  {
+   "title": "Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents",
+   "url": "https://arxiv.org/abs/2612.12906",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Lucas Rafael Stefanel Gris, Frederico Santos De Oliveira, Daniel Casanova, Beatriz Almeida Felício, Alef Iury Ferreira 等 6 人",
+   "abstract": "面向普通 CPU 的电话语音 Agent：99.3% 的来电轮次在本地语音层与决策层解决，语音层算力成本压到 0.0002–0.0014 美元/分钟（16 vCPU AMD EPYC Turin）。文章的关键结论是「一味追低延迟反而伤任务成功率」：决定最快的 latency 档在真人语音（eot-bench）上把 45.0% 的句中停顿误判为说完，而生产默认的 balanced 档只有 17.8%，两档标定延迟接近、在模拟通话上打平。评测覆盖 2,039 通模拟呼叫与 1,492 条真人录音（巴西葡语 + 英语）：240 通配文本 oracle 的通话中，13%（32/240）的失败只出现在音频条件下，纯文本只有 2%（p<0.05）；英语负对照（未调优的 16 kHz 识别器喂 8 kHz 音频）完成率跌到 39.1%、打断率升到 46.5%，即使工具选择准确率还有 90.9%。三层级联把 LLM 调用从 58% 的轮次降到 0.7%（LLM 成本约降 80 倍、中位轮次延迟降 0.59 s），任务成功率无显著差异；生产 API 16 路并发 p50 0.36 s / p95 0.43 s。",
+   "tags": [
+    "语音 Agent",
+    "端侧/CPU",
+    "轮次检测",
+    "电话客服"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12906"
+    }
+   ]
+  },
+  {
+   "title": "Beyond Hard Transcripts: A Continuous Interface to Pre-trained TTS for Dysarthric Speech Reconstruction",
+   "url": "https://arxiv.org/abs/2612.12745",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Haoshen Wang, Shuai Wang, Nizhuan Wang, Wai Ting Siok",
+   "abstract": "构音障碍语音重建（DSR）：不做「ASR→TTS」串联（会传错），也不用纯 S2S（既要猜出想说的词又要给出清晰韵律）。CP-DSR 用 CTC 对齐当桥梁——丢掉 blank 帧、把同一非 blank 标签连续段内的编码器特征池化成一个向量，抑制拖长音的影响；再用 speech adaptor 映射成「连续前缀」喂给预训练 TTS，让各 TTS 主干按自己学到的时长与韵律去生成，最后用 GRPO 以「重建后 ASR 转写更接近目标词」为奖励微调。四个预训练 TTS 主干在 TORGO 上全部超过最强基线（微调 ASR-TTS），最好一档 WER 30.43% vs 40.51%；UASpeech 孤立词重建 57.38% vs 已发表最强 62.19%，中文 CDSD 上整体 CER 41.88% 为对比系统最低。",
+   "tags": [
+    "TTS",
+    "语音重建",
+    "构音障碍",
+    "GRPO",
+    "无障碍"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12745"
+    }
+   ]
+  },
+  {
+   "title": "Listen, Look Up, Learn: Towards Recursively Self-Improving Automatic Speech Recognition",
+   "url": "https://arxiv.org/abs/2612.12673",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Donghang Wu, Yizhou Peng, Aulia Adila, Kunat Pipatanakul, Anocha Sutaveephamochanon 等 8 人",
+   "abstract": "RSI-ASR：让 ASR 只靠无标注语音自我递归改进，不借用外部模型做数据筛选或监督。利用「给几个候选词，模型能把自己听错的词找回来」这一能力：用领域词典生成候选，模型重解码原始音频，把不确定词替换为高置信修正，未解决的词在训练损失里 mask 掉；用这批精修伪标签训练的模型再进入下一轮，自己去发现并纠正新错误。四个 ASR 模型、两个领域上一致提升；推理时不借助词典，WER 相比「原模型 + 词典辅助解码」还低 3.61–10.24 个百分点。",
+   "tags": [
+    "ASR",
+    "自改进",
+    "伪标签",
+    "无监督"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12673"
+    }
+   ]
+  },
+  {
+   "title": "cbias: A Unified Toolkit for Benchmarking Contextual Biasing in ASR",
+   "url": "https://arxiv.org/abs/2612.12661",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Taichi Nishimura, Murugan Rajenthiran, Clarence Dsouza, Amay Trivedi, Shota Nakada 等 6 人",
+   "abstract": "ASR 上下文偏置（contextual biasing）领域一直缺可复现横评，因为各家用不同底座、词表、数据集和指标。cbias 开源工具包补齐这块：实现四类共 7 种代表性方法（Whisper-large-v3 上 6 种、Parakeet-CTC-0.6B 上 5 种），在 LibriSpeech 与 Contextual Earnings-22 上用共享关键词表和统一指标评测。结论有几条挺扎心：方法效果强依赖底座模型、领域和词表规模；在 LibriSpeech 上好看的方法未必能扛真实财报电话；关键词识别率的提升常常以非关键词识别明显退化为代价。跨两个模型、两个数据集都稳定改善整体与偏置词 WER 的只有 LM shallow fusion。",
+   "tags": [
+    "ASR",
+    "上下文偏置",
+    "开源工具",
+    "评测"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12661"
+    }
+   ]
+  },
+  {
+   "title": "Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-Language Models",
+   "url": "https://arxiv.org/abs/2612.13543",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Ziqi Wang, Boyan Han, Yiwei Wang, Junsong Yuan, Yujun Cai",
+   "abstract": "大音频语言模型（LALM）对「语音」和「非语音（声音/音乐）」的利用非常不均，而任务准确率会掩盖这一点——非语音任务上的高分可能来自文本先验而非真的听了音频。作者用表征探针 + 因果信息流分析，从编码一路追到最终预测，发现：非语音信息在音频编码后仍可解码，但在语言模型处理阶段卡在不同瓶颈——音乐是「音频到文本的整合不足」，声音事件是「答案读出失效」。据此提出 BTA（bottleneck-targeted adaptation），用 LoRA 同时适配语言模型前/后层，并配诊断引导的训练目标。三个 LALM 上，MMAU-Pro / MMAR 的分布内非语音准确率与音频贡献分别平均 +7.0 / +3.9 个百分点，AIR-Bench 分布外也有提升，语音性能基本不掉，可训练参数只有常规 LoRA 的 43–55%。",
+   "tags": [
+    "音频大模型",
+    "可解释性",
+    "音乐/声音理解",
+    "LoRA"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.13543"
+    }
+   ]
+  },
+  {
+   "title": "Conversation FM: Tuning into Any Conversation in Acoustic Spaces",
+   "url": "https://arxiv.org/abs/2612.12241",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Liu Yang, Jinzhu Chen, Kamran Ali, Fan Bai, Shyamnath Gollakota",
+   "abstract": "Conversation FM：只用音频，把同一空间里的每一段对话分离成独立「电台」，用户或 AI 想听哪段就调哪段。核心观察是同一段对话里的人会在「何时说、说什么」上互相协调，不同对话之间不会。系统用一个紧凑麦克风阵列做说话人分离、带词级时间戳转写，再用一个小型微调语言模型按「说话时机 + 内容协调性」把说话人聚成对话；在线估计对话数量、支持可变人数（含有人正在打电话）、能跟着人换对话。车内实测（约 2.5 小时自然并发对话、最多 4 人，比较车顶与仪表台两种安装）：2–4 人同时说话时 WER 从 90%+ 降到 7.8–16.1%，对话分组判断正确率 85.4%（车顶）/82.5%（仪表台），含通话、合并、分裂、切换等情形；0.6B 的分组模型在多条件下优于 552B 的大模型。",
+   "tags": [
+    "语音分离",
+    "多人对话",
+    "车载",
+    "转写"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12241"
+    }
+   ]
+  },
+  {
+   "title": "Cekura Bench: Benchmarking Realtime Voice Agents Under Cue-Anchored Perturbations",
+   "url": "https://arxiv.org/abs/2612.12131",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": " Cekura Team, Dileep Chagam, Luis Ojeda Aguiar, Shashij Gupta",
+   "abstract": "实时语音 Agent 的「真活电话」基准：82 个场景、两条工作流（诊所预约、合规要求高的 Medicare 投保），每次都是打给一个工具后端为 mock 的 agent，所以它传给工具的实参可以被精确判分。扰动（打断、静默、咳嗽）挂在来电方条件脚本的「某一句台词」上，而不是挂在时间点上，保证同一事件在每个系统里都发生在对话的同一位置（468 通里 460 通确认执行）。一个场景三次独立呼叫全过（结果判官 + 确定性工具检查 + 基础设施检查）才算 pass^3。评测 11 种实时语音配置 + 1 个级联参照，共 2,952 通：三种配置在每一次尝试上都过 80–92% 的预约场景，但在 Medicare 场景只有 4–9%；Medicare 上 86% 的失败呼叫是「结果判官认为没问题、工具检查判不合格」。在一段口播电话号码里插入 3 秒停顿，36 通中有 16 通送进查询工具的是另一个号码。级联参照之外，三种实时配置在统计噪声内、其中一种数值上更好，其余八种显著更差。测试用例、agent 代码与全部录音公开。",
+   "tags": [
+    "语音 Agent",
+    "评测",
+    "实时语音",
+    "工具调用"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12131"
+    }
+   ]
+  },
+  {
+   "title": "Beyond Intelligibility: Minute-Long Lip-to-Speech",
+   "url": "https://arxiv.org/abs/2612.12748",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Hayata Yuasa, Hiroki Nishizawa, Hirokatsu Kataoka, Shigeo Morishima",
+   "abstract": "唇动转语音（L2S）的评测一直停留在短句 + 受限场景，长语音里的语义漂移、跨句自相矛盾根本测不出来——而「音画同步、听得清」不等于「内容还是那个人想说的」。作者提出 AVOLA-360：360 段一分钟视频，覆盖演讲、独白、对话三类场景，并定义语义保真、篇章连贯、语言流畅三项内容级指标。方法侧给 C3LS：VSR + 上下文 LLM 润色 + LTTS（唇动与文本联合驱动 TTS）的级联流水线，另有 C3LS-stream 流式版以缓解 API 延迟。结果：AVOLA-360 暴露了短基准掩盖的错误；C3LS 在只用公开标注视频的方法中拿到 LRS3 上 SOTA 的 VSR WER 15.53%，语音质量、自然度、内容保真均超前作，流式实时推理下依然成立。",
+   "tags": [
+    "唇动转语音",
+    "L2S",
+    "评测",
+    "多模态"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12748"
+    }
+   ]
+  },
+  {
+   "title": "Towards Scalable Speech Quality Assessment with Natural Language Reasoning and Descriptions",
+   "url": "https://arxiv.org/abs/2612.12166",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Yijie Li, Xinyu Liang, Pol Grau Jurado, Fredrik Cumlin, Christoffer Ottersten 等 8 人",
+   "abstract": "描述式语音质量评估（SQA）要同时给数值分和自然语言理由，但人工标注太贵。作者搭了一套自动建库框架：可控合成退化 + 预训练 SQA 模型做多维伪标签 + LLM 生成描述文本，产出 AutoSQA-1k——1,000 小时、24.6 万条多语种语音片段。用它在 LALM 上微调，与人工标注的 QualiSpeech 基线相比，在六个没见过的人工评分数据集上 PCC 绝对提升 0.055–0.312，噪声与失真检测、发生区间判断也有改善。",
+   "tags": [
+    "语音质量评估",
+    "数据集",
+    "LALM",
+    "ICASSP 2027"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12166"
+    }
+   ]
+  },
+  {
+   "title": "A Lightweight Voice Activity Detection Model for Scene-Aware Cochlear Implant Processing",
+   "url": "https://arxiv.org/abs/2612.12977",
+   "date": "2026-12-08 投稿 / 12-09 公告",
+   "authors": "Kashif Ali, Garima Verma, Géza Németh, Paul Oomen",
+   "abstract": "人工耳蜗（CI）处理器的资源约束有多狠：权重只有几 KB、算力远低于 1 MMACs/s。本文给了一个 1,309 参数的因果 VAD，直接吃 CI 处理器内部已有的逐通道包络信号，不需要额外特征提取；INT8 下权重 1.28 KB、算力 0.12 MMACs/s，正好落在 DSP 级处理器单模块预算内。用 27 倍大的教师网络做知识蒸馏训练，达到教师级准确率，显著优于两个业界常用基线，且信噪比越差领先越多——说明帧级 VAD 完全可以和 CI 的其他模块挤在同一预算里跑（SPECOM 2026）。",
+   "tags": [
+    "VAD",
+    "端侧",
+    "人工耳蜗",
+    "超轻量模型"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.12977"
+    }
+   ]
+  }
+ ],
+ "news": [
+  {
+   "title": "⏳ 下午时段（09:30–14:00）暂无新增语音 / Audio 新闻",
+   "summary": "六组必搜关键词（OpenAI GPT-Live full-duplex voice model / OpenAI voice model release / Google Gemini voice / full-duplex speech model / 语音模型发布 / real-time voice AI）逐条独立检索，另追加「ElevenLabs new model」「开源 语音合成 TTS 模型 发布」两轮常规检索，6 小时窗口内零命中一手发布。近期存量动态（均已在此前日报收录）供参考：OpenAI GPT-Live-1 / mini（7 月 8—9 日，全双工替代回合制语音模式）、Gemini 4 Live / 4 Live Translate（12 月 3 日，首包音频 0.39 s、70+ 语言同传起播 <2 s）、Qwen-Audio-3.1-Live（11 月 30 日）、腾讯 Hy Realtime（11 月 13 日）。另有一条日程确认：OpenAI 将于 12 月 11 日停用 Advanced/Standard Voice，全面切到 GPT-Live。检索到腾讯 KM 文章《实时语音模型 Hy Realtime 发布》（id 674775）需 OA 登录，无法核实确切发布时间，按规不收录。当前为工作日下午发布低峰，属正常情况。"
+  }
+ ]
+}
