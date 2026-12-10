@@ -1,0 +1,219 @@
+{
+  "note": "arXiv 于 09:00（CST）前后本应放出 12-10 公告批次，但截至本期生成时（约 09:35 CST）eess.AS / cs.SD 的 new 列表仍停留在「Wednesday, 9 December 2026」，且 12-09 当日无新投稿入库，24 小时内没有真正新增的 arXiv 条目。因此本期做 12-09 公告批次（12-08 投稿）的完整补录：该批次共 35 篇，昨日早报已收录 12 篇、午报补录 13 篇（含重叠），仍有 14 篇语音/音频核心方向论文未覆盖，本期全部补录。音乐认知、生物声学、艺术装置、HRTF 耳廓建模等边缘方向（2612.11811 / 2612.12603 / 2612.13008 / 2612.13132 / 2612.12910）经评估后不计入正文。新闻侧收录最近 24 小时内发布的 6 条动态。",
+  "papers": [
+    {
+      "title": "SkyAudio-V1: Full-Scene Audio Understanding, Generation, and Editing",
+      "url": "https://arxiv.org/abs/2612.11830",
+      "date": "2026-12-05 投稿（12-09 公告）",
+      "authors": "Guibin Chen, Xiaoguang Xuan, Hongwen Sun et al.",
+      "abstract": "提出 SkyAudio-V1，一个把「全场景音频」的理解、生成、编辑统一到一个模型里的系统。核心是一个同时支持理解、重建与生成的音频 tokenizer，配上 Transfusion 主干，可处理语音、音乐、音效以及三者混合的复杂声场景。语音生成覆盖 400+ 种语言与 26 种中文方言，既支持纯语音，也支持带背景音/音乐的「场景内语音」；单次生成时长从 3 秒到 5 分钟。除生成外还支持 70 多种编辑任务类型，是当前少见的把理解-生成-编辑三件事放进同一 tokenizer 空间的工作。",
+      "tags": ["Audio Generation", "Unified Model", "Audio Editing", "Tokenizer", "Multilingual TTS"],
+      "highlight": true,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11830" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11830" }
+      ]
+    },
+    {
+      "title": "PianoPoet: Unifying Piano Transcription and Rendering via Autoregressive Modeling",
+      "url": "https://arxiv.org/abs/2612.11981",
+      "date": "2026-12-07 投稿（12-09 公告）",
+      "authors": "Louis Bradshaw, Zhi Zhong, Shuyang Cui et al.",
+      "abstract": "钢琴转谱（音频→符号）与渲染（符号→音频）是两个方向相反的任务，此前统一建模的效果一直落后于单任务专用模型。作者指出根因是两类任务需要的音频输入/输出表示差异过大。PianoPoet 用单个 checkpoint 的自回归框架、共享 transformer 主干来统一双向任务：两个方向共用同一套 MIDI tokenizer，同时把音频表示解耦，从而避免为每个方向各训一个模型。这是「一个模型同时会听谱和弹奏」路线上的实质性改进。",
+      "tags": ["Music Transcription", "Piano Rendering", "Autoregressive", "Unified Model"],
+      "highlight": true,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11981" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11981" }
+      ]
+    },
+    {
+      "title": "fihrIA-ASR: State-of-the-Art Speech Recognition and Semantic Evaluation for Moroccan Darija",
+      "url": "https://arxiv.org/abs/2612.11785",
+      "date": "2026-11-21 投稿（12-09 公告）",
+      "authors": "Anas Belfadil, Ismail Berrada",
+      "abstract": "摩洛哥达里贾语（3500 万+ 使用者，阿拉伯语/法语/英语混说、无标准正字法）是低资源方言 ASR 的典型难例。作者指出两个耦合瓶颈：通用多语种 tokenizer 会把方言形态切碎、拖慢解码；而 WER 这类表层编辑距离会把拼写/书写体系差异误判成声学识别失败。fihrIA-ASR 针对性地重做 tokenizer 与评测口径（引入语义层面评估），在该语言上刷到 SOTA，并给出可复用的方言 ASR 评测范式。",
+      "tags": ["ASR", "Low-Resource", "Dialect", "Tokenizer", "Evaluation"],
+      "highlight": true,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11785" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11785" }
+      ]
+    },
+    {
+      "title": "SWORD: Word-Level Fusion of Enhancement Variants for Noise-Robust Semantic Speech Transmission",
+      "url": "https://arxiv.org/abs/2612.11801",
+      "date": "2026-11-26 投稿（12-09 公告）",
+      "authors": "Omer Guz, Sharon Gannot, Michael Fire",
+      "abstract": "语义语音传输只发送转写文本 + 说话人音色描述，带宽远低于压缩音频，但噪声下识别器会听错词，听者听到一句「流畅但内容错」的话。SWORD 不改识别器：先对原始录音和多个增强版本分别转写，在转写不一致的位置，用一个小模型结合各版本与该段音频挑出最有支撑的词。在约 22.5 小时英文朗读语料（10,929 条录音，干净到严重噪声）上验证，是一条几乎零成本的语义通信抗噪后处理路线。",
+      "tags": ["Semantic Communication", "Speech Enhancement", "ASR Robustness", "Noise"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11801" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11801" }
+      ]
+    },
+    {
+      "title": "ECO: Evidence-Centric Optimization for Robust Reasoning under Joint Audio-Visual Corruption",
+      "url": "https://arxiv.org/abs/2612.11808",
+      "date": "2026-11-30 投稿（12-09 公告）",
+      "authors": "Kyeongha Rho, Tae Wook Haam, Jongmin Choi et al.",
+      "abstract": "音视频大模型在「音频与视频同时退化」时性能崩塌，作者发现失败不在推理链本身而在「证据陈述」：模型忽略或扭曲仍然可观测的线索，然后基于错误前提自洽地推理，连 CoT 提示反而会拉低准确率。ECO 是两阶段训练框架，第一阶段用「干净版本可佐证的声明」构造 Corroborated CoT 监督目标，剔除以干净输入为前提的伪证据，使模型在双模态受损时仍锚定可靠证据。",
+      "tags": ["Audio-Visual LLM", "Robustness", "Chain-of-Thought", "Multimodal"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11808" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11808" }
+      ]
+    },
+    {
+      "title": "Hiding a Voice From Speaker Encoders: Adversarial Protection Trained Over Measured Room Channels, Evaluated Through Channel Models, Human Listeners and a Real Air Gap",
+      "url": "https://arxiv.org/abs/2612.11755",
+      "date": "2026-11-03 投稿（12-09 公告）",
+      "authors": "Bhavishay Sheoran, Mayank Goswami",
+      "abstract": "针对「语音被说话人编码器识别身份」的隐私攻击，现有对抗保护多用 PGD + EOT + 仿真房间冲击响应优化，但很少用实测信道。作者用指数扫频 + 消费级设备实测 4 条声学信道，用其中 3 条训练保护、第 4 条测试，并换用独立训练的编码器与独立阈值。在 ε=0.004（SNR 23.9 dB、PESQ 2.07、ESTOI 0.86）下，20 位说话人的识别率从 98% 降到 28%，同时用人类听测与真实空气传播（air gap）验证了可听性损失与攻击迁移性。",
+      "tags": ["Voice Privacy", "Adversarial Attack", "Speaker Recognition", "Anti-Spoofing"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11755" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11755" }
+      ]
+    },
+    {
+      "title": "UpBeat: Learning to Move Without Looking Ahead for Streaming Co-Speech Motion Generation",
+      "url": "https://arxiv.org/abs/2612.12298",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Md Mubtasim Ahasan, Pranjal Kumar Nandi, Aman Chadha et al.",
+      "abstract": "数字人/具身智能需要「只听已观测语音」就实时生成手势动作，但现有方法普遍偷看未来：双向编码器（如 HuBERT 跑整窗）让每帧都能看到后续语音，对称动作解码器又让每帧依赖后生成的动作。作者提出端到端「前瞻审计」——把切点之后的音频替换为噪声，找出第一个发生变化的输出帧，据此量化泄漏；结果显示连 SOTA 因果模型也存在泄漏，随后给出真正因果的训练方案 UpBeat。",
+      "tags": ["Co-Speech Gesture", "Streaming", "Causality", "Motion Generation"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.12298" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.12298" }
+      ]
+    },
+    {
+      "title": "StripeAttn: Continuous Temporal Stripes for Training-Free Sparse Attention in Joint Audio-Video Generation",
+      "url": "https://arxiv.org/abs/2612.12344",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Qirui Chen, Lunjie Zhu, Yumeng Zhang, Jun Zhang",
+      "abstract": "联合音视频扩散 transformer 生成质量高但算力昂贵：在 MiniMax-H3 上注意力占去噪时间的 66%，而视频 token 又占序列 98%。作者通过实证发现一个清晰的空间模式——当注意力走向远处帧时，视频 token 主要关注自己所在的「空间条带」。据此提出 StripeAttn：沿时间轴组织连续条带的免训练稀疏注意力，既利用音频对时序对齐的约束，又不需要额外训练，直接替换注意力掩码即可加速联合音视频生成。",
+      "tags": ["Audio-Video Generation", "Sparse Attention", "Diffusion", "Efficiency"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.12344" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.12344" }
+      ]
+    },
+    {
+      "title": "MultiCover: Cross-Cultural and Cross-Instrumental Music Cover Generation",
+      "url": "https://arxiv.org/abs/2612.13366",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Gerasimos Markantonatos, Charilaos Papaioannou, Alexandros Potamianos",
+      "abstract": "在 Pop2Piano 钢琴伴奏生成的基础上向两个方向扩展：一是跨文化，新建希腊音乐数据集并微调出 Greek2Piano，把希腊曲目改编为钢琴；二是跨乐器，用吉他 cover 数据集适配出 Pop2Guitar。第三个贡献是评测方法——用预训练的 cover 识别模型与声学音乐理解模型做客观量化，替代主观打分，为「音乐编曲系统」提供了可复现的评价管线。",
+      "tags": ["Music Generation", "Cover", "Cross-Cultural", "Evaluation"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.13366" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.13366" }
+      ]
+    },
+    {
+      "title": "Does Bias Jump at the Modality Boundary in LLM-based ASR?",
+      "url": "https://arxiv.org/abs/2612.12426",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Bo Su, Ziyao Chen, Ruiyang Xu et al.",
+      "abstract": "大模型 ASR 在不同说话人群体上表现不均，但「语音表征进入语言模型」这一跨越模态边界的过程会不会放大差异并不清楚。作者在冻结语音编码器 + 可训练 projector + 冻结语言模型的架构上，逐层探测编码器、projector 与 LLM 内部表征，控制时间分辨率、探针容量与特征宽度，并把差异按识别错误率归一化、加入未训练 projector 作参照。结论是识别能力随编码器提升，但差异在 projector 处并没有一致性地跳变，projector 输出也不像可读文本。",
+      "tags": ["ASR", "Fairness", "LLM-based ASR", "Representation Analysis"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.12426" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.12426" }
+      ]
+    },
+    {
+      "title": "Multimodal Keyword Spotting: The UZH-CL Submission to the MISP 2026 Challenge",
+      "url": "https://arxiv.org/abs/2612.12641",
+      "date": "2026-12-07 投稿（12-09 公告）",
+      "authors": "Lina Na, Aref Farhadipour, Teodora Vukovic et al.",
+      "abstract": "MISP 2026 挑战赛的开放词表三模态（文本/音频/视觉）示例查询关键词检出（QEKS）系统。为克服纯音频方案在噪声下的脆弱性，用 Qwen3-Omni 的音频与视觉编码器替换官方基线的轻量前端；由于 Qwen3-Omni token 率低会压缩时间信息，加入一个可学习门控融合模块接入 WavLM-Large 特征。跨模态匹配器用四阶段噪声课程训练，最后一阶段做针对性 OOV 微调，并探索了替代前端方案。",
+      "tags": ["Keyword Spotting", "Multimodal", "Query-by-Example", "Challenge"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.12641" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.12641" }
+      ]
+    },
+    {
+      "title": "BiggerGeoSound: Scaling and Rethinking Bioacoustic Cross-View Geo-Localization",
+      "url": "https://arxiv.org/abs/2612.13078",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Robin-Nico Kampa, Fabian Deuser, Konrad Habel et al.",
+      "abstract": "声音携带地理信息，可用于城市噪声监测、声景制图与生物多样性评估。作者构建 BiggerGeoSound：147 万+ 条录音、超 14,000 小时音频，重点覆盖动物发声（来自 128 万+ 观测记录），并提出考虑大陆分布的评测指标，配套 Spectrum4Geo 方法推进「声音→地理位置」的跨视角地理定位。这是该方向目前规模最大的一次数据与指标重构。",
+      "tags": ["Bioacoustics", "Geo-Localization", "Dataset", "Audio Understanding"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.13078" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.13078" }
+      ]
+    },
+    {
+      "title": "Which Mandarin Speakers Should Validate a Dialect Detector? Estimating Local False Alarms at a Fixed Recall",
+      "url": "https://arxiv.org/abs/2612.12657",
+      "date": "2026-12-08 投稿（12-09 公告）",
+      "authors": "Qiyang Sun, Bang Zeng, Yupei Li et al.",
+      "abstract": "中文方言检测器在「固定召回率」下的误报评估存在偏差：现有基准要么不含普通话，要么把所有普通话说话人混为一类，导致跨区域估计能否迁移到目标区域说话人并不清楚。作者在 KeSpeech 上设计说话人不相交的固定召回协议，用 HuBERT 与 Qwen3-ASR 探针做诊断，发现 50% 召回下本地与跨区域的误报率差异在八个变体上最高达 26.2 个百分点，直接影响标注复核成本估算。",
+      "tags": ["Dialect Detection", "ASR", "Evaluation", "Mandarin"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.12657" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.12657" }
+      ]
+    },
+    {
+      "title": "Active Speaker Detection in Crowded Collaborative Classroom Environments",
+      "url": "https://arxiv.org/abs/2612.11818",
+      "date": "2026-12-03 投稿（12-09 公告）",
+      "authors": "Sebastian Janampa, Wenjing Shi, Sylvia Celedon-Pattichas, Marios Pattichis",
+      "abstract": "真实协作课堂里学生分成 4-5 个小组互相交谈，20-25 人同时说话造成严重串音，还伴随人脸遮挡，现有 ASD 数据集基本没有这种条件。作者采集了新的真实课堂数据集用于测试串音+遮挡下的活跃说话人检测，并提出轻量模型 LRX-ASD，参数量与算力显著低于现有方法，在该场景下仍保持可用精度，为教室场景的语音前端提供了实用基线。",
+      "tags": ["Active Speaker Detection", "Audio-Visual", "Dataset", "Lightweight Model"],
+      "highlight": false,
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2612.11818" },
+        { "label": "PDF", "url": "https://arxiv.org/pdf/2612.11818" }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Familiar：用一套「配方」把任意开源文本 LLM 变成全双工语音模型",
+      "url": "https://www.unite.ai/familiar-adapts-text-models-full-duplex-voice-ai/",
+      "summary": "12-09 Familiar 公布其全双工方案：不重训基座，而是给开源文本 LLM 套一层语音输入/输出与「边说边听」的调度逻辑，使模型在说话过程中仍持续接收并理解用户插话，可在一句话说到一半时按新的纠正或新问题改变后续内容，同时保留原模型的语言能力。相较从零训练原生全双工语音模型（如 GPT-Live 路线），这条路径把成本压到「适配」量级，是目前开源侧最现实的实时语音 Agent 方案之一。"
+    },
+    {
+      "title": "Google DeepMind Thor Schaeff：企业场景里原生语音 AI 仍打不过级联管线",
+      "url": "https://finance.biggo.com/news/f4bcf3998e1a7e63",
+      "summary": "Google DeepMind 工程师 Thor Schaeff 在 AI Engineer 播客上给出务实判断：对企业落地而言，级联管线（ASR → LLM → TTS）仍在可控性、可观测性与工具调用上占优，原生全双工模型的优势主要体现在低延迟与自然交互，但代价是可调试性下降、幻觉与合规风险更高。该观点与近期「全双工是不是终局」的争论形成对照，也解释了为什么 2026 年大量商业语音 Agent 仍停留在「轮次制半双工 + 打断检测」。"
+    },
+    {
+      "title": "Hashgraph Group 与欧洲运营商测试「可验证来电身份」，对抗 AI 语音克隆诈骗",
+      "url": "https://www.biometricupdate.com/202612/hashgraph-group-tests-verifiable-caller-id-to-combat-impersonation-fraud",
+      "summary": "12-09 报道，瑞士 Hashgraph Group 正与一家欧洲电信运营商测试基于去中心化身份的可验证来电方案：在通话建立阶段对主叫身份做密码学签名校验，使企业来电可被验证、冒充与合成语音诈骗难以生效。这是在「声音克隆已能以假乱真」背景下，从电信侧而非模型侧补防线的代表案例。"
+    },
+    {
+      "title": "Sanas 把语音 AI 推进移动网络：ARR 约 1.05 亿美元，从客服走向运营商",
+      "url": "https://www.bizjournals.com/sanjose/news/2026/12/09/sanas-speech-ai-telecom-growth-hiring-2026.html",
+      "summary": "12-09 Sanas 披露其口音转换/语音增强技术正从客服中心延伸进移动网络侧，预计年度经常性收入约 1.05 亿美元。其技术本质是实时语音转换（保留语义、改变口音与清晰度），此前主要用于降低客服沟通摩擦，如今切入运营商通话链路后，赛道从「AI 客服」扩展到「基础通话体验」。"
+    },
+    {
+      "title": "Rivian 把 OpenAI GPT-Live 与 Claude 接入车载语音助手",
+      "url": "https://www.theverge.com/transportation/1052679/rivian-openai-anthropic-ai-rap1-chip-production",
+      "summary": "12-09 The Verge 报道，Rivian 在 Autonomy & AI Day 前宣布把 GPT-Live（语音侧）与 Anthropic Claude 接入 Rivian Intelligence 车载助手，并同步推进自研 RAP1 芯片量产，还演示了按路线时间点触发的 Starbucks 下单等功能。这是全双工语音模型在车舱这一强噪声、强实时场景的规模化落地信号。"
+    },
+    {
+      "title": "Smallest AI 任命前 Sanas 营收负责人 Anant Singh 为联合创始人兼 CRO，2026 年营收增长 20 倍",
+      "url": "https://finance.yahoo.com/technology/ai/articles/smallest-ai-names-former-sanas-140000234.html",
+      "summary": "12-09 全栈语音 AI 公司 Smallest AI 宣布 Anant Singh（原 Sanas 企业营收负责人）以第三位联合创始人、首席营收官身份加入，公司称 2026 年营收增长超过 20 倍。语音 AI 赛道的竞争重心正从模型指标转向企业交付与营收体系。"
+    }
+  ]
+}
