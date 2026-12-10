@@ -1,0 +1,198 @@
+{
+  "papers": [
+    {
+      "title": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+      "url": "https://arxiv.org/abs/2612.14829",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Hengtao Wu, Zhanxun Liu, Ningkai Wu, Yifan Duan, Xie Chen",
+      "abstract": "实时语音 Agent 正从纯对话走向「边聊边办事」，这让长耗时任务执行期间如何保持自然对话成为关键问题。现有前后端双 Agent 架构把实时对话与后端执行分开，但前端模型仍在同一条生成流里同时负责「说」和「做」，两者相互干扰。本文提出 X-Live，一个面向实时对话与异步后台任务执行的全双工语音 Agent 系统：其前端模型 X-Live Dual 采用动作门控双分支架构，在两条并行分支上同时生成自然对话与工具控制信号。针对现有 Full-Duplex-Bench v3 只考察同步工具调用、未覆盖长时异步工作流的问题，作者提出 AsyncVoiceBench——一个面向并发多任务控制与多轮对话的流式语音基准。在 Full-Duplex-Bench v3 上 X-Live 领先所有开源系统，并追平或超过 GPT-Realtime；在 AsyncVoiceBench 上 Pass@1 达到 0.470，是最强外部基线（0.230）的两倍以上，响应质量 0.471、自然度 0.618、追问回答率 72.4%。代码、模型、数据与基准均已开源。",
+      "tags": ["Full-Duplex", "Voice Agent", "Tool Calling", "AsyncVoiceBench"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14829"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14829"},
+        {"label": "项目主页", "url": "https://hengtaowu.github.io/xlive"}
+      ]
+    },
+    {
+      "title": "Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents",
+      "url": "https://arxiv.org/abs/2612.14970",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Aswin Chandrasekaran",
+      "abstract": "主流 Speech-LLM 把音频特征注入语言模型的输入嵌入层（L=0），并耗费上千小时语音训练。本文指出：只要把注入层往冻结 LLM 内部挪 3 到 8 层，难度会戏剧性下降——甚至可以零梯度、2 美元以内完成端到端蒸馏。第一阶段（零梯度）：在四个 4-bit 量化冻结 LLM（Qwen3.5-4B/2B、Qwen3-4B、Llama-3.2-3B）上，闭式 Ridge 回归在 L=0 失败（QA 仅 6.7-23.3%，因为 token embedding 是离散查找表），但在 Qwen3.5-4B 的 L=3 上笔记本 2.42 秒即达 76.7% 口语 QA（p=3.5e-8），比 L=0 的 30 轮 MLP 高 66.7 个百分点。纯 LibriSpeech 有声书（0 小时 TTS）可得 73.3% QA 与 80.0% Word F1，+10 dB 粉噪下 QA 零下降。第二阶段（46 MB 桥接）：把冻结的 L=3 Ridge 包进 17.68M 参数的 12.5 Hz Conv+Transformer 桥，用 Text-Teacher Logit KL 蒸馏训练（单张 L4 约 2.5 小时、约 2 美元、35 小时语音），口语 BFCL-v3 Pass@1 达 52.5%，远超同构 L=0 桥的 2.5%。L=3 直连在 BFCL Function（77.1%）与参数准确率（70.2%）上超过完整 Whisper-turbo 级联，且快 369 ms；比 VoiceChat-11B 高 19.5 个百分点 Pass@1。配合 macOS VoiceProcessingIO 回声消除（裸喇叭打断召回 100%），完整 Pure-MLX Agent 在 3.15 GB 内存内本地运行，支持异步工具调用且无需 ASR 解码器。",
+      "tags": ["Speech-LLM", "Mid-Layer Alignment", "Full-Duplex", "On-Device", "Distillation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14970"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14970"}
+      ]
+    },
+    {
+      "title": "Xing-Audio Technical Report",
+      "url": "https://arxiv.org/abs/2612.14389",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Yidan Cao, Hongjie Chen, Xiaomin Chen, Yu Chen, Mengjie Du, Wenxin Duo, et al.",
+      "abstract": "本文发布 Xing-Audio，一套面向真实场景语音理解与生成的开放语音技术栈，整合可扩展数据基础设施、大规模语音资源、专用模型、评测框架以及 ASR/TTS 服务。其底座是一条开源分布式流水线，已产出 196.5 万小时结构化语音资源，覆盖普通话、英语与 10 个中文方言组。专用模型把语音处理从常规转写扩展到多方言识别、非语言发声（NVV）识别、语音修复与目标说话人提取：DialectASR 在两个公开多方言基准上取得最低平均字错率，NVVASR 在四个基准上全面超越对比模型。为评估转写精度之外的能力，作者构建 TELEVAL（口语交互）、GSREval（语音落地生成识别）与 REAL-Judge（细粒度语音偏好评估），其中 REAL-Judge 与人工标注的系统胜率 Pearson 相关系数达 0.96。技术栈还包含面向应用的 ASR/TTS 服务，支持上下文理解、结构化输出与可控语音生成。",
+      "tags": ["Speech Stack", "Dialect ASR", "TTS", "Evaluation", "Open Source"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14389"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14389"}
+      ]
+    },
+    {
+      "title": "Qwen-Audio-3.1-Captioner Technical Report",
+      "url": "https://arxiv.org/abs/2612.14740",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Xin Shu, Jianwei Yu, Xingchen Song, Qixi Zheng, Haina Zhu, Yuhang Dai, et al.",
+      "abstract": "本文提出 Qwen-Audio-3.1-Captioner，一个为长时长真实音频生成稠密结构化描述（caption）的音频语言模型。给定一段音频，模型输出单个 JSON 描述，组织为五个键：带说话人归属的语音片段（含语种、语调及其他副语言属性与非语言发声）、带标签与声学描述的声音事件片段、跟踪并发环境声与音乐层的背景片段、概括音色特征的说话人画像，以及场景与氛围的全局描述。模型在音频窗口与 caption 之间交错建模，为重叠事件给出细粒度时间戳；跨窗口的片段只在其结束窗口中出现一次并标注完整区间。训练流程为继续预训练（CPT）+ 监督微调（SFT）+ GRPO 强化学习，多头奖励结合转写准确率、说话人分离与重叠处理的规则验证器，以及评估声音事件与背景描述语义质量的 LLM 评判器。评测覆盖说话人分离转写、声音事件与背景描述、副语言属性、时间戳对齐与整体 caption 质量。",
+      "tags": ["Audio-Language Model", "Audio Captioning", "GRPO", "Qwen"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14740"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14740"}
+      ]
+    },
+    {
+      "title": "VoxNexus-ASR-v1: Compact On-Device Streaming Speech Recognition",
+      "url": "https://arxiv.org/abs/2612.14803",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Mingjie Chen, Hengyao Bao, Xiao Li, Yuanzhong Zheng, Youhai Jiang, Xuemin Zhao",
+      "abstract": "ASR 在部署与评测上同时存在鸿沟：云端 API 有持续成本且依赖联网，服务器级模型超出移动端预算，而主流基准与小模型又偏向干净朗读语音，噪声、远场、口音、中英混说、儿童/老人语音长期被忽视。本文证明 30M 以下的模型可以显著缩小这一差距，且在廉价手机上仍快于实时。三项贡献：(1) 开源 VoxNexus-ASR-zh-28M-v1 与 VoxNexus-ASR-en-24M-v1，基于 Zipformer transducer，同一套权重同时支持 0.96 秒因果流式与离线解码；(2) 开源 Open VN——统一中英文 ASR 基准（47 个子集、1246 小时），对 115 个流式/离线配置在端侧、服务器与云端系统上打分；(3) 在六款手机（最低到 2 GB 内存 32 位入门机）上做端侧效率画像。在 Open VN 上，0.96 秒流式下中文 CER 12.76%、英文 WER 13.09%，超过 154M 的 X-ASR、809M 的 Whisper large-v3-turbo 与 4.4B 的 X2Streaming-ASR；离线 11.35%/11.81%。在 Open ASR Leaderboard 七个公开集上英文离线 WER 8.03%、流式 9.00%。",
+      "tags": ["ASR", "On-Device", "Streaming", "Zipformer", "Benchmark"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14803"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14803"},
+        {"label": "模型", "url": "https://huggingface.co/collections/voxnexusai/voxnexus-asr"}
+      ]
+    },
+    {
+      "title": "Cross-Lingual Voice-Preservation Evaluation in Speech-to-Speech Translation",
+      "url": "https://arxiv.org/abs/2612.14337",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Wenrui Liang, Yuxiang Zhao, Zhiyun Fan, Yu Pu, Baiji Liu, Tianhong Zhou, Zhifu Gao, Xiangang Li",
+      "abstract": "语音到语音翻译（S2ST）中的音色保持评估很困难：语言不匹配会扭曲说话人相似度，甚至导致输出排序反转。目标语参考音可以缓解这一问题，但实际中往往难以获得。为此，作者改造 WavLM 基线模型，构建更可靠的跨语言音色保持评估器：两阶段框架先做双语身份适配以改进跨语言说话人表示，再把从目标语参考中蒸馏出的排序偏好迁移到源参考打分，并在整个训练过程中保留语言正则。作者同时提出 PairAcc 指标。在中英 EMIME 数据集上，适配后的 WavLM 评估器取得 78.53% 人类 PairAcc 与 75.26% 代理 PairAcc，人类一致性较 WavLM 基线提升 6.78 个百分点。模型权重已开源。",
+      "tags": ["S2ST", "Voice Preservation", "Speech Translation", "Evaluation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14337"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14337"},
+        {"label": "代码/权重", "url": "https://github.com/QwenAudio/FunResearch/tree/main/S2ST-VoiceEval"}
+      ]
+    },
+    {
+      "title": "Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets",
+      "url": "https://arxiv.org/abs/2612.14317",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Jie Jin, Ziyin Ma, Min Yin, Jinyu Chen, Haigang Song, Zhaoyi Zhang, Shude Yang, Yu Yao",
+      "abstract": "语音生成器通常基于声学 codec token 或语义语音 token 等表示构建，而选择这些表示的判据是「重建音频有多忠实」。本文提出第二个判据——writability（可写性）：在固定预算下训练的生成器能多接近该表示自身的重建参考。作者用同一个 350M 自回归 talker、相同数据/架构/步数/音频暴露量，去「写」十种目标表示。在重建参考差距不超过 0.4 CER 点的前提下，中英文长回复上的 writability 差距为：语音 LLM 的音频编码器空间（projector 前后）仅 +0.4~0.8 点，同帧率语义 S3 token +1.9，codec token +2.9（两个训练种子）。离散性解释了一大部分 codec 差距：回归同一 codec 的连续隐变量可降到 +0.9~1.2。连续性也不充分：现成 Whisper 特征与语义 token 一样难写（+2.2），而在音频 LLM 内训练过的 Qwen2-Audio 与 Kimi-Audio 编码器则易写（+0.4/+0.8）。作者最后给出一个全双工系统：350M talker 写出语音 LLM 自身的音频输入嵌入（2.6% CER）、流式解码器带音色渲染、冻结 LLM 无需重新编码即可读自己的输出，单卡 H100 首帧音频 0.24 秒。",
+      "tags": ["Speech Generation", "Representation", "Codec", "Full-Duplex", "TTS"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14317"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14317"}
+      ]
+    },
+    {
+      "title": "DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks",
+      "url": "https://arxiv.org/abs/2612.14354",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Aryan Vijay Bhosale, Kaousheik Jayakumar, Harshit Rajgarhia, Akhil Pothanapalli, Ramani Duraiswami, Abhishek Mukherji, Dinesh Manocha",
+      "abstract": "个人 AI 助手必须在与用户持续对话的同时感知周围环境的变化并与之交互。现有基准都不评估「环境持续演化、助手动作会改变后续事件与任务结果」这一条件下的全双工视听交互。本文提出 DuplexWorld-Omni，包含五大模拟环境（电脑操作、智能家居、Minecraft、行人导航、车内辅助）下 360 个三阶段任务。每个任务同时考察三阶段工具使用与三条需要区分相关事件与干扰项的视听线索。作者在 τ²-bench 框架上扩展流式视频与可交互模拟环境来评测对话进行中的视听感知与工具使用。结果显示：最强的视听语音系统（闭源级联基线）三阶段任务完成率仅 31.7%，正确响应用户音频线索 49.0%、正向视觉线索仅 32.6%。对 9 个系统共 1133 小时实时视听评测表明，模型在维持全双工交互的同时难以完成视听线索感知与任务执行。",
+      "tags": ["Full-Duplex", "Audio-Visual", "Benchmark", "Agents"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14354"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14354"}
+      ]
+    },
+    {
+      "title": "Target-Conditioned Spatial Audio Reasoning in Multi-Event Scenes",
+      "url": "https://arxiv.org/abs/2612.14905",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Yongqiang Chen, Peiwei Chang, Yuelan Cheng, Yaru Chen, Liting Gao, Junqi Zhao, Wei Xie, Xiatian Zhu, Wenwu Wang",
+      "abstract": "大音频语言模型（LALM）在语义音频理解上进步迅速，但在干扰条件下、尤其是多事件双耳混合场景中，仍难以推理被查询声音事件的空间属性。真实声场中干扰事件数量可变，整场景分解十分困难。本文因此研究「目标条件化空间音频推理」：模型只针对指定事件提取空间证据，同时忽略竞争声源。作者提出 TC-SpARQ——覆盖静态与动态空间推理、缺席事件查询与留出干扰的双耳问答基准；并提出 SMOSS-Audio，为 LALM 增加事件条件化的空间编码器，融合双耳线索与查询/混合证据，估计帧级活动、方位角、仰角与距离。实验表明 SMOSS-Audio 的宏平均 QA 准确率高于所评估基线，消融与控制实验确认各模块的重要性。",
+      "tags": ["Spatial Audio", "LALM", "Binaural", "Audio Reasoning"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14905"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14905"}
+      ]
+    },
+    {
+      "title": "Beyond Silence: How Duration and Input Padding Affect the Evaluation of Spoofing Countermeasures Against Voice Clones",
+      "url": "https://arxiv.org/abs/2612.14852",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Jaromir Tovarek, Pavol Partila, Michal Pytlik, Juliana Mikesova, Miroslav Voznak",
+      "abstract": "固定窗口检测器可以对真语音与克隆语音施加相同填充规则，却可能只从其中一个类别收到被填充的输入。本文在含 20 个目标说话人、3 个克隆系统的英文语料上考察该效应。在原始录音上，仅用输入窗口中非语音占比作为检测分数即可取得 3.6% EER，优于 14 个反欺骗系统中最好的 4.7%。在把前后非语音时长对齐后，1000 条真语音中有 906 条需要填充，而 1500 条克隆语音无一需要填充。在同一批文件上，四个 ASVspoof 2019 LA 模型的平均 EER 从重复填充的 51.7% 降到零填充的 27.8%。在同样对齐文件时长的对照实验中，8 个单语料检测器的合并 EER 为 40.7%-48.5%，2 个多语料检测器为 15.9%-21.2%。合并性能并不能预测对单个生成器的接受情况：在静音对齐文件上，6 个多语料检测器接受了某个未见过生成器 67.4%-99.4% 的克隆样本。",
+      "tags": ["Anti-Spoofing", "Voice Cloning", "Evaluation", "ASVspoof"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14852"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14852"}
+      ]
+    },
+    {
+      "title": "Modeling What's Fake, Not What's Real: One-Class AI-Music Detection",
+      "url": "https://arxiv.org/abs/2612.14491",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Jethro Rongyue Lee, Jeffrey Gordon, George Buck, Cedric Lam",
+      "abstract": "AI 生成音乐（AIGM）正涌入流媒体平台，可靠检测对打标与审核至关重要。现有基于似然的检测器建模真实音乐的分布并标记偏离样本，本文反问：反过来建模生成音乐的分布是否同样可行？作者基于 MusicDET 的归一化流框架，比较三种分布建模方向——仅真实、仅伪造（本文的取反思路）、类别条件——并与判别式 Transformer 基线 SpecTTTra 对照。核心结果是：在 SONICS 上仅用 AI 音乐训练的单类流模型即可达到 0.71% EER，95% 召回下误报率 0.14%，与类别条件（0.23% EER）和判别式（0.55% EER）模型相当。该「仅伪造」建模无需真实音乐的密度估计，且与「仅真实」建模不同，其分数真正能区分真实与 AI 音乐。作者还量化了此前很少报告的误报率。",
+      "tags": ["AI Music Detection", "One-Class", "Normalizing Flow", "Moderation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14491"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14491"}
+      ]
+    },
+    {
+      "title": "Frame-Level Stuttering Event Detection: A Study of Strong, Weak, Mixed, and Cross-Lingual Supervision",
+      "url": "https://arxiv.org/abs/2612.15101",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Petar Sušac, Hrvoje Džapo, Sebastian P. Bayerl",
+      "abstract": "评估口吃严重程度需要知道不流畅发生在何时、持续多久，而多数口吃检测方法只对语音片段做分类，时间分辨率有限。本文研究帧级口吃事件检测：对短音频片段打标以确定每个不流畅段的时长。主要障碍是带时间戳训练数据稀缺、人工标注昂贵。作者基于微调的 Whisper 语音编码器构建两种架构——原生帧级分类器与基于注意力的多实例模型——并系统评估四种监督策略：用真实与合成时间戳数据全监督、片段级标签弱监督、弱监督与全监督结合，覆盖 CASA 与 KSoF-T 两个帧级数据集；进一步研究从英语到德语（低资源）的跨语言适配。结果显示长输入窗口的全监督训练在两个数据集上均最佳，由最优模型输出计算的 Speech Efficiency Score 与人工评估一致。",
+      "tags": ["Stuttering Detection", "Frame-Level", "Weak Supervision", "Whisper"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.15101"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.15101"}
+      ]
+    },
+    {
+      "title": "IntentSep: Semantic Intent-Guided Speech Separation with Contrastive Alignment",
+      "url": "https://arxiv.org/abs/2612.14316",
+      "date": "2026-12-09 投稿（12-10 公告）",
+      "authors": "Sk Ahammad Fahad, Akshita Abrol, Yu Haotong, Rajesh Gupta, Wen Shan, Zhengkui Wang",
+      "abstract": "现有语音分离系统主要依赖说话人身份、音高、音色等低层声学线索，这在真实对话中效果受限——说话人往往更容易通过「沟通角色」而非音色特征区分。本文提出 IntentSep，一个语义引导的语音分离框架，把高层沟通意图作为额外监督信号：用 LLM 从转写文本推断说话人意图，将意图描述编码为语义嵌入，并通过 Feature-wise Linear Modulation（FiLM）注入 SepFormer 主干；同时引入对比式音频-文本对齐目标，促使分离后的语音与预期沟通角色保持语义一致，联合优化声学保真与语义判别。在 Libri2Mix 上，IntentSep 相较 SepFormer 基线提升 0.60 dB SI-SDRi，且仅增加少量参数。",
+      "tags": ["Speech Separation", "Semantic Intent", "FiLM", "SepFormer"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14316"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14316"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "全双工语音集体前进一步：Sophon-Realtime v2 单卡「主播+制片人」架构，AmphionLive 开源三档",
+      "url": "https://cloud.tencent.com/developer/article/2807033",
+      "summary": "12 月 10 日全双工语音方向集中更新：Sophon-Realtime v2 用 27B 模型在单张 GPU 上实现「主播+制片人」双角色架构，一边推理一边说话；开源 AmphionLive 提供 1.7B / 4B / 9B 三档规模，每 80 毫秒做一次轮次判断与打断决策。文章结合电话回访场景给出实测：上线首周通话时长中位数从 3 分 12 秒明显变化，讨论「让模型边想边说」在自然度与真实性上的隐性代价。"
+    },
+    {
+      "title": "OpenAI 将于 12 月 11 日停用 Advanced Voice Mode，全面转向 GPT-Live 全双工",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "summary": "OpenAI 的模型退役时间表显示，基于 GPT-4o 的 Advanced Voice Mode 将于 2026 年 12 月 11 日正式停用，ChatGPT 语音入口全面切换到 GPT-Live 系列全双工模型。GPT-Live 采用原生实时架构，支持打断、停顿理解、实时翻译与听写，并把语音交互层与推理层分离——复杂任务交由后台模型处理，是 2026 年少数真正落地全双工的产品线之一。"
+    },
+    {
+      "title": "特斯拉把 Grok 语音助手扩展到英特尔 Atom 座舱，语音撰写/发送短信上车",
+      "url": "https://baijiahao.baidu.com/s?id=1884165526439949626&wfr=spider&for=pc",
+      "summary": "特斯拉 12 月 8 日发布 2026 年圣诞更新说明，搭载英特尔 Atom 平台的旧款 Model 3 / Model Y 也将获得 Grok 语音助手能力（此前仅 AMD Ryzen 车型支持）。更新新增语音撰写与发送短信、手机充当游戏手柄等功能，并扩大 FSD V15 覆盖范围。车载语音助手正从「命令控制」走向 LLM 驱动的自然对话与任务执行。"
+    },
+    {
+      "title": "HuggingFace Daily Papers 今日音频条目：语音生成「可写性」研究入选",
+      "url": "https://huggingface.co/papers/date/2026-12-10",
+      "summary": "12 月 10 日 HuggingFace Daily Papers 的音频相关条目中，Easy to Reconstruct, Hard to Generate（arXiv 2612.14317）入选，提出用 writability 指标重新审视 TTS 目标表示的选择——重建保真度高并不意味着生成器容易写出，codec token 明显劣于语音 LLM 自身的音频编码器空间。同期入选的 Qwen-Audio-3.1-Captioner 与 Xing-Audio 技术报告也属于语音理解/生成方向的重点工作。"
+    }
+  ]
+}
