@@ -1,0 +1,99 @@
+{
+  "papers": [
+    {
+      "title": "How Trustworthy Are Partial Spoof Detectors? A Cross-Domain Operational Audit for Speaker Recognition",
+      "url": "https://arxiv.org/abs/2612.15384",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Yash Sukhdeve, Ajan Ahmed, Masudul H. Imtiaz",
+      "abstract": "局部伪造检测比整句检测更难：只有信号中一小段被篡改，其余仍是真实语音，检测器既要判断是否被改、又要定位改在哪里。现有系统在 PartialSpoof 上表现很好，但新数据集采用了更真实的攻击（LLM 引导的替换词、现代多语种 TTS、神经语音编辑），旧攻击上学到的线索是否还能迁移并不清楚。本文对 MRM、BAM、CFPRF 三种代表性定位检测器做跨域审计，覆盖 PartialSpoof、LlamaPartialSpoof、PartialEdit 与 HQ-MPSD 英文子集，阈值在源域校准、目标域不做重校准。结果显示：在 PartialSpoof 上表现优异的检测器一旦攻击分布变化就急剧退化，不同架构的失效模式也各不相同。",
+      "tags": ["Anti-Spoofing", "Partial Spoof", "Deepfake Detection", "Speaker Recognition"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.15384"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.15384"}
+      ]
+    },
+    {
+      "title": "Tracing Shortcut Cues from Corpus to Decision in Speech Deepfake Detection: Usable Information and Interventions",
+      "url": "https://arxiv.org/abs/2612.15342",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Santiago Rubio, Antonio Almudévar, Dayana Ribas, Antonio Miguel, Eduardo Lleida, Alfonso Ortega",
+      "abstract": "语音反欺骗检测器已知会利用句子前后的非语音片段作为「捷径」。但检测器训练时看到的并不是原始录音，而是经过裁剪、重复与增广的数据交付管线，评估时却常用完整录音——正是这一交付环节决定了线索与标签之间的统计关联。本文用一个统一图刻画语料生成与各阶段交付方式，并用 V-usable information 度量每一阶段模型族能提取多少类别信息，重点追踪「边界非语音」这一最有据可查的捷径。在训练侧，作者把该关联保留、移除或反转后重新训练 ASVspoof 2019 LA 上的自监督检测器，并在测试侧做对照，从而区分模型学到的是合成痕迹还是协议伪影。",
+      "tags": ["Anti-Spoofing", "Shortcut Learning", "ASVspoof", "Speech Deepfake"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.15342"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.15342"}
+      ]
+    },
+    {
+      "title": "CARLAcoustics: An Open-Source, Modular Approach to Dynamic Acoustic Generation for the CARLA Simulator",
+      "url": "https://arxiv.org/abs/2612.14923",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Patrick Rebling, Lino Merz, Philipp Nenninger, Reiner Kriesten",
+      "abstract": "驾驶仿真器对视觉渲染与动力学建模很细致，车辆与交通声学却几乎缺席：CARLA 原生没有音频，研究者只能做「静音仿真」或维护定制分支。本文提出 CARLAcoustics，一个模块化的客户端框架，通过 Python API 与 OpenAL 为 CARLA 加入动态车辆与环境音，无需修改仿真器源码。框架把遥测映射到燃油/电驱动力总成、胎路接触噪声、风噪、多普勒频移与语义化环境声区，并用两级 biquad 滤波近似座舱衰减。评估包含引擎谐波验证、单车座舱校准（100 Hz–16 kHz 区间 RMSE 3.52 dB）等三部分。",
+      "tags": ["Acoustic Simulation", "Open Source", "Autonomous Driving", "Spatial Audio"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14923"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14923"}
+      ]
+    },
+    {
+      "title": "A Wavelet-Domain Multichannel Noise Suppression Framework for Distributed Acoustic Sensing",
+      "url": "https://arxiv.org/abs/2612.14498",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Jiawei Luo, Ekhiñe Irurozki, Élie Awwad",
+      "abstract": "面向分布式声学传感（DAS）提出一种小波域多通道降噪框架，并在两条海上海底光缆实测数据上验证。实验表明该方法在抑制噪声的同时增强了波形相干性，为长距离光纤声学传感的后续解调与事件识别提供了更干净的前端信号。",
+      "tags": ["Noise Suppression", "Distributed Acoustic Sensing", "Wavelet", "Signal Processing"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14498"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14498"}
+      ]
+    },
+    {
+      "title": "Hierarchical Probing of Cognitive Biomarkers: Acoustic-Phonetic Signal Extraction in Speech Transformers",
+      "url": "https://arxiv.org/abs/2612.14296",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Kabir Murjani, Parth Vyas, Akshita Abrol, Rajesh Gupta, Sudeep Tanwar, Daniel Wang Zhengkui, Ian McLoughlin",
+      "abstract": "自发性语音携带与认知衰退相关的声学与时间线索，现有系统多用大型自监督基础模型做冻结特征提取，但两个问题悬而未决：静音段对检测任务到底重不重要、哪一层嵌入的语义层级最优。本文对 wav2vec 2.0 的十二层 Transformer 做逐层探测，并在 DementiaBank Pitt 语料上对比「保留静音」与「去除静音段」两种设置：用均值-方差时间池化提取冻结隐状态，配合正则化逻辑回归与线性 SVM，在说话人无关的五折交叉验证下评估。",
+      "tags": ["Speech Biomarkers", "wav2vec 2.0", "Dementia Detection", "Probing"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14296"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14296"}
+      ]
+    },
+    {
+      "title": "TSA^2: Trustworthy Speech AI for Traffic Stop Analysis",
+      "url": "https://arxiv.org/abs/2612.14149",
+      "date": "2026-12-09 提交（补录）",
+      "authors": "Shih-Heng Wang, Tiantian Feng, Aditya Kommineni, Jackson Trager, Sajjad Shahabi, Hong Nguyen, Chenhao Wu, Ameya Godbole, Parsa Hejabi, Kerby Bennett, Georgios Chochlakis, Nick Weller, Benjamin A. T. Graham 等",
+      "abstract": "执法记录仪记录了海量警民互动，但访问限制与人工审阅成本使其难以系统化利用。本文提出 TSA²，一个面向真实交通拦截场景的大规模语音分析工作：对洛杉矶警局 1000 余段记录仪音频按标准化流程标注并做质量保证，构建由前景/背景说话人日志、ASR 与大模型事件识别组成的级联流水线，用于定位警员语音、转写内容并识别关键程序性事件。作者对各组件与端到端流水线分别做了评估，并讨论了可信度与合规边界。",
+      "tags": ["Speech Analysis", "Diarization", "ASR", "Trustworthy AI"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14149"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14149"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1，分别面向实时流式转写与 8 小时长音频批量转写",
+      "url": "https://oceanway.tech/news/daily/2026-12-11",
+      "summary": "Google DeepMind 于 12 月 10 日推出两款语音转写模型：Gemini Transcribe Live 1 面向实时流式语音场景，Gemini Transcribe 1 支持最长 8 小时音频的批量转写，官方称在准确率上有明显提升。这是继 12 月 3 日 Gemini 4 Live / Live Translate 后，谷歌在语音链路上补齐「识别侧」的一步——此前它已把实时对话与同传做成产品，如今把流式 ASR 也做成了独立模型。"
+    },
+    {
+      "title": "OpenAI 今日正式停用 Advanced Voice 与 Standard Voice，ChatGPT 语音全面切换至全双工 GPT-Live",
+      "url": "https://help.openai.com/zh-hans-cn/articles/20001274-chatgpt-voice",
+      "summary": "按 11 月 10 日公布的迁移计划，2026 年 12 月 11 日起 ChatGPT 设置中的高级语音与标准语音从模型选择器移除，此前选用旧模式的用户自动切到 GPT-Live，历史语音对话保留。这标志着 2024 年 5 月 GPT-4o 时代的半双工语音交互正式退场，ChatGPT 语音进入全双工架构。"
+    },
+    {
+      "title": "微信视觉团队开源 WeMM-Embedding-Omni：首个能理解「带声音视频」的统一嵌入模型",
+      "url": "https://arxiv.org/abs/2612.15097",
+      "summary": "12 月 10 日发布并开源的 WeMM-Embedding-Omni，把视频原声与文本、图像、音频统一到同一向量空间，被称为首个理解「带声音视频」的嵌入模型，在跨模态检索与匹配任务上同步扩展了模态与规模。它补上了多模态嵌入长期缺失的音频轨道，对视频检索、内容理解类应用是直接可用的基础件。"
+    }
+  ]
+}
