@@ -1,0 +1,136 @@
+{
+  "note": "本期为周六下午档。12 月 12 日 09:30–14:00 时段 arXiv 无新增公告——最新公告仍为 12 月 11 日（周五）批次，周六不发 new 批次。为避免与早间版重复，本期收录该批次中早间版尚未覆盖的 10 篇音频论文（TTS 后训练、音频-视觉联合定位、LLM-ASR 训练配方、视频转音频、目标说话人 ASR 等）。新闻方面，6 小时内语音/音频领域无重大发布（已逐条核查 GPT-Live、Gemini Voice、全双工语音、实时语音等关键词）；HuggingFace Daily Papers 当日亦无音频类更新。",
+  "papers": [
+    {
+      "title": "LongCat-AudioDiT2: Unified Post-Training for Autoregressive and Non-Autoregressive Diffusion TTS",
+      "url": "https://arxiv.org/abs/2612.16022",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Detai Xin, Chengzuo Yang, Chen Huang, Guoqiao Yu, Guanglu Wan, Xunliang Cai",
+      "abstract": "扩散 TTS 的后训练一直把 RL 和少步蒸馏分开研究，缺少一套统一范式。美团 LongCat 团队把非自回归的 LongCat-AudioDiT 扩展出基于块级 flow matching 的自回归版本，再给扩散模型定制 RL 算法提升生成能力，最后用分布匹配蒸馏（DMD）压到少步推理；为压制自回归扩散固有的 exposure bias 引入 Self-Forcing，并用 LoRA 做参数高效后训练（效果接近全参微调）。实验显示简单奖励函数即可显著提升鲁棒性与音质，蒸馏带来 7–20 倍加速，RL 还能抵消蒸馏掉点，整条流水线无需任何监督数据；消融结论是「先强化 teacher 再蒸馏」比「给学生加 RL」收益更大。权重、训练与推理代码将开源。",
+      "tags": ["TTS", "Diffusion", "RL Post-Training", "Distillation", "Open Source"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.16022"},
+        {"label": "GitHub", "url": "https://github.com/meituan-longcat/LongCat-AudioDiT2"}
+      ]
+    },
+    {
+      "title": "SoundingBoxes: What, When, and Where Sounds Occur in Videos",
+      "url": "https://arxiv.org/abs/2612.17343",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Mengyu Yang, Oriol Nieto, Johannes Imort, Anqi Yang, Zhiwen Cao, Naji Khosravan, James Hays, Justin Salamon, Bryan Russell, Prem Seetharaman",
+      "abstract": "视频里的声音要回答「是什么、什么时候、从哪来」，现有做法把声源定位、说话人分离、事件检测、字幕拆成多个任务分别建模，导致模型专用化、输出互不相通。本文提出 dense audio-visual grounding 统一任务，训练单一模型 SoundingBoxes 同时完成每段声音的 caption、时间戳、转写与定位；为支撑训练，配套一套级联专用模型与推理模型的大规模标注流水线。在新构建的三项联合评测基准上，其准确率接近 Gemini 3.1 Pro 的两倍，并在声源定位与说话人归属上达到 SOTA，时间戳与字幕保持竞争力。",
+      "tags": ["Audio-Visual", "Sound Event Localization", "Benchmark", "Multimodal"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.17343"},
+        {"label": "Project", "url": "https://soundingboxes.github.io/"}
+      ]
+    },
+    {
+      "title": "How to Train a Frontier LLM-based ASR Model",
+      "url": "https://arxiv.org/abs/2612.15931",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Shiladitya Dutta, Zakaria Aldeneh, Shaoen Qin, Loren Lugosch, Zijin Gu, Tatiana Likhomanenko",
+      "abstract": "公开 ASR 榜单已被「声学编码器 + 预训练 LLM」的架构统治，其训练阶段也照搬 LLM 的预训练 / SFT / RL，但前沿系统的进展几乎只在技术报告里被一句话带过，究竟是哪些决策带来性能并不清楚。作者端到端重建了这样一套系统：编码器 CTC 预训练 → adapter 与 LM decoder 的 SFT → 用 GRPO 对 decoder 做 RL 后训练，并对每个阶段的设计空间做消融与超参扫描，明确列出哪些架构与训练选择改善或恶化 WER。最终模型在 10 亿参数级的英文 ASR 中达到 SOTA，为「训练配方」本身提供了可复现的证据。",
+      "tags": ["ASR", "LLM-based ASR", "GRPO", "Training Recipe"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.15931"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.15931"}
+      ]
+    },
+    {
+      "title": "AudioMixdown: Specialize with Multi-Reward RL, Then Distill into One Video-to-Audio Generative Model",
+      "url": "https://arxiv.org/abs/2612.16135",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Sichen Zhu, Leslie Famularo, Andrea Fanelli",
+      "abstract": "通用视频转音频（V2A）模型要同时服务音效、器乐、背景音乐等域，而这些域对「什么该被奖励」经常冲突——有的奖励只对某一个域有效，同一条奖励在不同域甚至方向相反，各域需要的 RL 训练量也不同。AudioMixdown 的做法是：从同一份预训练权重为每个音频域各训一个专家，每个专家用自己混合的通用 + 域内奖励做扩散 RL 并保留各自最佳 step；再用路由式 on-policy 蒸馏把多个专家合成一个学生——学生自己采样，并在每个采样步匹配该样本所属域专家的速度。以 AudioX（2.2B）为底座，蒸馏后的统一模型在每个域上都优于底座，且在几乎所有指标（包括从未用作奖励的指标）上提升，多数指标超过此前经 RL 训练的 PrismAudio。",
+      "tags": ["Video-to-Audio", "RL", "Distillation", "Audio Generation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.16135"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.16135"}
+      ]
+    },
+    {
+      "title": "Learning Acoustic Scene Decomposition",
+      "url": "https://arxiv.org/abs/2612.17263",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Yiduo Hao, Zitong Lan, Mingmin Zhao",
+      "abstract": "把一段录音拆成产生它的隐藏因子——每个声源的干声，以及它到达听者的房间冲激响应（RIR）——以往被拆成 RIR 估计、源分离、去混响分别求解，且多假设单声源。本文把它作为单一逆问题，提出扩散框架 ASCEND 联合恢复全部成分：利用「正确的分解经已知声学前向模型重渲染必须还原输入」这一物理一致性，在扩散与 flow matching 的每一步用重渲染误差的梯度引导采样；模型采用可在音频源流内部与跨源流做注意力的 transformer。在大规模仿真基准上，RIR 估计与干声提取均超过任务专用基线，并可零样本迁移到真实录音。",
+      "tags": ["Source Separation", "RIR Estimation", "Diffusion", "Inverse Problem"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.17263"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.17263"}
+      ]
+    },
+    {
+      "title": "Adapting Speech Foundation Models for Target-Speaker ASR via Prefix-Based Enrollment-Mixture Attention",
+      "url": "https://arxiv.org/abs/2612.17066",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Yushi Wang, Xiaobin Rong, Zeyan Song, Jun Gao, Jing Lu",
+      "abstract": "把语音基础模型（SFM）改造成目标说话人 ASR（TS-ASR），此前多聚焦于设计复杂的条件模块，却没人回答「什么样的预训练 SFM 天生适合 TS-ASR」。作者提出 FAME：核心机制 PEMA 把注册（enrollment）语音帧前置拼到混合语音帧之前，复用预训练自注意力层做双向跨序列交互，不引入任何新参数，即可为冻结的 LLM decoder 产出目标说话人条件化表征。系统比较 HuBERT、WavLM、Whisper、AuT 四种骨干后发现 WavLM 稳定胜出，并指出冻结表征表现很差、必须适配预训练能力。另提出基于转写的说话人错误率（SER）补充 WER。FAME-WavLM 在 LibriMix/LibriSpeechMix 上 WER 4.64%、SER 0.45%，在 AMI-SDM 与 NOTSOFAR-1 上保持竞争力。",
+      "tags": ["Target-Speaker ASR", "Speech Foundation Model", "WavLM", "Meeting Transcription"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.17066"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.17066"}
+      ]
+    },
+    {
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "url": "https://arxiv.org/abs/2612.17287",
+      "date": "2026-12-11 交叉列表公布（补录）",
+      "authors": "Masao Someki, Samuele Cornell, Kuang-Da Wang, Shinji Watanabe",
+      "abstract": "多语种 ASR 已覆盖大量语言，但把模型适配到某个新语言仍要投入大量研究人力，且常依赖人工试错、难以规模化。ATLAS 是基于 ESPnet3 的开源 agent 工作流：给定自然语言目标和初始 recipe，它会自动执行实验并把得到的经验沉淀下来指导后续决策。评测分两块——7 种语言的低资源 ASR（看 agent 能否自主适配系统）与 LibriSpeech 100 小时子集（看算力与研究人力效率），对手是 Optuna 超参优化、零样本多语种基线与专家人工调优。结果显示自主 agent 能显著减少人工试错，多数语言上接近强非 agent 系统而人力投入大幅下降。SLT 2026 接收。",
+      "tags": ["ASR", "Agent", "Low-Resource", "ESPnet", "AutoML"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.17287"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.17287"}
+      ]
+    },
+    {
+      "title": "Benchmark Gains in End-of-Turn Detection Only Partly Transfer: Seven Training Sources Tested on Independent Calls",
+      "url": "https://arxiv.org/abs/2612.17185",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Amro Eid",
+      "abstract": "端到端轮次检测器决定「来电人什么时候说完」。作者用同一架构（Whisper-tiny 编码器 + Smart Turn v3.2 分数融合）在 7 个来源上分别训练（eot-bench 其他语种通话、task-call、闲聊、会议、合成语料，标签与信道各异），测试集为 eot-bench 与 4303 条独立角色扮演客服对话（AppTek），决策规则事先固定。结论偏冷：在 eot-bench 上明显领先，但换到另一条流水线录制的真实通话后，5% 误切预算下的领先检测不到（-48 ms，区间跨零），10% 时才有小幅可测优势（+47 ms）。闲聊与会议语料在 5% 下落后 222–252 ms。作者提醒：基准提升必须在独立通话上复现，否则可能只是流水线效应。",
+      "tags": ["Turn-Taking", "Full-Duplex", "Voice Agent", "Evaluation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.17185"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.17185"}
+      ]
+    },
+    {
+      "title": "MT-Sidon: Speaker-Activity-Guided Joint Target Speech Extraction and Restoration",
+      "url": "https://arxiv.org/abs/2612.16446",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Wataru Nakata, Yuki Saito, Hiroshi Saruwatari",
+      "abstract": "对话语音模型需要每个说话人的干净音频，而从野外单声道录音里取这样的数据很难：语音本身已失真，说话人数还常常未知。MT-Sidon 把语音修复模型 Sidon 扩展为「说话人活动引导的联合目标语音提取与修复」：先用分离（diarization）模型估计说话人活动，再用 speaker kernel 让修复模型以该活动为条件，一次前向恢复一个说话人的音轨，因此对说话人数未知的录音也成立。评测从单人修复跨到多人对话提取，结果显示单人修复保持竞争力，多人对话中的语音提取明显提升。",
+      "tags": ["Speech Extraction", "Restoration", "Diarization", "Data Pipeline"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.16446"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.16446"}
+      ]
+    },
+    {
+      "title": "MOSmaxxing: On the Pitfalls of Optimizing Predicted Speech Quality Scores",
+      "url": "https://arxiv.org/abs/2612.16096",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Dominik Klement, Yoshiki Masuyama, Christoph Boeddeker, Julius Richter, Kohei Saijo, Gordon Wichern, Jonathan Le Roux",
+      "abstract": "基于神经网络的 MOS 预测器越来越多被当作训练目标，而不只是评测指标。本文先做测试时对抗攻击，证明把扰动限制在最小局部 SNR 40 dB 内，就能单独或同时抬高 9 个 MOS 预测器的打分；针对基于同一 SSL 检查点的预测器做攻击，还会连带抬高留出（held-out）预测器，动摇其作为独立评测指标的可信度。随后用 1 个或 5 个 MOS 预测器的辅助损失微调目标说话人提取模型：预测分数普遍上涨，但人类听测没有获得一致的感知提升。结论很明确：预测 MOS 变高（哪怕跨多个预测器同时变高）并不等于听感更好，MOS 优化必须配人工听测。攻击代码与 MOS 损失函数已开源。",
+      "tags": ["MOS", "Speech Quality", "Evaluation", "Adversarial", "Target Speaker Extraction"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.16096"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.16096"}
+      ]
+    }
+  ],
+  "news": []
+}
