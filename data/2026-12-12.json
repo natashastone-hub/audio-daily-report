@@ -1,0 +1,77 @@
+{
+  "papers": [
+    {
+      "title": "Evaluation of Safety Behavior in Large Audio-Language Models under Linguistic Framing and Acoustic Perturbations",
+      "url": "https://arxiv.org/abs/2612.15578",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Sieun Choi, Minho Sohn, Byeongmin Kang, Jihie Kim",
+      "abstract": "同一个请求换个说法、换个说话方式，大音频语言模型（LALM）的安全表现就可能完全不同，但以往的音频安全评测只看最终回复、拒答率或攻击成功率，看不出模型内部的风险判断是否也一起变了。作者提出 ALSet 测试集：96 条源请求覆盖 4 大领域、16 个子类与有害/双用/良性三种意图，每条在 4 种语言框架和 33 种声学条件（信号级扰动、情绪化表达、背景声、耳语叠加）下评测，并设计两遍协议分别采集自然回复与「情境感知轨迹」（感知到的音频线索、用户意图、风险等级、回复决策）。在 8 个公开 LALM 上，角色扮演式框架把有害请求的拒答率拉低 9.4–90.0 个百分点，间接表述同样稳定降低拒答；声学条件的影响则更依赖模型。配对分析还发现回复与安全评估并不同步——有些请求被判定为有害高风险，回复却变了。结论很直接：只看最终回复无法刻画 LALM 的条件相关安全行为。",
+      "tags": ["Audio-Language Model", "Safety", "Jailbreak", "Evaluation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.15578"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.15578"}
+      ]
+    },
+    {
+      "title": "Heard Enough to Act: Early Tool Calling in Spoken Dialogue Systems",
+      "url": "https://arxiv.org/abs/2610.34653",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Yizhou Peng, Donghang Wu, Hexin Liu, Eng Siong Chng",
+      "abstract": "延迟敏感的语音 Agent 不仅要判断「该调哪个工具」，还要判断「听到哪一刻就可以动手」——等整轮说完再执行，明明已经可执行也会白白多等。现有语音 Agent 和语料都没有定义这个「最早可执行点」。本文用合成语音对话流水线给出监督信号：标注出观测到的语音何时足以支撑某个工具及其必填参数。通过受控任务生成、语音合成与对齐、门控标注，构建 26,694 段对话、共 786 小时、覆盖 48 个领域，训练集与测试集参数值不重叠；另外把 τ²-bench 渲染成音频用于外部评测。在此语料上训练的 omni-modal 语言模型可做因果的 chunk 级决策并输出部分转写，工具状态 macro-F1 在留出集与外部基准上分别为 0.48 和 0.47；对正确的调用，相比「等轮次结束再级联」平均提前 1.8–2.0 秒（域内）与 1.1 秒（τ²-bench）。流水线与训练脚本将开源。",
+      "tags": ["Spoken Dialogue", "Tool Calling", "Low Latency", "Voice Agent"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2610.34653"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2610.34653"}
+      ]
+    },
+    {
+      "title": "SemBridge: Semantic Token Anchoring for Continuous-Latent Autoregressive Speech Generation",
+      "url": "https://arxiv.org/abs/2608.07462",
+      "date": "2026-12-11 交叉列表公布（补录）",
+      "authors": "Hanke Xie, Haopeng Lin, Jiale Qian, Dake Guo, Yuepeng Jiang, Zhichao Wang, Wenxiao Cao, Jingbin Hu, Guobin Ma, Wenhao Li, Huakang Chen, Chengyou Wang, Ming Tao, Zhonghua Fu, Lei Xie, Xinsheng Wang",
+      "abstract": "连续潜变量自回归语音生成避开了离散 token 的量化损失、声学信息更丰富，代价是目标端没有显式的语言学结构——语言模型只能靠声学预测间接学到语言结构，内容保真度容易掉。SemBridge 提出「只在训练期生效」的语义 token 锚定：用离散语义 token 直接监督自回归 LM 的状态，并用语义对齐的声学 VAE 让连续目标空间与同一语义参照对齐；推理阶段完全保持连续，不引入任何离散化。在零样本 TTS 与带乐谱条件的歌声合成（SVS）上，SemBridge 在多个基准上降低 WER/CER（内容准确率提升），同时保持有竞争力的说话人相似度与感知质量。结论：对自回归状态施加显式语义 token 监督，是连续语音生成一条有效且通用的路线，模型代码与权重将开源。",
+      "tags": ["TTS", "Speech Generation", "Continuous Latent", "SVS", "Open Source"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2608.07462"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2608.07462"}
+      ]
+    },
+    {
+      "title": "GroovaScore: A Benchmark for Music Aesthetic Evaluation of Human-Created and AI-Generated Vocal and Instrumental Music",
+      "url": "https://arxiv.org/abs/2612.11348",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Xinda Wu, Haoyu Wang, Fangqing Teng, Zhiyu Cui, Chenyang Yang, Yiyuan Peng, Lifang Wang, Guobin Ma, Guochen Yu, Yuan Zhou, Jinjie Gu, Huan Wang, Pengcheng Zhu",
+      "abstract": "音乐美学自动评估的现有基准严重偏向 AI 生成与带人声的作品，模型向「人类创作 + 器乐」泛化的能力因此被低估。GroovaScore 构建了人创/AI 生成 × 人声/器乐四象限均衡的基准：10,532 首标注曲目（人创 5,335、AI 生成 5,197；人声 7,844、器乐 2,688），覆盖多种流派。评测框架为六维：歌词、旋律、编曲、演唱、混音五个细粒度维度加一个整体质量分，并且显式引入歌词质量这一以往被声学中心方法忽略的维度。针对美学判断的主观性，作者设计三阶段标注协议（独立打分并写理由 → 参考同伴理由的盲分修订 → 专家仲裁），实验显示该协议与专家评分高度相关。",
+      "tags": ["Music Evaluation", "Benchmark", "Aesthetic", "AI Music"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.11348"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.11348"}
+      ]
+    },
+    {
+      "title": "Optio-Audio-Jev: An Open, Truly Unified Interface for Audio Decisions",
+      "url": "https://arxiv.org/abs/2612.04027",
+      "date": "2026-12-11 公布（补录）",
+      "authors": "Sergio Burdisso, Hasindri Watawana, Diego A. Moreno-Galván, Shashi Kumar, Yanis Labrak, Dairazalia Sánchez-Cortés, Esaú Villatoro-Tello, Petr Motlicek",
+      "abstract": "音频模型越来越多被要求「做判断」而不是「写文字」：说话人是什么情绪、这段声音是不是深伪、合成音色有多自然。Qwen-Audio-Jev 这类 System One 模型一次前向就给带校准概率的答案，但答案是从固定尺寸的分类头读出来的——每种决策一个头、每个选项位置一行权重，选项数一变就失效，还有硬上限。Optio 把读出方式改成「按内容打分」：每个选项后接一个 [OPT] token，其隐状态与决策状态做点积，于是一个读出接口同时支持任意选项数与选择/是-no/评分三类决策。在两个开源骨干上按同一配方训练后，Optio 在训练任务上与 Qwen-Audio-Jev 头打平，但在后者退化成随机猜的地方缓慢下降：ESC-50 的 50 选项问题（46 个训练中从未见过）上 Qwen-Audio-Jev 只有 23%，Optio 达 84–91%；超过 200 个选项（远超其 64 的上限）仍有 73–81%。模型权重、训练代码、完整配方与设计研究全部以 Apache-2.0 开源。",
+      "tags": ["Audio Understanding", "Decision Model", "Open Source", "Calibration"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.04027"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.04027"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra：首次原生「听懂声音」，音频直接进 token 而非先转写",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
+      "summary": "OpenAI 于 12 月 11 日（美东时间 19:00 官方博客）推出新一代旗舰 GPT-6.3 Astra，最大变化是原生多模态感知：音频与视频不再先被工具拆成「文本转写 + 静帧」，而是像文本、图像一样直接进 token。官方说明 Astra 可以把声音直接当作 token 处理，因而能捕捉说话人语调变化与转写里丢掉的背景声；视频侧则能把帧一起编码，理解声音与画面动作如何对齐——发布会演示中它靠球员与球的移动加上击球声还原了一整段网球回合。OpenAI 还披露 Fin Voice 的实测：在二选一英文发音测试中，Astra 的音频感知在 215 段里与人类判断一致 204 段，30 段电话压缩音频全部判对。对语音/音频方向而言，这意味着「音频理解」正从 ASR 前置级联转向端到端原生感知，转写不再是必经中间层。"
+    }
+  ],
+  "note": "本期为周六档：arXiv 最新公告仍为 12 月 11 日（周五）批次，24 小时内无新增公告，故论文部分为「补录」——收录该批次中此前两期未覆盖的 5 篇音频论文（含 3 篇交叉列表新进入 eess.AS/cs.SD 的工作）。新闻部分收录 24 小时内 1 条重磅发布（GPT-6.3 Astra 原生音频理解）。HuggingFace Daily Papers 当日无音频类更新。"
+}
