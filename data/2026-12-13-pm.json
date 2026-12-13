@@ -1,0 +1,45 @@
+{
+  "note": "本期为周日下午档。12 月 13 日 09:30–14:00 时段 arXiv 无新增公告——最新 new 批次仍为 12 月 10 日（周四）公布、且已由 12 月 11 日午报与今日早报覆盖完毕；周日均不发布 new 批次，因此 6 小时窗口内零新增论文。为避免与早间版重复，本期做「历史漏收补录」：收录 12 月 8–9 日批次中此前从未进入早报/午报的 3 篇 cs.SD 论文（黑猩猩个体声纹识别、粤语词调—旋律拟合度量、可驻留增强绘画的声音交互）。新闻方面，6 小时内语音/音频领域无重大产品发布（已逐条核查 GPT-Live、OpenAI voice model、Gemini Voice、full-duplex、实时语音、语音模型发布等关键词）；HuggingFace Daily Papers 最新仍为 12 月 11 日页面，无音频类更新。",
+  "papers": [
+    {
+      "title": "Recognizing Male Chimpanzees from Wild Pant-hoot Calls using Artificial Intelligence",
+      "url": "https://arxiv.org/abs/2612.14438",
+      "date": "2026-12-09 公布（历史补录）",
+      "authors": "Lara M. Southern, Ulf Krumnack, Gunther Heidemann, Simone Pika",
+      "abstract": "个体识别是群居物种社会认知的核心，黑猩猩生活在动态分裂—融合社群中尤甚。作者用加蓬 Loango 国家公园 85 个记录日、11 只野外已识别成年雄性的 501 段 pant-hoot 叫声，检验分类器能否可靠识别熟悉个体、以及哪些声学差异跨日期稳定。在留出日期上，使用预训练 Perch 2.0 特征的 SVM 达到 61.7% macro-F1，MFCC 仅 40.4%；即使整月剔除并在两侧留 7 天缓冲，Perch 仍有 60.7%。对 29 项声学测量按录音日期、片段时长、声级与静音帧频谱做校正后，个体在频谱形状、中位音高与峰值时序上的差异在同日置换检验中依然显著。对同日录制的两只雄性，用其他日期预测「谁的值更高」的一致率：频谱熵 74.7%、250–500 Hz 能量占比 69.4%。作者建议用保留时序、仅改变低频能量的回放实验，检验黑猩猩是否真的依赖该线索识别熟悉雄性。",
+      "tags": ["Bioacoustics", "Speaker Recognition", "Perch", "Individual Identification"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.14438"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.14438"}
+      ]
+    },
+    {
+      "title": "JyutFit: Measuring Tone-Melody Fit in Cantopop Beyond the 0243 Ladder",
+      "url": "https://arxiv.org/abs/2612.13132",
+      "date": "2026-12-08 公布（历史补录）",
+      "authors": "（arXiv 元数据未列出作者）",
+      "abstract": "粤语填词必须让字调与旋律音高对齐，否则听众会听错字。业界（含 AI 填词工具）沿用「0243 阶梯」把六个粤语声调压到四个音高层级。本文用 105 首已发行粤语流行曲检验该规则能否预测相邻音节间旋律上行、保持或下行：在留出音节对上，0243 阶梯预测方向准确率 80.4%，而直接从数据学到的音节对表为 81.9%，仅高 1.5 个百分点（95% CI +0.5~+2.5）。但阶梯丢失了音程距离信息（如调 4 比调 6 低 2.97 个半音），且同层音节对并不总是保持——最高层倾向于下行、最低层倾向于上行，向歌曲音域中部回归。基于此构建写作助手 JyutFit：只标记违反规则的处所，并优先建议改音符、其次建议符合声调的词典词，而不是替作者生成歌词。",
+      "tags": ["Cantonese", "Tone-Melody", "Lyrics", "Music Generation Assist"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.13132"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.13132"}
+      ]
+    },
+    {
+      "title": "Sounding Stage: Developing an Inhabitable Augmented Painting through Embodied Interaction",
+      "url": "https://arxiv.org/abs/2612.13008",
+      "date": "2026-12-08 公布（历史补录）",
+      "authors": "Dora Motèque",
+      "abstract": "计算绘画与具身交互环境通常分属不同研究传统，本文通过 Sounding Stage 讨论二者的交叉：一幅画变成一个可被表演者驻留的空间环境。以 Research through Design 方法把 Sounding Canvas 架构扩展到分布式绘画面板排布时，更大的感应面积与更长的走线暴露了原电容感应方案的局限，作者因此设计并制作了基于 CAP1114 的感应板（仍在评测中），而原用于 Sounding Canvas 的 LSTM 交互模型保持不变。文章提出「可驻留增强绘画」概念并给出四条初现原则：绘画即环境、具身驻留、关系性感知、表演性开放。贡献在于记录一段仍在进行的技术—艺术过程所产生的设计知识，以及一套可供后续研究使用的词汇。",
+      "tags": ["Augmented Painting", "Embodied Interaction", "Capacitive Sensing", "Sound Art"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.13008"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.13008"}
+      ]
+    }
+  ],
+  "news": []
+}
