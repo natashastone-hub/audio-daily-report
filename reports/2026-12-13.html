@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-13</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-13</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月13日 (周日) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">8</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为周日档。arXiv 最新公告仍为 12 月 11 日（周五）批次，12 月 12–13 日无 new 公告（arXiv 周末不发布 new 批次），且 12 月 11 日批次已由前两期全覆盖，因此 24 小时内无新增论文。本期为「漏收补录」：收录 12 月 10 日公告批次中此前未进入早报/午报的 8 篇音频论文（人声合成分离、RVQ 解码加速、跨模态代码生成、构音障碍 ASR、耦合房间声学渲染、智能音箱户型推断、商业音乐分离基准、SNN 硬件）。HuggingFace Daily Papers 12 月 12–13 日无音频类更新；24 小时内音频/语音领域无重大产品发布或新闻（已逐条核查 GPT‑Live、Gemini Voice、full‑duplex、real‑time voice AI、语音模型发布等关键词）。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.13907" target="_blank">VESPA: Voice-flexible Ensemble Separation via Pitch-informed Analysis</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Junyoung Koh, Jungwoo Kim, Thomas Sesmat, Zeynel Tok, Carl S. Kim</span></div>
+      <div class="abstract">从合唱/多人声混合中分离单个歌者非常困难：音色相近、音高与谐波大量重叠。现有分离器大多对音高与歌者身份不可知，而音高条件化系统又依赖外部提供的音高曲线或固定的人声分配。本文提出 VESPA，一种「先转写、再分离」的框架：复用冻结的音高灵活多音高估计器中身份一致的音高槽位来引导波形重建，把每条预测 F0 轨迹转换为谐波先验，并用轻量级时域掩码头在混合信号 STFT 上细化，最终输出每个声部的音高与分离波形，无需外部音高标注或固定声部分配。</div>
+      <div class="tags"><span class="tag">Singing Voice Separation</span><span class="tag">Pitch-informed</span><span class="tag">Ensemble</span><span class="tag">cs.SD</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.13907" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.13907" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.13983" target="_blank">Decoupled Dual-Consumer Manifold Distillation: Accelerating Frozen Hierarchical Speech Models</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Yixuan Tang</span></div>
+      <div class="abstract">串行残差向量量化（RVQ）解码在 Qwen3-Omni-30B-A3B 的 static-KV CUDA graph 延迟中占 65%，在 Sesame CSM-1B 中占 82%，在融合的 vLLM-Omni Talker 解码下高达 89%。简单截断会破坏闭环生成，单空间重合成与各向同性 L2 桥接在浅层即退化。Jacobian 分析给出两个原因：下游消费者在低秩切片上响应（有效秩压缩 1.9–36.4 倍）且子空间 33%–93% 不相交；被丢弃方差的 90%–98% 不可预测（R²<0.10）。本文提出 DCMD-Bridge，用两个无状态单帧头加可选的冻结线性锚点，通过端到端非线性蒸馏对齐两个消费者流形。</div>
+      <div class="tags"><span class="tag">RVQ</span><span class="tag">Speech LLM Acceleration</span><span class="tag">Distillation</span><span class="tag">Inference Efficiency</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.13983" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.13983" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.15631" target="_blank">Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Zekai Zhang, Yanran Zhang, Shengming Yin, Kun Yan, Xiao Xu, Dayiheng Liu, Bo Zheng, Chenfei Wu</span></div>
+      <div class="abstract">语言以字符承载语义，图像与视频以像素记录外观与运动，音频以波形记录声音，但只有语言在词短语级别具备显式语义。多模态模型通常把视觉与声学信号压缩到隐空间再与语言对齐，语义鸿沟难以弥合。本文提出以「可执行代码」作为共享表示：代码元素既说明渲染什么，也暴露控制结果的参数。基于此构建 Qwen-SVG，在单一代码生成框架内统一视觉、语言与音频生成，为跨模态内容创作提供了可解释、可执行的统一表征路径。</div>
+      <div class="tags"><span class="tag">Unified Generation</span><span class="tag">Code Representation</span><span class="tag">Multimodal</span><span class="tag">Qwen</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.15631" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.15631" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.13859" target="_blank">A Systematic Study of Dysarthric Speech Recognition across Etiologies and Severity Levels</a></h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Elias Naske, Ling Sun, Benjamin Glidden, Shuju Shi</span></div>
+      <div class="abstract">ASR 在典型语音上已非常准确，但对运动性言语障碍者性能显著下降，直接限制了辅助沟通等最需要 ASR 的场景。本文基于 Speech Accessibility Project 数据集（涵盖 ALS、脑瘫、唐氏综合征、帕金森病、中风五种病因）系统研究构音障碍语音识别，比较 Token-and-Duration Transducer（TDT）与 RNN-Transducer（RNNT）两种架构在低秩适配（LoRA）与全参数微调下的表现，并结合数据增强分析不同病因与严重程度下的性能差异。</div>
+      <div class="tags"><span class="tag">Dysarthric ASR</span><span class="tag">Speech Accessibility</span><span class="tag">LoRA</span><span class="tag">Transducer</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.13859" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.13859" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.13808" target="_blank">Matching Diffuse Energy Exchange in Coupled Rooms using Grouped Feedback Delay Networks</a></h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Orchisama Das, Sebastian J. Schlecht, Hüseyin Hacıhabiboğlu, Zoran Cvetković</span></div>
+      <div class="abstract">统计声学（SA）模型描述弱耦合房间之间的弥散能量交换，而可听化（auralisation）需要压力域处理。本文提出把 SA 的能量域耦合系统化地转换到压力域延迟网络：推导物理启发的分组反馈延迟网络（GFDN），使其期望能量动态与底层 SA 模型匹配。分析表明，要使 GFDN 与 SA 的能量动态精确一致，各分组的总延迟必须与对应房间体积成正比；文中进一步给出压力域 GFDN 实现该条件的参数化方案。</div>
+      <div class="tags"><span class="tag">Room Acoustics</span><span class="tag">Auralization</span><span class="tag">Feedback Delay Network</span><span class="tag">eess.AS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.13808" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.13808" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.14390" target="_blank">Loom: Leveraging In-situ Smart Speakers for Scalable Neural Floorplan Inference</a></h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Sheng Lyu, Yuemin Yu, Chenshu Wu</span></div>
+      <div class="abstract">准确的室内户型图是智能家居应用的基础，但获取几何结构通常依赖侵入式专用硬件或主动众包扫描，难以规模化。本文提出 Loom，首个利用现成智能音箱、无需用户主动干预即可恢复房间几何的神经户型推断系统。把稀疏静止的声学信号映射为几何边界是高度病态的反问题，Loom 通过三项创新突破这一物理限制，其中核心是把布局重建建模为物理引导的条件生成问题。</div>
+      <div class="tags"><span class="tag">Acoustic Sensing</span><span class="tag">Smart Speaker</span><span class="tag">Floorplan</span><span class="tag">Generative Model</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.14390" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.14390" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.13797" target="_blank">A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation</a></h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Anik Ekka, Tashin Ahamed</span></div>
+      <div class="abstract">商业音乐分离服务被广泛用于人声提取与伴奏分离，但标准化评测仍然有限。本文用 MUSDB18-HQ 测试集全部 50 段录音，在「人声/伴奏」两轨设定下对 NeuralSound 与 Moises 做受控对比：两者处理完全相同的未修改混合信号，输出用 SI-SDR、SI-SIR、SI-SAR、BSS Eval v4、全局 SDR、频谱距离以及基于 CLAP 的 Fréchet Audio Distance（FAD）评估，并用配对 Wilcoxon 符号秩检验（Holm 校正）与 bootstrap 置信区间做统计比较。</div>
+      <div class="tags"><span class="tag">Music Source Separation</span><span class="tag">Benchmark</span><span class="tag">MUSDB18</span><span class="tag">Evaluation</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.13797" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.13797" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.15178" target="_blank">SHARP: Sparse Hardware for Accurate Recurrent Processing</a></h4>
+      <div class="meta"><span>📅 2026-12-10 公布（补录）</span><span>👥 Riccardo Revalor, Adam H. Ross, Jalees Rehman, Debjit Pal</span></div>
+      <div class="abstract">脉冲神经网络（SNN）以事件驱动方式推理，理论上更省能，但在 GPU 上每一步都要更新所有神经元。多数 SNN 使用点神经元，把全部输入累加为单一膜电位；树突神经元将输入分配到具有各自时间常数的分支，在时序任务上精度更高，却为每个神经元引入额外状态，此前尚无 FPGA 加速器在循环 SNN 中支持树突神经元。本文提出 Sharp，面向含树突神经元的循环 SNN 的事件驱动 FPGA 加速器，使一次脉冲无论分支数多少仅需每神经元一次乘加。</div>
+      <div class="tags"><span class="tag">Spiking Neural Network</span><span class="tag">FPGA</span><span class="tag">Edge Audio</span><span class="tag">Efficient Inference</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.15178" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.15178" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-13') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
