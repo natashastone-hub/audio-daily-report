@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-15</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-15</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月15日 (周二) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">7</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">6</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>截至 12 月 15 日 09:40（北京时间），arXiv 最新公告仍停留在 12 月 14 日（周一）批次，12 月 15 日的新公告批次尚未发布（arXiv new 列表与 API 均未更新，已通过 eess.AS/cs.SD 列表页与 API 交叉确认）。12 月 14 日批次中的 14 篇 new 投稿已由当日上午早报与下午午报全覆盖，但该批次还有 7 篇经交叉列表（cross-list）进入 eess.AS/cs.SD 的音频论文此前未收录，本期作为「漏收补录」全部收录：卫星影像生成声景的 Geo2Sound（AAAI 2027）、随机插值生成先验的语音增强/分离框架 SIPS（NeurIPS 2026）、TTS 偏好优化中专家监督的实证研究、语音自监督表示去语言化的跨语言帕金森检测、球谐域切片 Wasserstein 的房间脉冲响应建模、纽卡斯尔英语 ASR 社会语言学偏差分析、视觉语音识别音素到文本的渐进课程训练 PECT。HuggingFace Daily Papers 12 月 14 日条目中音频相关仍为已收录的 WaveRL、X-Live 等，无新增音频论文。新闻侧收录 12 月 14 日 09:30 至 15 日 09:40 的 6 条动态，头条为 Fish Audio 开源 Realtime1-Mini 全双工语音 Agent（开放权重、AA 语音到语音指数 84.9、$1.20/小时）；其余包括 ElevenLabs 设立印度首个办公室、Shunya Labs 发布 669 语种 Radiance 语音模型、微信上线粤语/闽南话/客家话方言转文字、印度 Vaani AI 获 Bajaj Finance 100 万美元投资、零跑与微软合作车载 AI 语音控制。已逐条核查 GPT-Live、OpenAI voice、Gemini voice、full-duplex、real-time voice AI、语音模型发布等关键词，24 小时内无 OpenAI/Google 新模型发布级别的头条。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2604.14707" target="_blank">Geo2Sound: A Scalable Geo-Aligned Framework for Soundscape Generation from Satellite Imagery</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表，AAAI 2027）</span><span>👥 Kunlin Wu, Yanning Wang, Haofeng Tan, Boyi Chen, Teng Fei, Xianping Ma, Yang Yue, Zan Zhou, Xiaofeng Liu</span></div>
+      <div class="abstract">现有图像转音频模型擅长以物体为中心的近景画面，但直接搬到卫星影像上会遇到两个硬问题：俯视视角丢失了大量地理空间上下文，且同一片地表对应的声音高度歧义（一张城区图可能是街道也可能是公园）。Geo2Sound 提出面向卫星影像的地理对齐声景生成框架，包含三个模块：双层层次化地理子空间（HGS）捕捉多层级地理纹理与上下文；语义假设扩展机制用多样化的文本解释来化解声学歧义；场景锚定的地理-声学选择策略从候选生成结果中挑出最符合地理语境的音频。作者同时构建了首个大规模基准 SatSound-Bench，包含 16 万余对高质量「卫星图—文本描述—真实录音」。Geo2Sound 取得 FAD 1.77，较最强生成基线下降 50.0%，人工评测在真实感（+26.5%）与语义对齐上同样显著领先，验证了大规模高保真声景合成的可行性。</div>
+      <div class="tags"><span class="tag">Soundscape Generation</span><span class="tag">Satellite Imagery</span><span class="tag">Image-to-Audio</span><span class="tag">Benchmark</span><span class="tag">cs.SD</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2604.14707" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2604.14707" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2605.06189" target="_blank">Predictive-Generative Drift Decomposition for Speech Enhancement and Separation</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表，NeurIPS 2026）</span><span>👥 Julius Richter, Yoshiki Masuyama, Christoph Boeddeker, Takahiro Edo, Gordon Wichern, Jonathan Le Roux</span></div>
+      <div class="abstract">语音增强与分离的混合式方法通常把预训练预测器和生成模型绑死在一起：换一个预测器或换一种退化类型就得重新训练。作者提出 SIPS（Stochastic Interpolant Prior for Speech），一个即插即用的框架：基于随机插值把采样动力学拆成「预测器诱导的漂移项」与「基于分数的去噪项」，前者把采样拉向与任务一致的估计，后者由只在干净语音上训练的分数模型提供，负责提升听感自然度。由于使用与退化类型无关的干净语音先验，SIPS 可以跨预测器、跨加性退化任务复用而无需重训。在语音增强与分离任务上搭配 SEMamba、FlexIO 等近期预测器，SIPS 一致提升非侵入式语音质量指标，同时在参考失真度量与词错误率上保持竞争力；语音增强方面还有主观听音测试支撑。</div>
+      <div class="tags"><span class="tag">Speech Enhancement</span><span class="tag">Speech Separation</span><span class="tag">Stochastic Interpolants</span><span class="tag">Generative Prior</span><span class="tag">eess.AS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2605.06189" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2605.06189" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2610.25292" target="_blank">Does Expert Supervision Improve Text-to-Speech? An Empirical Study of Preference Optimization</a></h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表）</span><span>👥 Minh Duc Vu, Junchuan Zhao, Ye Wang</span></div>
+      <div class="abstract">偏好优化被视为提升 TTS 的捷径：用专家语音作为「更优回答」，让学生模型学习哪些输出更好。但示范质量高并不等于学生能从中获益，拟合得更好也未必生成得更好。本文用两个 TTS 学生模型、真实与合成专家语音，系统比较不同偏好目标以及直接监督与桥接监督（bridge supervision），同时跟踪固定序列似然和生成指标。结果显示：在专家监督固定的情况下，各目标对偏好分数缩放的敏感度差异极大，生成质量也随之变化；似然诊断能刻画这些反应却无法证明收益——专家似然升高时可懂度可能下降，似然下降时可懂度反而提升。桥接监督能找回直接训练损失的性能，但不稳定超过预训练基座。作者据此提出应把示范质量、目标拟合与生成语音质量视为三个互补的评估维度。</div>
+      <div class="tags"><span class="tag">TTS</span><span class="tag">Preference Optimization</span><span class="tag">Post-Training</span><span class="tag">Evaluation</span><span class="tag">cs.SD</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2610.25292" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2610.25292" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2609.09499" target="_blank">Language Orthogonalization of Self-Supervised Speech Representations for Cross-lingual Parkinson's Detection</a></h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表，IEEE SLT 2026）</span><span>👥 Minu Kim, Eunjung Yeo, Kwanghee Choi, June-Woo Kim</span></div>
+      <div class="abstract">自监督语音模型（S3M）是帕金森病检测的有力表示，但跨语言迁移时有个隐患：这些表示同时编码了语言身份，在没有目标语言患者语音的情况下，分类器可能学成「区分语言」而不是「区分病理」，表现为特异度很高但敏感度极低。作者提出语言正交化：只用健康对照语音，将 S3M 特征对外部 VoxLingua107 语言嵌入做闭式岭回归残差化，去掉可由语言预测的成分、保留病理相关变化，使健康对照表示更集中、患者表示更分散。在 5 个 S3M 骨干、3 类语音任务、3 个目标语言上，该方法一致提升跨语言帕金森检测性能，并纠正了高特异度/低敏感度的失效模式。</div>
+      <div class="tags"><span class="tag">Speech SSL</span><span class="tag">Parkinson's Detection</span><span class="tag">Cross-Lingual</span><span class="tag">Health</span><span class="tag">eess.AS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2609.09499" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2609.09499" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2609.22028" target="_blank">Spherical Harmonic Sliced Wasserstein Displacement Interpolation for Acoustic Source and Reflection Density Modeling</a></h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表）</span><span>👥 Yuancheng Luo</span></div>
+      <div class="abstract">空间房间脉冲响应（SRIR）记录了声源与反射在方向上的分布，但采集移动声源的 SRIR 很困难，需要在多次测量之间做能刻画多路径时空动态的插值。本文在球谐域研究 Wasserstein 度量与位移，用于评估插值得到的 SRIR 回声密度：提出新的平方和幅值展开，用于高效拟合概率密度函数、最大化似然、逆采样，并计算球面切片 Wasserstein 插值。实验在一条线路径上比较 Wasserstein 位移与度量同线性、几何插值对 SRIR 镜像源密度的结果，并展示了模型降阶效果。</div>
+      <div class="tags"><span class="tag">Spatial Audio</span><span class="tag">SRIR</span><span class="tag">Optimal Transport</span><span class="tag">Spherical Harmonics</span><span class="tag">cs.SD</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2609.22028" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2609.22028" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2603.24549" target="_blank">A Sociolinguistic Analysis of Automatic Speech Recognition Bias in Newcastle English</a></h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表）</span><span>👥 Dana Serditova, Kevin Tang</span></div>
+      <div class="abstract">ASR 在日常沟通、教育、医疗和工业中已很常见，但对偏离主流训练口音的说话人表现并不均衡。本文以英格兰东北部的纽卡斯尔英语为对象，使用 Tyneside 英语历时电子语料库（DECTE）的自发语音，评测一款商用 SOTA ASR 并细粒度分析 3000 多个转写错误，按语言域分类并结合性别、年龄、社会经济地位等社会变量考察；还对若干元音特征做声学个案分析，说明渐变语音变异如何直接导致误识别。结果显示音系变异占错误的多数，反复失败集中在元音音质、喉化等方言特征以及本地词汇和非标准语法；错误率在不同社会群体间有差异，男性与年龄两端群体的错误更频繁。作者指出 ASR 错误并非随机，而是有社会规律、可从社会语言学解释的。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Sociolinguistics</span><span class="tag">Accent Bias</span><span class="tag">Evaluation</span><span class="tag">cs.CL</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2603.24549" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2603.24549" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2609.20839" target="_blank">PECT: Progressive Error Curriculum Training for Phoneme-to-Text Reconstruction in Visual Speech Recognition</a></h4>
+      <div class="meta"><span>📅 2026-12-14 公布（交叉列表）</span><span>👥 Matthew Kit Khinn Teng, Haibo Zhang, Takeshi Saitoh</span></div>
+      <div class="abstract">以音素为中心的视觉语音识别（VSR）先从唇部视频预测音素序列，再由音素到文本模型重建句子，因此重建效果取决于模型能否处理视觉识别器产生的真实错误——包括视觉上易混淆的音素之间的歧义。在干净音素序列或人工合成噪声上训练的模型，往往无法反映推理时遇到的识别器错误。本文提出渐进错误课程训练（PECT）：两阶段课程，先用人造音素扰动适配 NLLB 模型，再用 LRS2 与 LRS3 上的折外伪标签混合训练，从受控错误过渡到真实的识别器生成错误。在 LRS2 与 LRS3 上，PECT 对多种音素制 VSR 前端均降低 WER：HP-VSR-FiLMFuse（L4）在 LRS2 上从 23.3% 降到 22.0%，HP-VSR-ResFiLM 在 LRS3 上从 30.3% 降到 29.7%。</div>
+      <div class="tags"><span class="tag">Visual Speech Recognition</span><span class="tag">Phoneme-to-Text</span><span class="tag">Curriculum Learning</span><span class="tag">cs.CL</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2609.20839" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2609.20839" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Fish Audio 开源 Realtime1-Mini：开放权重的全双工语音 Agent，AA 语音到语音指数 84.9、$1.20/小时</h4>
+      <p>12 月 15 日凌晨（北京时间 09:12，Cryptopolitan；Defiant 12 月 15 日 02:26）报道，Fish Audio 正式公开发布 Realtime1-Mini 的模型权重。整套栈由三部分组成：35B-A3B 混合 MoE 的 Realtime1-Mini-Thinker（30 层 Gated DeltaNet 线性注意力 + 10 层全注意力、256 路由专家 top-8、262k 上下文，因果流式音频编码器直接吃 16kHz 原始音频、约 13 个音频 token/秒，不经 ASR 转写，在 <think> 中推理后输出语音回复或工具调用）；ATD 轮次检测模型（每 320ms 分块输出 8 类事件，能区分「嗯嗯」附和与真正抢话、提前起草回复并在用户续说时取消）；以及流式 TTS（Drama 3 / S2-Pro）拼成兼容 OpenAI Realtime 协议的全双工语音 Agent。Artificial Analysis 语音到语音指数 84.9 分、$1.20/小时，是榜单上唯一的开放权重模型，得分更高者最低要 $4.15/小时；Big Bench Audio 99.7%、τ-Voice 2.0 80.7%、Cekura 真实通话通过率 86.6%（中位响应约 1.5 秒）。权重 12 月 11 日已上传 HuggingFace（fishaudio/realtime1-mini-thinker 与 -atd），采用 Fish Audio Community License 1.1，社区已出现 GGUF/MLX/NVFP4 量化版本。 <a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE1PRVUwdkM4bUF2akZHVUVudGJyeUVRSVFaZElRazBvNnNLb3N6LVNPNF9TbXE5SEpYdHpwdUt3VlF2VGszUW53N09IYi1fWXFUTHBOdEJ0MTF0c0ZTRmRCNDB0b0g1cnZUbDdib0VKeDA0OUJDcnRLLTI3Tk0?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>ElevenLabs 设立首个印度办公室：印度语音 AI 用量 16 倍增长至 8000 万分钟</h4>
+      <p>12 月 14 日（北京时间 23:41，Times of India；The Hindu BusinessLine / Analytics India Magazine 同日）报道，ElevenLabs 在班加罗尔开设首个印度办公室，并宣布印度市场的语音 AI 使用量一年内增长 16 倍至约 8000 万分钟。公司同时承诺向印度初创企业提供 550 万美元的 AI 使用额度，并与卡纳塔克邦创业生态签署合作备忘录。这是语音 AI 厂商在印度多语种、低单价市场加大投入的最新一例：此前一天印度语音 AI 初创 Vaani 也拿到融资，说明本地语种 TTS/ASR 的竞争正在从「能做」转向「价格与分发」。 <a href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdTIxbnd2cUY5ODc0SVJLT1NoZUV0cl9nTkE5RzRCSEt2VzZxV1BlZXhZMFZIRjBYTEdLTEhVUElINW8zWElNN1R3WXB6bEowSEI2UWhpdmRfVk9BRGZ5OVZiSHREbXF4NGdqRmtmLWVIRmoxbm9rQk02bnJnNDhwZkFZTmtqR2dLUXMxUXlmWWhyNWRpZng0elFjaDVUSVRsXzNkUjY3V2FIZ3UzVzBuWDdxUDV4Y1lITGp6Q0xfLWJ5dDBlYmJ0YTV1SV9zck91aVBJaUZBZXhVT2htcHV0ZHB4aHZfMUXSAewBQVVfeXFMTlgzWDY4X3F3YW1VQm1LYWVpaFNsamRNY2xJaTVlSGZrWUhJdlUyWjNQZXhMWjJlYmZtelhuNF9pVXcwS0VpQ0VUQVpHaFJicUt6THY5dmtCVkR2d01fVnliQ20tTnRuSUEwV3hjcTQyZVNndkRTa21EcmZJOVFaZFc1QzcxcElMa3RVbmZBLXFqVHJjeXlTVEh6eDRGUjE0VDhXMGl5aEVfRkluQ3hIUGZYYkNFZDN4Qk9yVGVyUVY4UmsxRm1Cb1llMzZxS04tODdXanc2allxQm9uVFZJUXdPVEdwWHZtLWNwX1o?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Shunya Labs 发布 Radiance 语音模型：宣称覆盖 669 种语言</h4>
+      <p>12 月 15 日凌晨（北京时间 02:39，Business Upturn；ET Enterprise AI 同日）报道，Shunya Labs 发布面向印度及全球市场的 Radiance 系列语音模型，宣称支持 669 种语言，覆盖合成与识别场景。多语种语音模型的竞争点正在从「支持语言数量」转向低资源语言的实际可用质量与部署成本；669 这一数字若能在低资源语种上保持可懂度与自然度，将是这类模型的主要卖点，具体评测指标仍待第三方复核。 <a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQYUoxQ05VNnRmejhwcURncmdrUmFFVlZLaFI2VWRrRU5JOVVpWFFKQUFET0haTjFXaFFiaDVzMUNTWUpSUi1McVhqZG1oNl9oUU56VERydG1pWnA0cFBLakRSVVZMT0dIdjZ6alhIT0hfYUE4c0hIOEtnRF94Zmc5WS1rYU9Ic2ZaQWFzVnR6VnB5b3pDaFo3WjUxd0tBNjJmaGlDbGl3OER3UQ?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>微信上线方言转文字功能：支持粤语、闽南话、客家话</h4>
+      <p>12 月 14 日（北京时间 15:20，联合早报）报道，微信上线方言语音转文字功能，首批支持粤语、闽南话和客家话。方言 ASR 长期是难点——同一种方言在不同地区口音差异大、缺乏规范书写、语料稀缺；把方言转写做进十亿级用户的聊天入口，意味着语音识别开始从「普通话 + 英语」的通用场景下沉到真实家庭与地域社交场景，也为方言语音数据的规模化回流提供了入口。 <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNZTkzZl9Gb21RY1JId0FnSDN4Ti1rX0FyY19fX1N6MGhWRTNteFBDQlUtaENQMXVpekRZSjdmZXNFaDZONFo2TFZtN0FJS3R1MTNuZmloU05QR3F5ejlpMVdod0hhS3VES25mR3ZPWjUwVmFTQWNWajFWSEIybV9xSTEycDdtX2YxeUNKRi0tRVA1NTJQaHJ4WF93ZUxPMFVWZDZNdE9tSXpIYnhhaE41bHRPVQ?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>印度语音 AI 初创 Vaani 获 Bajaj Finance 100 万美元投资</h4>
+      <p>12 月 14 日（北京时间 20:16，Express Computer；Dealroom / CXOToday 同日）报道，Bajaj Finance 向印度语音 AI 初创 Vaani 投资 100 万美元，押注本土语言语音技术（Speech AI）。Vaani 的方向是面向印度多语种环境的语音识别/合成与语音 Agent。金额不大，但信号明确：印度本地金融与工业集团开始直接下注语音基础设施层，配合 ElevenLabs 进入印度，南亚多语种语音正在成为 2027 年前的竞争热点。 <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPT2pGemNmeHRPNVE4dTIyWnl1YnpkUFJsTDRpLS1KaVlQQXhlM3RJbTlvNTVxWkNBb3hqOWJGSm9KTVMxU3V0SXk4VFZJSGp4WjJCbGNWTGl6S0pScndpY3RFeDZCS0swbTlOTURzYzhEQWMzR1J5NU9rdm1Tc0R2WklEaGhvTmJjSXVCSUdyTU4tWkVIM0FsdmZ2dFBUN0E?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>零跑汽车与微软合作：下一代 AI 语音控制将上车全球电动车</h4>
+      <p>12 月 14 日（北京时间 22:50）消息，零跑汽车与微软宣布合作，将下一代 AI 语音控制能力引入其面向全球市场的电动车。合作方向是把大模型驱动的语音助手接入座舱，支持更自然的多轮对话与车辆控制。继此前 Rivian、特斯拉等把 GPT-Live / Grok 语音接入车机后，中国车企也在同步把车载语音从指令式升级为对话式，座舱正成为实时语音 Agent 落地最快的高噪声、多说话人场景之一。 <a href="https://news.google.com/rss/articles/CBMiggJBVV95cUxNQzJyU1VCTFNvWnlhWGtrbmtNRWNpeFNtZzRieElfUzZTZGF0eUUxdnhTOHhkSURvRlQ0c0ZJYUFCOFh6d2EwVUQzUDVBaWptN2Rpd0ZFV2NuNHYySWNUWXFVV2xGN1ctcEVjWlNEV1FoRFpucDREWk5LRHFsTWV6M3ZsSmtXeGhZQk4yaFIzV2ZKWW54LVhrOXVCM05sUEZ0TTUxeXZsYlh4Yk5kR3JHNTNCRkNOWmE4SFNfX25JbmdKM3hZUGxuWVAtUG43aDQwZTM2VERfS0NZeDJ4Sk92aDRyTWdnVXdKclNheTBqUlpMOVBTbGdIajE0TjZIa184S0E?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-15') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
