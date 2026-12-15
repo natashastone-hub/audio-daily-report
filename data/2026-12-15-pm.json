@@ -1,0 +1,497 @@
+{
+  "note": "本期覆盖 12 月 15 日 09:30–14:00（北京时间）的增量。arXiv 官方 API 本轮首次探测返回 429（web_fetch），按分级兜底降级到 max_results=25 后通过脚本直连成功（25 条），同时 arxiv.org 的 eess.AS/cs.SD new 列表页仍停留在 12 月 14 日批次（列表页滞后），说明 12 月 15 日公告批次已由 API 先行可见：其中 12-11 至 12-14 提交、编号 2612.19230–2612.21454 的 20 条音频条目均未出现在今晨早报或此前任何一期，去重后收录 19 篇（剔除音乐版权法评述 1 篇）。标题、作者、摘要均取自逐篇 abs 详情页，无截断。HuggingFace Daily Papers 侧无新增音频条目（仅 Irodori-TTS v5 已在本期收录）。新闻侧本时段 3 条：头条为 OpenAI 语音操控电脑的 Skydive（GPT-6.1 Terra，最高 17~26× 提速）、Google Gemini 4 Live 大升级（0.39 秒开口、70+ 语言实时互译、挂断后后台任务继续）、AI 语音工具在美企技术岗位采用度上升；已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，6 小时内无新的独立语音模型发布（Fish Audio Realtime1-Mini、ElevenLabs 印度办公室等已在今晨早报收录，不重复）。",
+  "papers": [
+    {
+      "title": "Hojo-TTS-Light V2 Technical Report",
+      "url": "https://arxiv.org/abs/2612.20795",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Feipeng Wang, Wanli Sun, Mingjie Jin, Haihai Ren, Guohui Cui, Dan Su",
+      "abstract": "Hojo-TTS-Light V2 是一个轻量级流式零样本 TTS 模型，基于自回归扩散（ARDM）框架：不依赖离散语音 token，而是直接以帧级连续 VAE 特征作为自回归建模单元，再由扩散生成头在自回归表示条件下建模连续语音隐变量，保留更丰富的声学细节。针对紧凑自回归架构的稳定性问题，作者在 SFT 后引入 Stop-Aware 强化学习后训练。在约 1 亿参数级别模型中达到新水平：Seed-ZH CER 1.19%、Seed-EN WER 1.85%，说话人相似度可媲美大得多的模型。经 few-step 蒸馏 + CFG 后仅需 1~4 次函数评估；RTX 4090 上首包延迟 11.9 ms、RTF 0.032，Xeon CPU 上 105.1 ms、RTF 0.71，适合端侧部署。",
+      "tags": [
+        "TTS",
+        "Streaming",
+        "Zero-shot",
+        "ARDM",
+        "RL Post-training",
+        "eess.AS"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20795"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20795"
+        }
+      ]
+    },
+    {
+      "title": "Irodori-TTS v5 Technical Report",
+      "url": "https://arxiv.org/abs/2612.20156",
+      "date": "2026-12-15 公布（12-12 提交）",
+      "authors": "Chihiro Arata",
+      "abstract": "Irodori-TTS v5 是开源日语 TTS 模型：以 flow matching 训练的扩散 Transformer 生成音频 VAE 的连续隐变量。单一模型同时支持最多 120 秒参考音频的零样本声音克隆、按自由文本描述做音色设计、按描述控制表达风格、在文本中插入标签做局部控制，以及续写已有录音。训练数据约 12.3 万小时，字幕与标签由微调的音频语言模型生成。在 Joyo Kanji Yomi Benchmark（Parakeet 版）上，无参考音频时读音准确率 95.1%，为参评开放模型最高。另发布 MeanFlow 蒸馏模型，无需 CFG、四步生成，读音准确率与说话人相似度接近 40 步模型，代码与权重均已开放。",
+      "tags": [
+        "TTS",
+        "Japanese",
+        "Voice Cloning",
+        "Voice Design",
+        "Diffusion",
+        "cs.SD"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20156"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20156"
+        }
+      ]
+    },
+    {
+      "title": "cohere-transcribe-2.0: Robust speech recognition with timestamps",
+      "url": "https://arxiv.org/abs/2612.19230",
+      "date": "2026-12-15 公布（12-11 提交）",
+      "authors": "Julian Mack, Ekagra Ranjan, Shaun Cassini, Bharat Venkitesh, Dhruti Joshi, Pierre Richemond, Acyr Locatelli",
+      "abstract": "cohere-transcribe-2.0 是一组 2B 与 0.5B 参数的开源 ASR 模型，支持 14 种语言，采用 Apache 2.0 许可。2B 模型在 Open ASR Leaderboard 上位列开放模型第一（总榜第三），并在 Far-field ASR Leaderboard 上领跑。两个模型都在同一次前向中输出高精度词级时间戳：把编码器 80 ms 的帧输出上采样到 10 ms 分辨率；该时间戳能力还让编码器可单独作为强制对齐器，并在 FA-Bench 榜单（自转录时间戳与强制对齐两项）均排名第一。模型还支持自动语种识别、可控的逐字/清洗转写；重新设计的架构使其位于开放 ASR 的精度—吞吐 Pareto 前沿，在 vLLM 中带词级时间戳服务时 2B/0.5B 吞吐分别是竞品最快开放模型的 4.3× 与 6.6×。",
+      "tags": [
+        "ASR",
+        "Open Source",
+        "Timestamps",
+        "Forced Alignment",
+        "cs.LG"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.19230"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.19230"
+        }
+      ]
+    },
+    {
+      "title": "LISTEN: A General Listwise Speech Reward Model with Test-Time Position Debiasing",
+      "url": "https://arxiv.org/abs/2612.20609",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Songcheng Xu, Yunzhe Hao, Hao Gu, Jun Yuan, Zhengkun Tian, Xiaocheng Yang, Jinkun Chen, Ye Bai, Zhao You, Shidong Shang",
+      "abstract": "TTS 评测正卡在 WER 与说话人相似度趋于饱和之后的高阶表现力（韵律、情感、自然度）判断上。LISTEN 是一个 listwise 语音质量奖励模型：输入文本提示与可变数量候选，输出可解释分析、逐句细粒度分数与全局排序。三点设计：listwise 联合条件化全部候选，注入 pointwise/pairwise 难以捕捉的全局排序信息，避免局部比较导致的不传递偏好；变基数框架统一 pointwise、pairwise 与 listwise；测试时位置去偏（TPD）通过置换平均边缘化位置偏差，无需训练。LISTEN 与人工评分的分数/排序一致性接近人类标注者间一致性（Oracle 差距仅 0.025），排序 Spearman 相关较 Gemini-3-Pro 提升 46%；还能作为 GRPO 奖励提升 TTS 质量。已被 AAAI-2027 主会接收。",
+      "tags": [
+        "TTS Evaluation",
+        "Reward Model",
+        "Listwise Ranking",
+        "GRPO",
+        "cs.SD"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20609"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20609"
+        }
+      ]
+    },
+    {
+      "title": "EchoSeal: Robust Message-Conditioned Generative Speech Watermarking across Frozen Neural Vocoders",
+      "url": "https://arxiv.org/abs/2612.21367",
+      "date": "2026-12-15 公布（12-14 提交）",
+      "authors": "Jihao Hou, Xue Ouyang, Sunwei Yan, Wenxuan Wei, Chaoxun Ma, Chunhui Wang, Hao Li",
+      "abstract": "EchoSeal 是一个轻量级、消息条件化的生成式语音水印框架，在不改动冻结神经声码器主干的前提下赋予其内隐水印能力：通过插件式适配接口把二进制消息编码为连续水印 token，并用门控交叉注意力把消息条件的残差注入声码器中间特征。由于是在内部声学表示上适配而非对生成波形做后处理，它在保留预训练生成映射的同时支持消息稳健恢复。在 BigVGAN、DiffWave、HiFi-GAN 上直接生成水印语音的比特准确率分别达 100%、99.95%、99.68%，最优实现在复合攻击下平均仍有 97.78%；相对冻结声码器 PESQ 下降不超过 0.1010，最轻配置仅 1.22M 可训练参数。已被 AAAI 2027 主会接收。",
+      "tags": [
+        "Watermarking",
+        "Neural Vocoder",
+        "Generative Speech",
+        "AAAI 2027",
+        "cs.SD"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.21367"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.21367"
+        }
+      ]
+    },
+    {
+      "title": "Think Acoustically, Speak Expressively: Zero-Resource Agent-Driven Synthesis for Controllable Speech Dialogue",
+      "url": "https://arxiv.org/abs/2612.21454",
+      "date": "2026-12-15 公布（12-14 提交）",
+      "authors": "Siyuan Zhang, Tianrui Wang, Junyu Wang, Jian Zong, Peiyuan Jiang, Xiaobao Wang, Longbiao Wang, Shihai Xiao, Wang Geng, Bo Wen, Yuexian Hou, Jianwu Dang",
+      "abstract": "要让语音对话模型按语境呈现细腻表达，显式控制建模有效但标注数据太贵；现有 LLM+TTS 流水线又常把音色与情感纠缠，并默认指定的控制可被声学实现而非实际验证。本文提出 EchoLoc 零资源数据生成范式：多智能体协作从小说中挖掘情境化查询并规划分层表达规格（效价—唤醒—支配度坐标与显式情绪轨迹）；双路合成把全局音色与局部情感分配给互补的解耦配置；自动闭环诊断合成失败并迭代细化规格，确保控制可被声学实现。作者用该高质量语料训练 Thinker-Talker 对话模型，把显式控制作为中间表示——先依上下文预测控制变量，再生成语音。实验显示内化显式控制规划显著提升上下文适宜性，消融验证了闭环校准的贡献。已被 AAAI-27 接收。",
+      "tags": [
+        "Spoken Dialogue",
+        "Expressive Speech",
+        "Multi-Agent",
+        "Controllable TTS",
+        "eess.AS"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.21454"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.21454"
+        }
+      ]
+    },
+    {
+      "title": "ReplayBench: Can Audio Large Language Models Detect Speech Deepfakes and Replay Attacks?",
+      "url": "https://arxiv.org/abs/2612.20888",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Yuankun Xie, Xiaoxuan Guo, Shaole Li, Siqing Qin, Xiaopeng Wang, Kong Aik Lee",
+      "abstract": "音频大语言模型（ALLM）让实时全双工对话成为可能，但在执行敏感请求前，语音助手需要在不打断对话的情况下核验说话人身份。此前研究多评估 ALLM 的音频深伪检测（ADD），较少关注重放攻击检测（RAD）：真人和合成语音都可能被重放，模型可能只凭合成线索识别出重放的深伪语音，却漏掉单纯重放。本文提出 ReplayBench，一个三级音频问答基准，分别评估来源、呈现方式和真实性，再测试二者的联合识别与答案一致性。在 5 个 ALLM 上，有监督微调把 EchoFake Open 上的联合宏 F1 从 13.52% 提到 69.33%；两个跨语料联合识别测试中，多数微调后 ALLM 超过最强的传统自监督检测器。",
+      "tags": [
+        "Audio Deepfake Detection",
+        "Replay Attack",
+        "Audio LLM",
+        "Benchmark",
+        "cs.SD"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20888"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20888"
+        }
+      ]
+    },
+    {
+      "title": "RepMAP: Representation-Space MAP Training for ASR-Oriented Speech Enhancement",
+      "url": "https://arxiv.org/abs/2612.20486",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Jiadong Zhao, Leyan Yang, Xiaobin Rong, Jiancheng Tao, Jing Lu",
+      "abstract": "语音增强的处理伪影会损害 ASR，因此训练目标需要与识别性能对齐。现有表示匹配损失依赖干净参考监督，没有显式建模增强后表示的分布先验。本文提出 RepMAP：在冻结编码器的表示空间中定义的最大后验训练目标。在高斯假设下，它把干净参考的似然与以「部分含噪参考的表示」为中心的条件先验结合起来。实验表明，相较于干净参考表示匹配与其他信号域目标，RepMAP 降低了词错误率；进一步分析显示处理伪影减少而残余噪声有所增加。识别收益在不同增强架构与噪声条件下都成立，在训练时未使用的 ASR 后端上尤明显。",
+      "tags": [
+        "Speech Enhancement",
+        "ASR",
+        "Representation Learning",
+        "MAP Training",
+        "eess.AS"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20486"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20486"
+        }
+      ]
+    },
+    {
+      "title": "Better Data Is the Key to Winning the Real-TSE Challenge",
+      "url": "https://arxiv.org/abs/2612.20747",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Dominik Klement, Yoshiki Masuyama, Christoph Boeddeker, Kohei Saijo, Julius Richter, Gordon Wichern, Jonathan Le Roux",
+      "abstract": "本文是 Real-TSE 挑战赛的参赛方案。为提升远场对话录音中的目标说话人提取（TSE）性能，作者重点不在模型结构，而在课程训练与数据预处理：从完全重叠的合成混合出发，逐步过渡到模拟对话、由真实单说话人片段构造的模拟远场混合，最后用同步且增强的近距离伪目标做真实远场混合。结果显示在 Real-T DEV 数据上表现强劲，最终获得 Track 2 第一名。作者还分析指标鲁棒性，发现四项评测指标中有两项可通过对抗优化大幅抬高，而其余指标几乎不变。已被 SLT Challenge Track 接收。",
+      "tags": [
+        "Target Speaker Extraction",
+        "Challenge",
+        "Curriculum Training",
+        "Far-field",
+        "eess.AS"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20747"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20747"
+        }
+      ]
+    },
+    {
+      "title": "MovingListenerBench: Spatial Audio Reasoning When the Source, the Listener, or Both Move",
+      "url": "https://arxiv.org/abs/2612.19604",
+      "date": "2026-12-15 公布（12-12 提交）",
+      "authors": "Zhengding Luo, Haowen Li, Haozhe Ma, Yanghao Zhou, Boxiang Wang, Yang Xiao, Wenwu Wang, Woon-Seng Gan",
+      "abstract": "听者的头部转动或位移会改变声源感知方向与距离，即使声源本身不动；声源运动同理。现有空间音频基准主要评估声源定位与跟踪，对听者运动的声学后果覆盖有限。本文提出 MovingListenerBench，包含 6 类任务、22 个子类型（跟踪运动声源、预测连续听者运动的影响、选出与录音一致的所有运动等），每个场景都有含/不含房间反射 × 双耳/一阶 Ambisonic 四种版本，2,150 道题配对 8,600 个问题—音频对。评测 19 个模型发现：定位强不代表能推理听者运动——头部旋转任务上除 Qwen3.8-Omni-Flash（带推理）外均未超过随机基线；平移族中某配置判断距离准确率 91.43%，识别迈步方向却仅 1.76%。纯文本诊断显示两类失败发生在不同阶段。",
+      "tags": [
+        "Spatial Audio",
+        "Audio LLM",
+        "Benchmark",
+        "Reasoning",
+        "cs.SD"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.19604"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.19604"
+        }
+      ]
+    },
+    {
+      "title": "Embedding Propagation Physics in Neural Operators for Multi-Source Sound Localization Across Microphone Arrays",
+      "url": "https://arxiv.org/abs/2612.20261",
+      "date": "2026-12-15 公布（12-12 提交）",
+      "authors": "Mingchen Wang, Bo Zhang, Zhiyuan Fu, Shuo Zhang",
+      "abstract": "学习到的波达方向（DOA）估计器在混响房间里很准，但大多为单一麦克风阵列训练，换阵列就要重训。本文提出几何核神经算子（GKNO）：把已知传播物理放进无参数 steering kernel，将每对麦克风相位对齐到查询方向，只学习如何在麦克风对、时间帧与方向间聚合对齐特征。模型接受任意数量麦克风、对阵列旋转等变、可按任意角度分辨率输出方向。在含一或两个说话人的模拟混响场景上与 8 个学习基线、6 个经典基线比较，按 1° 网格评估，GKNO（0.91M 参数）取得 SOTA：平均绝对误差 2.78°、中位误差 1.03°；对未见过阵列几何泛化良好，且无需微调即可用于真实单说话人及双说话人混合录音。",
+      "tags": [
+        "Sound Localization",
+        "DOA",
+        "Neural Operator",
+        "Microphone Arrays",
+        "cs.LG"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20261"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20261"
+        }
+      ]
+    },
+    {
+      "title": "Audio Event Retrieval using Latent Sparse Terms",
+      "url": "https://arxiv.org/abs/2612.20996",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Reihaneh Iranmanesh, Debashish Chakraborty, Andrew Yates, Eugene Yang, William Walden, Reno Kriz, Alexander Martin, Ophir Frieder, Nazli Goharian",
+      "abstract": "文本到音频事件检索目前依赖稠密向量，标准倒排索引无法直接服务。本文提出 ROAST（Retrieval Over Audio using latent Sparse Terms）：一种事后方法，从冻结的音频—文本编码器嵌入中通过 top-k 稀疏自编码器（SAE）提取共享稀疏词表，把每个激活特征当作潜在词项做 BM25 检索。尽管只在文本上训练，学到的词表能泛化到音频嵌入，在 Clotho、AudioCaps、MECAT 三个基准上与稠密检索持平。随后用自动生成字幕扩充每条录音并仅用对比相关性损失微调 SAE，稀疏检索器在 Clotho/AudioCaps/MECAT 上分别超过其稠密骨干最高 6.0%/3.1%/10.7%，且索引更小。作者还比较了三种 SAE 目标，显示显式跨模态对齐有助于域外数据。",
+      "tags": [
+        "Audio Retrieval",
+        "Sparse Autoencoder",
+        "BM25",
+        "Multimodal",
+        "cs.IR"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20996"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20996"
+        }
+      ]
+    },
+    {
+      "title": "Learning Spectrally Expressive Music Representations through Frequency-Dependent and Structure-Preserving Spectrogram Modeling",
+      "url": "https://arxiv.org/abs/2612.20515",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Fei Shi, Weiping Tu, Yuhong Yang, Huiyu Zhang, Yang Yang",
+      "abstract": "音乐表示学习是音乐压缩与生成的基础，但现有神经表示难以反映音乐信息在频率上的非均匀分布，也难保留细粒度时频结构。本文提出一个频谱表达力强且结构保持的音乐表示学习框架：子带表示骨干按音乐频率相关特性分配表示容量；引入受控混叠与输入自适应的采样机制，缓解常规下采样造成的失真；并基于学到的 token 的内在频谱依赖设计生成建模范式。上述设计构成压缩用的 MuseCodec 与生成用的 MuseGen。大量实验显示重建质量达到 SOTA，生成连贯性与效率也有提升。已被 AAAI 2027 接收。",
+      "tags": [
+        "Music Codec",
+        "Music Generation",
+        "Spectrogram",
+        "Representation Learning",
+        "cs.SD"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20515"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20515"
+        }
+      ]
+    },
+    {
+      "title": "Where Pashto ASR errors come from: read versus unscripted speech, variety, orthography and script",
+      "url": "https://arxiv.org/abs/2612.20675",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Hanif Rahman",
+      "abstract": "已发表的普什图语 ASR 结果多来自朗读语音或广播新闻，单一 WER 混合了多种错误来源。作者在 FLEURS 朗读语音与 9.3 小时、31 位说话人、三种变体的非脚本普什图语（Omnilingual ASR Corpus）上评测 11 个系统（4 个多语言模型、7 个普什图语微调）。朗读榜排名在非脚本语音上不成立：SeamlessM4T 在 FLEURS 上落后最佳微调系统 8.7~9.0 个点，在非脚本语音上却领先 5.5~6.2 个点，第三方 Whisper 微调也出现同样反转；在语料上训练的 OmniASR 在留出说话人上并未胜出。最强系统 18~33% 的替换仅差在普什图语五个 yeh 字母之一；作者盲审 300 条替换发现 62% 是语法词尾的真实错误、34% 属参考文本问题（南部转写拼写不规范占 39%，中部 5%）。变体最多解释 26% 的说话人级 WER 方差；Whisper large-v3 几乎不写普什图语特有字母，仅查字形会放过非普什图输出。",
+      "tags": [
+        "ASR",
+        "Low-resource",
+        "Pashto",
+        "Evaluation",
+        "cs.CL"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20675"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20675"
+        }
+      ]
+    },
+    {
+      "title": "Cited, but Not Heard: Counterfactual Self-Explanations for Interpretable Spoken Language Assessment",
+      "url": "https://arxiv.org/abs/2612.20992",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Hong-Yun Lin",
+      "abstract": "能生成理由的评分器承诺「会解释自己」的语音语言评估（SLA），其理由通常以与教师一致或与所引证据一致来评判。本文指出：引用正确可以与「解释没抓住分数真正响应之物」共存。作者在 7B 全模态评分器上重建理由蒸馏流水线，把证据放入输入以便核对引用：理由引用证据的准确率达 97~99%，但执行干预揭示出分裂——替换特征表会改写 Delivery 理由却不改分数，而从音频中移除停顿时分数上升但理由不变。为此作者提出干预监督的反事实自解释（ISCE）：训练评分器陈述自身分数会如何响应按评分标准、经安慰剂对照的音频编辑，标签直接在评分器自身上测量并保持分数不变。在三个未见测试表单上，陈述能预测评分器自身反应（移除停顿 AUROC 0.68~0.77，截断 0.76~0.84），编辑后会更新，可泛化到未训练的截断剂量，保持评分不变，并在 Form D 上超过用证据特征训练的 classifier；在 Speak & Improve 语料上也能复现。",
+      "tags": [
+        "Spoken Language Assessment",
+        "Interpretability",
+        "Counterfactual",
+        "eess.AS"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20992"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20992"
+        }
+      ]
+    },
+    {
+      "title": "MELP: Multi-encoder fusion with linear projections for cross-lingual and gender-constrained face-voice association",
+      "url": "https://arxiv.org/abs/2612.21048",
+      "date": "2026-12-15 公布（12-13 提交）",
+      "authors": "Md. Nayeem, Md. Shakhoyat Rahman Shujon, Sheikh Md. Galib Mahim",
+      "abstract": "FLAG 2027 挑战赛（Face-voice Association across LAnguages and Gender）测试人脸—语音关联模型是否依赖性别或语言线索而非说话人身份；测试集含未见说话人、未见语言（孟加拉语）与性别受限试验。本文系统 MELP 用两个在公开多语言数据上训练的线性塔，把冻结的人脸与语音嵌入投影到共享 256 维空间，以同性别对比损失和相似同性别说话人批次训练，使模型聚焦同性别说话人辨识。在官方评测集上平均 EER 为 13.82%（基线 35.32%），排名第一；代码与模型已开源。",
+      "tags": [
+        "Face-Voice Association",
+        "Multimodal",
+        "Cross-lingual",
+        "Challenge",
+        "cs.CV"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.21048"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.21048"
+        }
+      ]
+    },
+    {
+      "title": "Bringing Wireless Lookahead to Open-Ear Active Noise Control",
+      "url": "https://arxiv.org/abs/2612.20022",
+      "date": "2026-12-15 公布（12-12 提交）",
+      "authors": "Freddy Yifei Liu, Kuang Yuan, Justin Chan, Swarun Kumar",
+      "abstract": "无线参考麦克风提供声学前瞻，使主动降噪（ANC）能抵消更高频、更不可预测的噪声，但智能眼镜等开放耳可穿戴设备缺少误差麦克风，只能靠开环神经网络且需泛化到任意无线麦克风摆放。本文先设计神经网络仅用眼镜框架上的麦克风估计耳旁信号，再用该估计与参考信号通过因果 Wiener 求解计算控制滤波器；由于无线麦克风不作为网络输入，模型天然与摆放位置无关。整个流程可端到端反向传播优化。评测显示该方法相对直接预测控制滤波器在仿真中提升 9.7 dB、真实环境 5.6 dB。",
+      "tags": [
+        "Active Noise Control",
+        "Open-ear Wearables",
+        "Wiener Filter",
+        "Neural Network",
+        "cs.LG"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20022"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20022"
+        }
+      ]
+    },
+    {
+      "title": "Modeling the Dynamic Response of a Local Auditory-Nerve Population to Cochlear-Implant Pulse Trains: From a Heterogeneous Stochastic Model to Differentiable Personalized Encoding",
+      "url": "https://arxiv.org/abs/2612.20044",
+      "date": "2026-12-15 公布（12-12 提交）",
+      "authors": "Binwen Liu",
+      "abstract": "人工耳蜗用双相脉冲串刺激听神经，同一编码策略的反应会因脉冲率与强度差异很大（不应期、易化、适应、阈值漂移与纤维差异）。本文建模单个电极下的局部听神经纤维群：每根纤维是具有四分量动态阈值的随机指数积分发放神经元，1000 根异质纤维产生脉冲串、群体发放率与电诱发复合动作电位（ECAP）。仅用猫单纤维统计校准（6 项指标误差 4% 内），模型无需重拟合即可复现单纤维约 1 dB vs 群体 9.9 dB 的动态范围、高脉冲率下的相位同步丧失与阈下掩蔽，并与人类 ECAP 脉冲串数据吻合（适应指数误差 ≤0.09；最大交替深度 0.21/0.22/0.29 vs 人类 0.19/0.22/0.24）。消融显示 ECAP 交替主要来自纤维间阈值异质性而非不应期，且在临床 900~3500 pps 下均质或静态模型无法替代异质模型。作者还导出确定性可微简化模型（中位留出误差 7.2%，成本约 1/400），用于从虚拟患者经 ECAP 识别到个性化编码器训练的闭环，使个性化编码器相对正常听力目标的误差从 0.70 降到 0.22。",
+      "tags": [
+        "Cochlear Implant",
+        "Auditory Modeling",
+        "ECAP",
+        "Differentiable",
+        "cs.CE"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.20044"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.20044"
+        }
+      ]
+    },
+    {
+      "title": "Staged vocal development under social co-adaptation in marmosets and humans",
+      "url": "https://arxiv.org/abs/2612.21430",
+      "date": "2026-12-15 公布（12-14 提交）",
+      "authors": "Bin Wu, Shinnosuke Takamichi, Jay P. Nakamura, Akiko Uematsu, Moe Nakanishi, Takuya Hayashi, Reiko Mazuka, Tomomi Shimogori, Sakriani Sakti, Satoshi Nakamura",
+      "abstract": "人类与普通狨猴约 3500 万年前分开，但都是合作繁殖者且存在发声轮替；婴儿在自然家庭互动中的发声发育是否相似尚不清楚。此前实验室研究在社交隔离或与父母视觉分离条件下记录，发现两个月时 95% 以上为长距离 phee 叫，形成以 phee 为中心的解释。本文让 6 只狨猴幼崽从出生第 0~104 天与父母同住并全天候连续录音，获得 5,095,407 次叫声：自然情境下接近距离的 trill 在亲子轮替中比 phee 多约 12:1 并全程占主导。用同一个自监督网络（masked autoencoder）以相同方式处理狨猴与 5 名人类婴儿家庭 50 个出生月的数据（629,515 次言语与 9,031 次情感发声），发现两物种存在平行的阶段性情感发育；人类言语发育继续推进，早期阶段边界与情感阶段对齐。亲子轮替还表现出朝伴侣的声学适应，超出时间偶联本身，并与人类感知可辨性及狨猴交流功能相关。纵向 MRI（117 次扫描、52 名人类婴儿）显示发声回路发育边界与发声行为阶段对应。",
+      "tags": [
+        "Bioacoustics",
+        "Self-Supervised",
+        "Vocal Development",
+        "cs.SD"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.21430"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.21430"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI 发布 Skydive：ChatGPT 用语音实时操控 Mac，最高提速 26 倍",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcVJCX0E1WGFkbEJzZ2pXbV9mSEJQN2ZLbHNHNmZfWmVlNWM5QnptSjV0aG1aa0ZsbEZrUjVpcDB2eFpnaGFqV1pybGNrUnZpbzhXUEpEYUpaRkMzNjBHNEVpdW1INm15WVlwYUhJamNrc2hvRTUxamN0MHdaQ0lkSk40TUh2UDdGVHZoMkNsRnBOcXFHRVhSTGJtdks4cXBqdmVFQmRaZTE0R3Ezdm5BTUJ0cmpncnNRd29GT2FPYw?oc=5",
+      "summary": "12 月 14 日（美东）/15 日（北京时间），OpenAI 正式推出 Skydive：面向 macOS 版 ChatGPT 的电脑交互功能，由新模型 GPT-6.1 Terra 驱动，用户直接说话下达任务，ChatGPT 即可代为点击、输入、编辑文档与操作浏览器，官方称完成同等任务最高比旧版快 17~26 倍，界面会叠加文字/图形/标注展示进度。即日起向 ChatGPT Pro 订阅用户推送（EEA、英国、瑞士暂不含），最高速度档位对应最高价位订阅。这是把「computer use」从截图循环改成实时语音交互层的一次重要转向，对语音 Agent 与实时语音交互有直接参考价值。"
+    },
+    {
+      "title": "Google Gemini 4 Live 大升级：0.39 秒开口、70+ 语言实时翻译、挂断后后台任务继续",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcHV0Q3hoaG9qLWlPSnR4YUtWWUxyS2tUZ1ZpYlhkTTdxMExDaEJNR3lsMlJiUkNwZkZzTXdMemNSaDE0cDNGWTIzbFYwS2h2V1lOTTVVNnBnN1dhbm8xZEFYNkVVcmJXYi1XUlRVTFo5VVU3Y3o5ZlBDbVEyM0ZkanBYWHdmaTlhRTlQdg?oc=5",
+      "summary": "Google 随新版 Gemini Agent 同步对 Gemini Live 做了迄今最大升级：语音响应最快 0.39 秒开口；Gemini 4 Live 覆盖 70 多种语言并免费开放；Gemini 4 Live Translate 支持 70 多种语言实时互译，初始翻译等待从 3 秒以上压缩到 2 秒以内，并新增自动回声消除，避免扬声器或可穿戴设备把自己的播报再次拾取而误译；即使手机锁屏去开会，后台任务仍自主继续运行。"
+    },
+    {
+      "title": "AI 语音工具在美国技术从业者中加速普及",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZS12VHowS2ZqZi03ampBWjdmVW9IcW5uX0NxTXdKSGxVVFA5N1B4WTA3RWc2akpNR1F5REFfQWlFcUhKRDE3b1pINlB4dVBKeEcwRUpmRW5kOW1iZzdwdG4xZ3JfR3MzXzdYbFBQN0g2ZmtmQU53U0E1ejllLUNkelBR?oc=5",
+      "summary": "Yahoo Finance 12 月 15 日报道，语音驱动的 AI 工具（语音输入、会议转写、语音 Agent 等）在美企技术与知识岗位中的采用度继续上升，从辅助输入逐渐转向日常工作流中的默认交互方式。尽管只是行业趋势报道而非新模型发布，但反映出实时语音交互与 ASR/TTS 基础设施在企业侧的落地节奏正在加快。"
+    }
+  ]
+}
