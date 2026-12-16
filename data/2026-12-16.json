@@ -1,0 +1,218 @@
+{
+  "note": "本期覆盖 12 月 15 日 14:00–12 月 16 日 09:35（北京时间）增量，并补录前两期未覆盖的 arXiv 12-16 批次。arXiv API 一级抓取（max_results=50）成功，最新投稿停在 12-14 18:26Z；与 12-10 至 12-15 各期去重后剩 15 条未收录，剔除音乐版权法评述 1 篇（2612.20587），收录 14 篇音频论文，均补取自 API 完整元数据（无标题截断）。重点为 Fish Audio Realtime1-Mini 技术报告（全双工语音 Agent，AA Speech-to-Speech 指数 84.9）与配套的自动轮次检测 ATD、冻结 AR TTS 的鲁棒对齐框架 AFTER、3 步加速生成框架 BED、Text-LLM 听觉读写基准 AudioGram，以及华盛顿大学开放式耳机/助听器 ANC 与距离选择性听觉增强两项系统工作。HuggingFace Daily Papers 12-15/12-16 页面音频条目仅 Irodori-TTS v5 等已收录论文，无新增。新闻侧收录 5 条：ElevenLabs Dubbing v2.5 支持 90+ 语言演唱式配音、Anthropic 为 Claude Code 桌面/网页端上线语音对话测试版、Neurotechnology AI SDK 新增 TTS 与实时转写、ElevenLabs 为语音 Agent 错误责任推出 5,835 项测试保险方案、印度 BHASHINI 与马哈拉施特拉邦签署语音优先农业咨询 MoU。已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，24 小时内无 OpenAI/Google 新语音模型发布。",
+  "papers": [
+    {
+      "title": "Fish Audio Realtime1-Mini Technical Report",
+      "url": "https://arxiv.org/abs/2612.21664",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Yifan Cheng, Shijia Liao, Jiahua Liu, Qingzheng Wang, Chang Zeng, Haoyang Zhang, Xiangyu Zhang, Xin Chen, Zeyuan Cui, Tianyi Guan, Shidong Li, Tianyu Li, Songting Liu, Yun Liu, Gangin Park, Jiawei Qian, Xuan Shi, Xuehao Yang",
+      "abstract": "Fish Audio Realtime1-Mini 是全双工实时语音 Agent 背后的语音输入、文本输出推理模型：由因果流式音频编码器 + Realtime1-Mini-Thinker（35B-A3B 混合线性注意力 MoE，每 token 激活 3B，先在显式 thinking 块中推理再回答或调用工具）组成。作者把预训练非因果音频编码器改为因果版本，使音频随到随编码、无需重复编码，再与冻结的 Thinker 对齐；训练含音频-文本 mid-training、面向推理与语音 Agent 行为的 SFT，以及三阶段 RL，最后阶段在带打断来电者的模拟噪声电话通话上训练，使每轮 thinking 缩短约五分之一。模型在 Artificial Analysis Speech-to-Speech 榜获 84.9 分（23 个系统中第五），在主要实验室旗舰实时系统中排名第三，并在 Big Bench Audio（99.7）与 τ-Voice 2.0（80.7）居首；代码已开源。",
+      "tags": ["Full-duplex", "Voice Agent", "MoE", "RL", "Open Source", "cs.SD"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.21664"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.21664"},
+        {"label": "Code", "url": "https://github.com/fishaudio/fish-realtime"}
+      ]
+    },
+    {
+      "title": "Fish Audio Automatic Turn Detection Technical Report",
+      "url": "https://arxiv.org/abs/2612.21921",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Yifan Cheng, Shijia Liao, Jiahua Liu, Qingzheng Wang, Chang Zeng, Haoyang Zhang, Xiangyu Zhang, Xin Chen, Zeyuan Cui, Tianyi Guan, Shidong Li, Tianyu Li, Songting Liu, Gangin Park, Xuehao Yang",
+      "abstract": "Fish Audio Automatic Turn Detection（ATD）是开放权重的多语言流式轮次检测器，面向模块化语音 Agent 流水线。它在语义完整话语结束后触发可撤销的推测式回复草稿，并在句内短暂停顿时等待；助手播放期间可区分“嗯哼”类附和与真正打断，同时过滤第三方人声与环境声。结构上采用因果音频编码器 + 4B 参数混合语言模型骨干，以 320 ms 分块流式输入用户音频并附带二值助手状态 token，单次前向预测每块 turn token。在单张 NVIDIA H200 上，内部多会话引擎单会话分块延迟中位数 7.5 ms，640 路并发实时会话持续负载下 P99 为 53.3 ms；模型权重已在 Hugging Face 开源。",
+      "tags": ["Turn Detection", "Full-duplex", "Streaming", "Open Source", "cs.SD"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.21921"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.21921"},
+        {"label": "Model", "url": "https://huggingface.co/fishaudio/realtime1-mini-atd"}
+      ]
+    },
+    {
+      "title": "AFTER: Intrinsic Alignment Feedback for Robust and Alignment-Aware Text-to-Speech",
+      "url": "https://arxiv.org/abs/2612.21839",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Hankun Wang, Borui Zhang, Bohan Li, Zhihan Li, Yiwei Guo, Kai Yu",
+      "abstract": "自回归 TTS 可流式生成高质量语音，适合全双工对话，但面临两类问题：难句/长回复的稳定合成，以及被打断时系统需要知道回复已说到哪里。AFTER 在不重训或微调预训练模型的前提下，利用注意力中已有的文本-语音对齐信息：对每个注意力头拟合高斯混合隐马尔可夫模型，推断合成过程中的对齐状态；在 Attention-Constrained Inference 2 中用这些状态构造软掩码，保留选定头的注意力模式，并在融合注意力核内高效实现；再用轻量校准器复用状态估计文本-语音对齐。在四类 AR TTS 模型上，难输入相对识别错误分别最多降低 25.7%（英文）与 45.2%（中文），说话人相似度与预测语音质量不降，并让冻结 TTS 模型在离线与在线场景下都能恢复词边界。",
+      "tags": ["TTS", "Autoregressive", "Alignment", "Barge-in", "eess.AS"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.21839"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.21839"}
+      ]
+    },
+    {
+      "title": "BED: Boundary and Expansion Driven Framework for Accelerating Speech Generation",
+      "url": "https://arxiv.org/abs/2612.21896",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Dongfu Song, Zhiyu Cui, Mingyu Zhao, Yixuan Zhou, Zijian Lin, Zhiyong Wu",
+      "abstract": "扩散与流匹配 TTS 质量高，但迭代采样是主要延迟瓶颈。现有平均速度建模多依赖瞬时速度学习与静态时间采样。BED 提出边界与扩展驱动框架：用边界条件显式重建短区间目标，并配合动态时间尺度扩展策略实现局部到整体的课程学习，从而绕过显式瞬时速度学习。在 F5-TTS 与 DiTAR 式 Flow Matching 模型上，方法仅需 3 步采样即可达到高保真合成，稳定优于 SplitMeanFlow 并显著降低实时率（RTF）。",
+      "tags": ["TTS", "Flow Matching", "Acceleration", "Few-step", "cs.SD"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.21896"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.21896"}
+      ]
+    },
+    {
+      "title": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory Check-up for Frontier Models",
+      "url": "https://arxiv.org/abs/2612.22854",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Changhao Pan, Xueyi Pu, Yifu Chen, Ruiqi Li, Yu Zhang, Tianxiang Li, Chun Wang, Shengpeng Ji, Zhuan Zhou, Ke Lei, Zhou Zhao",
+      "abstract": "论文提出 AudioGram 基准，含覆盖语音、通用音频与音乐的 12 类任务、618 个样例：纯文本界面的 LLM 直接阅读频谱图并编写可执行程序合成声音，无需额外训练或专用音频模型，理解部分用人工核验标注，生成部分结合专用音频评估器与量表评分分别衡量感知质量与指令遵循。在 23 个前沿 LLM 中，GPT-6.3 Astra 在生成与理解均领先。作者发现领域相关的读写不对称：多数模型语音合成强于语音转写，音乐领域则相反，说明 LLM 具备有前景的声学建模能力但恢复语义内容仍困难。专用渲染器可提升声学质量但损及内容保真；更高分辨率频谱图反而弱于数值频谱图，原生音频提升语音感知却牺牲细粒度声学敏感度。",
+      "tags": ["Benchmark", "LLM", "Spectrogram", "Audio Understanding", "eess.AS"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22854"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22854"}
+      ]
+    },
+    {
+      "title": "Open-Ear Active Noise Cancellation on Wireless Smart Glasses",
+      "url": "https://arxiv.org/abs/2612.22696",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Vishal Choudhari, Malek Itani, Elliot Metcalf, Irtaza Shahid, Jason Beissel, Shyamnath Gollakota",
+      "abstract": "首个用于开放式智能眼镜的无线主动降噪（ANC）系统：在保持耳道开放的同时抵消环境噪声，全部计算在眼镜端完成，无需有线连接外部硬件。作者在 5 人、5 个房间中实时评测（房间播放噪声，眼镜播放语音或音乐）：开启 ANC 后，语音识别器对眼镜播放音频的词错误率从 48% 降至 16%，全部 15 次测试的预测语音可懂度与音乐质量均有提升；20 人听测中字词识别率从 55% 提升到 72%，20 人全部偏好开启 ANC。",
+      "tags": ["ANC", "Smart Glasses", "Wireless", "Speech Intelligibility", "eess.AS"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22696"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22696"}
+      ]
+    },
+    {
+      "title": "Distance-Selective Auditory Augmentation on Wireless Hearables",
+      "url": "https://arxiv.org/abs/2612.22680",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Malek Itani, Tuochao Chen, Arun Raghavan, Riya Yerramilli, Andrea S. Chen, Gavriel D. Kohlberg, Shyamnath Gollakota",
+      "abstract": "首个实现距离选择性听觉增强的无线助听设备系统：把一对助听器形态设备变成协作式深度学习麦克风阵列，实时按与听者的距离增强/抑制声源。针对左右耳无线链路最高 30 ms 延迟远超实时处理 <10 ms 窗口的难题，作者不消除延迟，而是在每台设备上用神经网络从对侧耳“过期”音频中提取空间线索，把无线约束转化为感知增益。模型在低功耗 AI 加速器上以 5.35 ms 运行，对 1–6 个距离外说话人抑制 22.0 dB。256 名受试者（含 42 名感音神经性听损）的噪声下言语测试中，对同方向目标与干扰人声把言语接收阈降低 4–9 dB，听损者获益与正常听者相当，88 次试次中 79 次偏好处理后音频。",
+      "tags": ["Hearables", "Spatial Audio", "Speech Enhancement", "On-device", "eess.AS"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22680"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22680"}
+      ]
+    },
+    {
+      "title": "Cinematic Source Separation with Dialogue-Driven Sidechain Ducking",
+      "url": "https://arxiv.org/abs/2612.22588",
+      "date": "2026-12-16 公布（12-14 提交，ICML 2026 MLA Workshop）",
+      "authors": "Atoof Shakir, Florian Grötschla, Luca A. Lanzendörfer, Roger Wattenhofer",
+      "abstract": "电影音源分离（从影视声轨中分离对白、音乐、音效）是配音、无障碍字幕与广播 ASR 等后期流程的前提，但缺真实训练与评测数据：现有合成数据线性相加各分轨，忽略 sidechain ducking（有对白时压低音乐/音效）等制作伪影，真实混音在总线施加 ducking 后原始分轨不再相加等于成片。作者提出 CineAudioGen——基于 Director-Critic 架构的智能体流水线，生成四轨电影训练数据；并发布 CineAudioDB，含独立电影人提供的真实影视音频及真值分轨。在自有数据上微调 Bandit v2、MRX 与 HTDemucs 相对基线在电影内容上有显著提升。",
+      "tags": ["Source Separation", "Cinematic Audio", "Dataset", "cs.SD"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22588"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22588"}
+      ]
+    },
+    {
+      "title": "SpaceSlot: Source-Aware Perception and Language Reasoning for Dynamic Binaural Scenes",
+      "url": "https://arxiv.org/abs/2612.22501",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Xiang Lin, Chong Feng, Jiu Sha, Ge Shi, Hang Lin, Chunji Lv, Jiawei Chen, Shuanghong Huang, Yanghao Zhou",
+      "abstract": "针对动态双耳场景中多声源移动重叠、语言难以锚定到声源级空间结构的问题，作者发布 BinaSpace 渲染数据集：33.3 万条双耳音频片段，带方位角/俯仰角/距离的声源级轨迹标注（十种运动模式）与 61 万条问答对，覆盖单声源与双声源场景。并提出 SpaceSlot，通过竞争式时间槽建立声源对应关系，向语言模型提供对齐的潜在证据与显式声源预测。单/双声源设置下 DoA 误差分别为 9.88 与 28.55，BinaSpace-QA 准确率 82.25%，在 STAR-Bench 上具有竞争力，并在小型真实录音探针上经轻量校准后性能提升。",
+      "tags": ["Spatial Audio", "Audio-Language", "Binaural", "Dataset", "cs.SD"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22501"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22501"}
+      ]
+    },
+    {
+      "title": "Comparative Study and Analysis of Language-Queried Audio Source Separation Methods and Metrics",
+      "url": "https://arxiv.org/abs/2612.22063",
+      "date": "2026-12-16 公布（12-14 提交，ICASSP 2027 投稿）",
+      "authors": "Julian Miguel von Aspern, Bruno Defraene, Anastasios Vafeiadis, Tim Fingscheidt",
+      "abstract": "语言查询音源分离（LASS）的评测分散在失真、语义、分布与学习型指标之间，尚不清楚哪些指标最符合人类感知、以及是否随判别式/生成式范式而变。作者对两类范式代表模型做全面评测，在有真值合成数据与无真值真实数据、简单标签与完整描述提示等数据集上基准测试引用型/无引用型指标，并对各域子集进行主观听测，解耦数据域与模型类型影响。结果显示两个小而低复杂度的模型综合排名最佳，推荐所有范式使用同时包含无引用与引用指标的复合指标（与主观结果相关性最高）；录用后将公开逐文件指标与主观投票。",
+      "tags": ["Source Separation", "Evaluation", "Metrics", "LASS", "eess.AS"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22063"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22063"}
+      ]
+    },
+    {
+      "title": "Efficient Layer Selection and Downstream Architecture Comparison for Frozen SSL-Based Cross-Corpus Speech Emotion Recognition",
+      "url": "https://arxiv.org/abs/2612.22057",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Rımaz Alasaaf, Canan Zehranur Gökmen, Esra Aykut, Mahmud Esad Arar",
+      "abstract": "研究冻结自监督编码器在跨语料语音情感识别（SER）中的可迁移性与所需层数：基于四个表演型英语语料（CREMA-D、RAVDESS、SAVEE、TESS）的六类共享情感构建三个跨语料场景，所有选择均在源语料验证集上完成。WavLM、HuBERT 与 wav2vec 2.0 无显著差异；WavLM 第 6 层在 13 层中最优，五随机种子平均目标语料 UAR 57.5%（全层可学习加权和为 58.0%，差异不显著）。去掉上方六层后预测不变，GPU/CPU 延迟分别降低 33%/30%，编码器参数减少 45%。所有 SSL 配置均显著优于 eGeMAPS 基线（高 28.9 UAR 点）。代码已开源。",
+      "tags": ["Speech Emotion Recognition", "SSL", "Cross-corpus", "Efficiency", "cs.SD"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.22057"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.22057"},
+        {"label": "Code", "url": "https://github.com/ser-project/frozen-ssl-cross-corpus-ser"}
+      ]
+    },
+    {
+      "title": "Budgeting Differential Privacy Across Disentangled Speech Components",
+      "url": "https://arxiv.org/abs/2612.21634",
+      "date": "2026-12-16 公布（12-14 提交）",
+      "authors": "Tom Bäckström, Dāvis Šterns",
+      "abstract": "隐私语音处理通常把语音解耦为说话人身份、音素、语调等成分，但只保护单一敏感成分不够，成分之间会相互泄露信息，且现有神经模型无法保证输出（release）中各成分的效用保持。作者提出对所有成分施加共享隐私预算的差分隐私保护，具备无损失、校准保护与非交互三项性质，从而给出最优且可预测的效用。在 VoicePrivacy Challenge 的三个声音转换系统上，完整预算把自适应攻击者的等错误率从 20% 提升到 25%，代价是词错误率增加 1.9 个点。",
+      "tags": ["Differential Privacy", "Speech Privacy", "Voice Conversion", "eess.AS"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.21634"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.21634"}
+      ]
+    },
+    {
+      "title": "How much ground truth does a zero-cost proxy need? A benchmark and specialization study for speech architectures",
+      "url": "https://arxiv.org/abs/2612.19202",
+      "date": "2026-12-16 补录（交叉列表，12-11 提交，ICASSP 2027 投稿）",
+      "authors": "Naeem Shahabi Sani, Ferial Najiantabriz, Shayan Shafaei, Dean F. Hougen",
+      "abstract": "零成本代理（zero-cost proxy）用一次前向/反向传播为未训练网络排序，但自动代理设计研究多在视觉领域。作者推出 SC-ZCP-Bench：含 1,000 个已训练 DS-CNN/TC-ResNet 风格架构、每个评测架构三个种子的关键词检测代理评测基准，并给出首个语音 NAS 资源的重测信度上限（TC-ResNet 家族 ρ=0.953）。研究域内真值需求量：仅在视觉上演化的 GP 代理迁移到 TC-ResNet 家族较弱（ρ=0.46±0.19），用 50 个语音模型专门化后升至 0.70±0.06；但专化仍不及现成排序器（nwot 0.864，FLOPs 点估计 0.879），后者距噪声上限 0.07。协议与成功标准预注册，并在事后训练的 550 个额外架构上复现。代码数据开源。",
+      "tags": ["Neural Architecture Search", "Zero-cost Proxy", "Keyword Spotting", "Benchmark", "cs.SD"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.19202"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.19202"},
+        {"label": "Code", "url": "https://github.com/naeemshb/sc-zcp-bench"}
+      ]
+    },
+    {
+      "title": "One Detector Can Catch Them All: Unified On-device AI Audio Detection",
+      "url": "https://arxiv.org/abs/2612.19189",
+      "date": "2026-12-16 补录（交叉列表，12-10 提交）",
+      "authors": "Stanley Wu, Jean-Philippe Monteuuis, Cong Chen, Jonathan Petit",
+      "abstract": "AI 音频检测器普及受三大限制：现有检测器只针对单一类型（如仅人声），用户需按场景部署多个；对重采样、压缩等常见音频变换脆弱；鲁棒检测器需数 GB 显存，设备厂商不愿为检测预留而把音频送往云端。作者主张理想设计应为单一、鲁棒、端侧模型，同时检测语音、音乐、音效三类 AI 音频。工作汇总了覆盖语音、音乐、音效的 15 个 AI 音频基准，包含 230 多种 AI 音频生成器的样本；初步结果显示统一检测可行（AUROC > 0.91），但低误报率会牺牲检测性能。",
+      "tags": ["AI Audio Detection", "On-device", "Deepfake", "Benchmark", "cs.SD"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.19189"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.19189"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "ElevenLabs 发布 Dubbing v2.5：支持 90+ 语言“演唱式”AI 配音",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMVlWTUZic1lwM3MwaFdIc0hLUWdHVWI3Z2FnYmhfVGNKbl9iNU9TOWdyTm1PSTdsb05CQTYwRDNhM0k5ZTB4YnZ0WFdaYkVqdnozSDhiQ0hGSEFJMWtrZTZsMU8yYmRkdDhKSHAxNmxIbmpyZDFMeUhkdDQ3bnV4NEYyQVI0SjY4RVRjOEhhS2p0Q3JO?oc=5",
+      "summary": "12 月 15 日，ElevenLabs 推出 Dubbing v2.5 配音模型，宣称可在 90 多种语言中处理演唱内容——在保留原说话人/歌手音色、情绪、语调与节奏的同时完成跨语言配音，被媒体称为“能唱 90+ 语言的配音模型”。这延续了 Dubbing v2 的表演信息保留路线（自动翻译、声音克隆、时长同步），进一步把适用场景从对白扩展到音乐与带唱段的内容本地化。"
+    },
+    {
+      "title": "Anthropic 为 Claude Code 桌面端与网页端上线语音对话功能（测试版）",
+      "url": "https://www.jiemian.com/article/15451492.html",
+      "summary": "12 月 16 日，Anthropic 在网页版与桌面版 Claude Code 中推出双向语音对话功能，目前以测试版向 Claude Pro、Max、Ultra 和 Team 套餐用户开放，用户可通过语音直接下达编程指令并听取回复。该更新紧随 OpenAI Skydive 语音操控电脑发布，显示语音正在成为编程助手与桌面 Agent 的新交互入口。"
+    },
+    {
+      "title": "Neurotechnology 扩展 AI SDK：新增文本转语音、实时转写与多语种支持",
+      "url": "https://www.neurotechnology.com/ai-sdk.html",
+      "summary": "12 月 15 日，立陶宛 Neurotechnology 宣布扩展其 AI SDK，在原有语音识别/说话人识别能力上加入文本转语音（TTS）与实时转录模块，并补充英语、立陶宛语、拉脱维亚语和爱沙尼亚语等语言支持，面向开发者提供本地化、可私有部署的语音应用开发套件。"
+    },
+    {
+      "title": "ElevenLabs 推出 5,835 项测试的语音 Agent“错误责任”保险方案",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4ta0Y3MWt0WWhXMXV6UTFYaVFmU1ZaaFp5NklzUEIxWnZJamRHNGFleGtKSkl6SFNVcWdpVTFVNW5BNTlVekZmeHpZUy1WV2RoeVk2WUVrYkQ0YzJrNFFvVWU5Tk43S3cwMzVGazJZLXhxei1IeU10WFpPbU0?oc=5",
+      "summary": "12 月 15 日报道，ElevenLabs 围绕语音 Agent 出错时的责任归属问题，推出基于 5,835 项测试的保险/保障方案：通过大规模测试套件评估语音 Agent 在真实交互中的失败情形，为采用其语音 Agent 的企业提供风险覆盖参考，试图解决企业在客服、外呼等生产场景部署语音 Agent 时的追责顾虑。"
+    },
+    {
+      "title": "印度 BHASHINI 与马哈拉施特拉邦农业项目签约：语音优先的多语言农业咨询",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5oeXlYMUl3M0l2ZG1zVWRGWnFTWTlwd1hEN0NCcVo2Ylp2cUFFeV9ZZkxxVzRIdERuTGZ0LVVnU0c1N2o1NzJwdWZqOURXRFdERm5CMXU1Vm9hbXpSRm1oVG1jQkM5S185aFY0?oc=5",
+      "summary": "12 月 16 日，Digital India 的 BHASHINI 语音语言计划与马哈拉施特拉邦 Nanaji Deshmukh Krishi Sanjivani 项目签署合作备忘录，将为农户提供语音优先、多语言的农业咨询服务，依托印度国家语音/语言模型与本地化语音交互能力，让不熟悉文字键入的农民直接用本地方言获取农技与市场信息。"
+    }
+  ]
+}
