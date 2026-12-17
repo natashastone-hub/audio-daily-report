@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-17</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-17</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月17日 (周四) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">10</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">7</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">5</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 16 日 09:30–12 月 17 日 09:35（北京时间）增量。arXiv API 一级抓取（max_results=50）重试后成功（返回完整 50 条，无标题截断），并交叉核对 eess.AS / cs.SD 最新列表页；与 12-10 至 12-16 各期去重后，收录 12-15 提交（12-16 公布）且未收录的 10 篇音频论文，剔除新生儿肠音、心音、肺音、水下声信道、触觉织物等非语音/音频生成类条目。重点包括歌曲生成基础模型 Cockatiel Singer（AAPO 后训练）、单核 4.6M 多语流式 TTS（代码开源）、全双工 S2S 对话框架 Bridge-Duplex、长语音程序引导推理框架 AudioLoop、音频模型相对音高几何 Pitch-RoPE、会话 ASR 实体记忆 HWM，以及 AASIST4 语音深伪检测大规模研究。HuggingFace Daily Papers 最新音频条目（Fish Audio ATD、Irodori-TTS v5）均已在前期收录，无新增。新闻侧收录 7 条重磅动态：Google 发布 Gemini Live 1 / Gemini Live Duplex 1（全双工，Speech-to-Speech 榜登顶）、OpenAI 发布语音操控 Mac 的 Skydive、Google Lyria 4 音乐模型、阿里实时语音模型、ElevenLabs ElevenCreative MCP、LingX-TTS 2.0、德国电信联合 OpenAI/ElevenLabs 推出 AI Calls。已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，24 小时内无 OpenAI GPT-Live 新版本发布。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.24481" target="_blank">Cockatiel Singer: A Unified Song Foundation Model with Attention-Anchored Post-Training</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Xiangyu Zhang, Xiaohuai Le, Lishi Zuo, Xiong Cai, Xinlei Niu, Daijiao Liu, Xianjun Xia, Chuanzeng Huang, Lina Yao</span></div>
+      <div class="abstract">针对歌曲生成中“表征保真度 vs 自回归可靠性”的矛盾，提出 Cockatiel Singer：保留 25Hz 混合音乐表征与单一预训练指令主干模型，通过后训练解决长时程生成问题。作者发现在音乐任务中 on-policy 自蒸馏会破坏正常续写，原因在于相似音乐内容可能对应差异很大的 token 序列（扰动探测显示音频嵌入相似度高但 code 一致性低）。为此提出 Attention-Anchored Policy Optimization（AAPO），在解码歌曲奖励之外加入对上下文使用的注意力锚定，约束模型如何利用歌词、指令与音乐历史。在 SongEval、SongBench、Audiobox 上均优于监督训练，相同奖励下锚定进一步抬升三项得分并保留更好的文本对齐。</div>
+      <div class="tags"><span class="tag">Song Generation</span><span class="tag">Music</span><span class="tag">Foundation Model</span><span class="tag">RL Post-Training</span><span class="tag">TTS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.24481" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.24481" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.24460" target="_blank">Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Andrija Petrović, Boris Delibašić, Miloš Milićević, Vasilije Todorović</span></div>
+      <div class="abstract">构建仅 4.6M 参数、可在单 CPU 核上流式朗读 8 种语言的 TTS 模型。声音与语言以独立查找表输入，使一种语言录制的音色可零样本读其余 7 种语言；注意力与卷积只看词块与历史，使流式与整句输出差异低至 -59dB（自然度仅降 0.19、WER 无损）；引入匹配音高与频谱包络时间分布的损失缓解低音色机械化。在 123 小时公开数据上平均 WER 2.4%，比 Piper 低 0.9、比 MMS-TTS 低 6.7（去阿拉伯语 4.4），单核 16–69 倍实时、首音计算 13–80ms。5.0M 变体可克隆未见音色，WER 低于 XTTS-v2 与 OmniVoice，代码与模型已开源。</div>
+      <div class="tags"><span class="tag">TTS</span><span class="tag">Streaming</span><span class="tag">Multilingual</span><span class="tag">Lightweight</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.24460" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.24460" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23558" target="_blank">Bridge-Duplex: Bridging Semantic and Generative Streams for Full-Duplex Speech-to-Speech Dialogue</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Deok-Hyeon Cho, Hyung-Seok Oh, Jun-Hak Yun, Seung-Bin Kim, Max Morrison, Seong-Whan Lee</span></div>
+      <div class="abstract">面向全双工语音到语音对话，提出持续语义—生成双流框架 Bridge-Duplex。Bridge attention 在共享因果时间轴上连接语义流与生成流，把持久语义记忆暴露给逐帧生成；训练时用对话下一潜在预测（predicting next semantic state）正则化语义状态演化。相比底层的全双工模型提升多轮对话质量与上下文一致性；选择性 bridge attention 在保留大部分稠密注意力多轮语义性能的同时提升推理效率。</div>
+      <div class="tags"><span class="tag">Full-duplex</span><span class="tag">S2S</span><span class="tag">Spoken Dialogue</span><span class="tag">Speech Generation</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23558" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23558" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23024" target="_blank">AudioLoop: Program-Guided Iterative Reasoning Over Long-Form Speech</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Akhil Pothanapalli, Shuubham Ojha, Harshit Rajgarhia, Asif Shaik, Rachuri Lokesh, Abhishek Mukherji</span></div>
+      <div class="abstract">针对音频语言模型在长语音上即使未超上下文窗口也会退化的问题，提出任务条件、程序引导的 AudioLoop 框架：由根语言模型编写代码对录音分段、调用局部音频/文本子模型，并在持久执行环境中累积证据。在多跳辩论问答、矛盾检测、韵律轨迹估计和开放域语音问答上比较了记忆持久性、分段策略与输入模态；结构化迭代处理在多跳推理上有竞争力，在韵律轨迹与矛盾检测上显著更强。作者同步发布 IQ2-QA（39 道基于 Intelligence Squared 辩论录音的多跳问题）。</div>
+      <div class="tags"><span class="tag">Audio LLM</span><span class="tag">Long-form Speech</span><span class="tag">Reasoning</span><span class="tag">ASR</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23024" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23024" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.25128" target="_blank">Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Haochen Luo, Qi Liu</span></div>
+      <div class="abstract">指出现有音频语言模型能识别单音、比较高音，但相对音高（音程、和弦）能力落后，瓶颈在于音频 token 未体现对数频率音高的平移对称性。提出 Pitch-RoPE：按对数频率旋转注意力的轻量旁路，使音程对移调不变，并用三阶 chroma 双谱区分共享成对音程的大小三和弦；门控自动判断问题需要相对/绝对音高。基于 4 种合成波形约 49k 音高数据训练后，Qwen2.5-Omni-7B 的 PitchBench 相对音高从 36.3% 提升至 51.9%，和声从 23.2% 提升至 53.5%，在真实吉他旋律/和弦上达 82.9%/83.1%，且保持语音与通用音频能力，可迁移至 Audio Flamingo 3 与 Gemma 4。</div>
+      <div class="tags"><span class="tag">Audio LLM</span><span class="tag">Music Understanding</span><span class="tag">Position Embedding</span><span class="tag">Pitch</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.25128" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.25128" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23471" target="_blank">Note to Self: Grounded Entity Memory for Conversational ASR</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Shanil Puri, Woojeong Jin, Yashish M. Siriwardena, Cindy Tseng, Jayadev Billa, Tanmay Laud, Mufan Sang, Shinji Watanabe, Subhabrata Mukherjee</span></div>
+      <div class="abstract">提出开放词表的“假设写入记忆”（HWM）：无需预知词表，从冻结 speech-LLM 识别器自身假设中提取实体并写成共享文本—音频嵌入空间中的软 token，轻量检索头用投影后的音频查询并注入匹配条目引导解码，同一套机制支持批量与分块流式推理。在 TRADE 上相对无上下文基线取得 13.1–14.6% 相对 WER 下降（批量）与 27.0–29.0%（流式，恢复分块损失的 76–84%）；AgentCalls 4.3–6.0%，TEDLIUM 干净数据 12.7%/14.6%。在 Canary-Qwen-2.5B 上八个评测单元均降 WER，已获 AAAI 2027 接收。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Conversational ASR</span><span class="tag">Memory</span><span class="tag">Speech LLM</span><span class="tag">AAAI 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23471" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23471" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23279" target="_blank">AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Kirill Borodin, Maxim Maslov, Vasilii Kudryavtsev, German Berezin, Ksenia Lysikova, Nikita Vasiliev, Ivan Viakhirev, Grach Mkrtchian</span></div>
+      <div class="abstract">提出可泛化的语音深度伪造检测器 AASIST4：W2V-BERT 2.0 前端 + 加深加宽的 AASIST 图后端，基于 42 个语料、40 多种语言、2.6 万小时训练。在 15 个公开测试基准及 5 个新基准（阿拉伯语、俄语、构音障碍语音）上，15 个公开基准汇总 EER 4.05%，比已发布最佳系统（16.3%）低四倍，20 个测试集里 16 个最佳；十项基准 EER <1%。对 80+ 模型的研究显示前端最关键、训练数据而非架构造成差距、增强必需（去掉后汇总 EER 升 59%）、KAN 层无益。同步开源模型/代码/数据及含 76 系统 × 34 数据集的 Speech Anti-Spoofing Arena 榜单。</div>
+      <div class="tags"><span class="tag">Deepfake Detection</span><span class="tag">Anti-Spoofing</span><span class="tag">Benchmark</span><span class="tag">Foundation Model</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23279" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23279" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23586" target="_blank">Observation-Only Spatial Voice Conversion: Joint Source and Propagation Estimation with Graph Neural Networks for SVC</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交，ICASSP 2027 投稿）</span><span>👥 Xiaoyang Liu, Shinnosuke Takamichi</span></div>
+      <div class="abstract">提出基于图神经网络的仅观测空间语音转换（SVC）方法：将多麦克风场景建模为图（声源为节点、传播为边），单次前向即可从多通道观测联合推断干净源表征与传播描述，无需传统级联方案依赖的已知导向矢量。MUSHRA 主观测试中，在 r=0.1 与 0.5 时空间一致性接近隐藏参考（r=0.1 时 84.0 vs 87.5），表明这是 SVC 的可行路径；但在强反射 r=0.9 时降至 26.5，低于两个锚点。</div>
+      <div class="tags"><span class="tag">Voice Conversion</span><span class="tag">Spatial Audio</span><span class="tag">Graph Neural Network</span><span class="tag">ICASSP 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23586" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23586" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.23634" target="_blank">Who Speaks, How They Feel, and What Lies Between: TriAD for Speaker-Emotion Disentanglement</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Shi Quan Marcus Foo, Vi Shean Lim, Pai Chet Ng, Xiaoxiao Miao, Ian McLoughlin</span></div>
+      <div class="abstract">说话人身份与情绪共享声学线索，导致声纹验证受情绪影响、语音情绪识别受说话人影响。提出 TriAD，结合对称跨嵌入对抗与双重跨干扰度量学习，明确任务表征应抑制什么、保留什么；残差嵌入配合重构与独立性正则容纳两类监督属性之外的信息。在七源、说话人分离的 IEMOCAP 评测协议与四个冻结 SSL 骨干上，相比 Joint-MTL 将 EER 降低 2.25–5.04 个百分点、UAR 提升 0.36–6.90 点、联合均衡成功率提升 3.32–6.52 点，并优于各自单任务基线。</div>
+      <div class="tags"><span class="tag">Speaker Verification</span><span class="tag">Speech Emotion Recognition</span><span class="tag">Disentanglement</span><span class="tag">SSL</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.23634" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.23634" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.24571" target="_blank">RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-15 提交）</span><span>👥 Haonan Li, Linxin Guo, Hongyuan Liang, Haojie Ren, Yu Tang, Simeng Tao, Jian Wen, Hao Yang, Xiaoya Yang, Dehai Yu, Huajian Yu, Yihan Zhang, Zhu Zhang</span></div>
+      <div class="abstract">RH-H3 Infinite 在 8 张 RTX 5090（经两个 PCIe 交换机互联、无 NVLink）上驱动 33B MiniMax-H3 扩散 Transformer，实现端到端 1:1 实时、长时程音视频联合生成：两次运行各生成 600.167 秒立体声与 768×1344@24fps 视频，耗时约 596 秒（实时因子 0.993–0.994）。方法包括四步自强制蒸馏、旋转与 NVFP4-RHT16 打包融合、同时调度 PCIe 传输与 CUDA kernel 的稀疏掩码（每 GPU 对请求字节减少 66.81%）等。代码与预量化权重已发布。</div>
+      <div class="tags"><span class="tag">Audio-Visual</span><span class="tag">Diffusion Transformer</span><span class="tag">Real-Time</span><span class="tag">Long-Horizon</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.24571" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.24571" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Google 发布 Gemini Live 1 与 Gemini Live Duplex 1，Duplex 1 登顶语音到语音指数榜首</h4>
+      <p>12 月 16 日，Google 正式推出 Gemini Live 1 与 Gemini Live Duplex 1 两款实时语音模型。Duplex 1 支持全双工“边听、边看、边说”，可同时处理音频与视觉输入并在对话中保持自然节奏；发布即登上 Artificial Analysis Speech-to-Speech 指数第一。Gemini Live 1 则是对两周前音频模型的快速升级，提供 2K+ 音色与地区口音，已接入 Gemini App、Search Live 与开发者 API。 <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPNlhSYlVuZERJTWlOOXJFMjhHTzRGVGJBcDAtQ25nWDFMdVdiVmhhRUtvRnhXT0NtTzBXNFJVZTNubUt0RnFRZ1g3MXhRbkpDYTA5NjVoVnE5d0RDRWxLR1cxbjNPUk1YVlBGZjdmdHJjNEZUVVBJUm5lRlpyZm1UdGxoMkV5SWhYLWl0bF83cWdFaHBId3k1VA?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>OpenAI 发布 Skydive：用语音直接操控 Mac 应用</h4>
+      <p>12 月 16 日，OpenAI 推出面向 macOS 的语音交互新界面 Skydive，用户可通过语音指令直接操作桌面应用、完成多步导航与输入，官方与媒体称其速度最高可达传统方式的 17–26 倍。它被视为 ChatGPT 从“语音聊天”迈向“语音操控电脑”的 Voice UX 新尝试，同期开源社区也出现了 Opensky 0.8.0 等替代实现。 <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxORkFOUllmWTMyOUZYUDhfMVNZZFlyRndvX0FieTlOdmcwUUNwUG9UTGgyd2FTaW9SckJPTWszZWdvTDNCWGZaTTdOYndxbnlvQXZSQ2RDVnZfLW1nOGZLMkcxY3Jpc1dXT2t6Y3hvXzJTZ0d5SFV2VDVSTE1hNGNveWQxTWVRaURwNlJhaGpvU3hoc2tUVTFEb2RsYzJ6bEU?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Google 发布 Lyria 4 音乐生成模型：支持分轨编辑与 5 分钟长曲</h4>
+      <p>12 月 16 日，Google 推出新一代音乐生成模型 Lyria 4，支持最长 5 分钟的歌曲生成，并提供分轨（stem）级别的局部编辑能力——用户可以只重写某一段落或某个声部而不必重新生成整首歌。同期 Google 还发布了面向音乐创作的“Nano Banana”式编辑能力，进一步将生成式音频工具推向专业制作流程。 <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxOSEg0Tm5rY2VUTk9xSHNiSkVkTEQ0a1BQdGUtdW5qWi1vOE9VczJzMVl5UEo2NkhIVXpsTnRvRFF1RlNBaVpBRmxEYmZ1REtSTTNNZ3NKZGYtQVUzR2FmTmZZajh2cEF6Y1NfOVlLZWlabzNNR2VsSjhnUGdsS09jdVZkUXFDdFXSAYcBQVVfeXFMTkhINE5ua2NlVE5PcUhzYkpFZExENGtQUHRlLXVualotbzhPVXMyczFZeVBKNjZISFV6bE50b0RRdUZTQWlaQUZsRGJmdURLUk0zTWdzSmRmLUFVM0dhZk5mWWo4dnBBemNTXzlZS2VpWm8zTUdlbEo4Z1" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>阿里巴巴发布面向持续对话的实时语音模型，并升级世界模型文本控制</h4>
+      <p>12 月 16 日，阿里巴巴发布面向“不停说话”场景设计的实时语音模型（Qwen Audio 3.1 Live 系列），主打长时连续对话与低延迟实时交互；同时为其世界模型新增实时文本控制能力。该发布与 Google Gemini Live Duplex 1 同日，显示大厂在全双工实时语音入口上的竞争明显升温。 <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdmNiX2VyeVhFYzhKUmtMQTl6WUhRQzBnT1ltek15TkJwRnVDN1dETzBoYV94clQ5Nnc2MlRyS1N5M1NzWkNHR3FFTzhJcHA1eUFWU21ia0pWTG9QZVlVcTFkTmN5a2Y3VXE5aUtpSy1BVzQ1Qkx4b0F0RkZXN2JJc1psTms3TnJFek1oRHlOVWUxcFh5ZkFTNFdBdFY0cU5QTWMwcHV3akZSNFBRWFpjSlNDemRZd0duN0hJYjBJaWlZcUNiLU1RaEZlWXEyZElUMEE?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>ElevenLabs 推出 ElevenCreative MCP，为 ChatGPT 接入语音、音乐与音效</h4>
+      <p>12 月 17 日，ElevenLabs 发布 ElevenCreative MCP 服务，让 ChatGPT 可直接调用其配音、音乐生成、音效与声音克隆能力，用户在 ChatGPT 内即可完成多模态音频创作。这是 ElevenLabs 继 Dubbing v2.5 后一周内的又一产品动作，意在通过 MCP 生态嵌入主流 AI 助手工作流。 <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOZjFfNmZmVVhHVXJHY2pSVVI2TWdrWjlGdE1hNkpDS3dVaEstY3kxVFZjX2VRbmZkY2NUMnlFVmppTFBNUUUyVm9HUnlZTjlxSmVRYlJEVHZTdUpTTm1qNzA5UkI0YlFuWTZfRUxyYmptWXlUSS1lRjZydzBFSUVvOEF2Z3ktMzlyOUE?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>清华系聆芯智语发布 LingX-TTS 2.0：零样本音色克隆，普通话 Voice Arena 全球第四</h4>
+      <p>12 月 16 日，清华系公司聆芯智语发布高表现力语音合成模型 LingX-TTS 2.0，支持零样本音色克隆与 23 种副语言（情感、语气等）控制。官方称其在 Controlled Voice Arena 普通话与音色克隆赛道以 1264 Elo 位列全球第四、参评厂商第三，在 NVV-SuperBench 副语言生成榜以 93.92% 准确率排名第二，定价约 $19 / 100 万字符。 <a href="https://baike.baidu.com/item/LingX-TTS%202.0/70130676" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>德国电信联合 OpenAI 与 ElevenLabs 推出 AI Calls：通话实时翻译与摘要</h4>
+      <p>12 月 16 日，德国电信（Deutsche Telekom）发布 Magenta AI Assistant / AI Calls 服务，联合 OpenAI 与 ElevenLabs 为实时通话提供跨语言语音翻译、通话摘要与实时问答。这是电信运营商把语音 AI 直接嵌入原生通话链路的最新案例，也显示 ElevenLabs 语音技术正加速进入运营商级产品。 <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQSmRzNVpmRklRMERpZ0RFQmU0OGJqVkUtRlNSRk5NU1BqX0lpd2lPQU5neVlhd3JGTVZJcFdsV3UwSDIxbzVadUoyUlc1Q21abVRURk9idzRtMVpKZ2J5QlRpWDZ3WmEya1RRc1RFWUQzTHl5aUxiSXNfeV80N3B6bFdBSldXM2Q4MXhCelJUdTl4QQ?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-17') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>

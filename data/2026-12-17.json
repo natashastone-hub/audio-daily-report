@@ -1,0 +1,285 @@
+{
+ "note": "本期覆盖 12 月 16 日 09:30–12 月 17 日 09:35（北京时间）增量。arXiv API 一级抓取（max_results=50）重试后成功（返回完整 50 条，无标题截断），并交叉核对 eess.AS / cs.SD 最新列表页；与 12-10 至 12-16 各期去重后，收录 12-15 提交（12-16 公布）且未收录的 10 篇音频论文，剔除新生儿肠音、心音、肺音、水下声信道、触觉织物等非语音/音频生成类条目。重点包括歌曲生成基础模型 Cockatiel Singer（AAPO 后训练）、单核 4.6M 多语流式 TTS（代码开源）、全双工 S2S 对话框架 Bridge-Duplex、长语音程序引导推理框架 AudioLoop、音频模型相对音高几何 Pitch-RoPE、会话 ASR 实体记忆 HWM，以及 AASIST4 语音深伪检测大规模研究。HuggingFace Daily Papers 最新音频条目（Fish Audio ATD、Irodori-TTS v5）均已在前期收录，无新增。新闻侧收录 7 条重磅动态：Google 发布 Gemini Live 1 / Gemini Live Duplex 1（全双工，Speech-to-Speech 榜登顶）、OpenAI 发布语音操控 Mac 的 Skydive、Google Lyria 4 音乐模型、阿里实时语音模型、ElevenLabs ElevenCreative MCP、LingX-TTS 2.0、德国电信联合 OpenAI/ElevenLabs 推出 AI Calls。已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，24 小时内无 OpenAI GPT-Live 新版本发布。",
+ "papers": [
+  {
+   "title": "Cockatiel Singer: A Unified Song Foundation Model with Attention-Anchored Post-Training",
+   "url": "https://arxiv.org/abs/2612.24481",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Xiangyu Zhang, Xiaohuai Le, Lishi Zuo, Xiong Cai, Xinlei Niu, Daijiao Liu, Xianjun Xia, Chuanzeng Huang, Lina Yao",
+   "abstract": "针对歌曲生成中“表征保真度 vs 自回归可靠性”的矛盾，提出 Cockatiel Singer：保留 25Hz 混合音乐表征与单一预训练指令主干模型，通过后训练解决长时程生成问题。作者发现在音乐任务中 on-policy 自蒸馏会破坏正常续写，原因在于相似音乐内容可能对应差异很大的 token 序列（扰动探测显示音频嵌入相似度高但 code 一致性低）。为此提出 Attention-Anchored Policy Optimization（AAPO），在解码歌曲奖励之外加入对上下文使用的注意力锚定，约束模型如何利用歌词、指令与音乐历史。在 SongEval、SongBench、Audiobox 上均优于监督训练，相同奖励下锚定进一步抬升三项得分并保留更好的文本对齐。",
+   "tags": [
+    "Song Generation",
+    "Music",
+    "Foundation Model",
+    "RL Post-Training",
+    "TTS"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.24481"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.24481"
+    }
+   ]
+  },
+  {
+   "title": "Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters",
+   "url": "https://arxiv.org/abs/2612.24460",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Andrija Petrović, Boris Delibašić, Miloš Milićević, Vasilije Todorović",
+   "abstract": "构建仅 4.6M 参数、可在单 CPU 核上流式朗读 8 种语言的 TTS 模型。声音与语言以独立查找表输入，使一种语言录制的音色可零样本读其余 7 种语言；注意力与卷积只看词块与历史，使流式与整句输出差异低至 -59dB（自然度仅降 0.19、WER 无损）；引入匹配音高与频谱包络时间分布的损失缓解低音色机械化。在 123 小时公开数据上平均 WER 2.4%，比 Piper 低 0.9、比 MMS-TTS 低 6.7（去阿拉伯语 4.4），单核 16–69 倍实时、首音计算 13–80ms。5.0M 变体可克隆未见音色，WER 低于 XTTS-v2 与 OmniVoice，代码与模型已开源。",
+   "tags": [
+    "TTS",
+    "Streaming",
+    "Multilingual",
+    "Lightweight",
+    "Open Source"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.24460"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.24460"
+    }
+   ]
+  },
+  {
+   "title": "Bridge-Duplex: Bridging Semantic and Generative Streams for Full-Duplex Speech-to-Speech Dialogue",
+   "url": "https://arxiv.org/abs/2612.23558",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Deok-Hyeon Cho, Hyung-Seok Oh, Jun-Hak Yun, Seung-Bin Kim, Max Morrison, Seong-Whan Lee",
+   "abstract": "面向全双工语音到语音对话，提出持续语义—生成双流框架 Bridge-Duplex。Bridge attention 在共享因果时间轴上连接语义流与生成流，把持久语义记忆暴露给逐帧生成；训练时用对话下一潜在预测（predicting next semantic state）正则化语义状态演化。相比底层的全双工模型提升多轮对话质量与上下文一致性；选择性 bridge attention 在保留大部分稠密注意力多轮语义性能的同时提升推理效率。",
+   "tags": [
+    "Full-duplex",
+    "S2S",
+    "Spoken Dialogue",
+    "Speech Generation"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23558"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23558"
+    }
+   ]
+  },
+  {
+   "title": "AudioLoop: Program-Guided Iterative Reasoning Over Long-Form Speech",
+   "url": "https://arxiv.org/abs/2612.23024",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Akhil Pothanapalli, Shuubham Ojha, Harshit Rajgarhia, Asif Shaik, Rachuri Lokesh, Abhishek Mukherji",
+   "abstract": "针对音频语言模型在长语音上即使未超上下文窗口也会退化的问题，提出任务条件、程序引导的 AudioLoop 框架：由根语言模型编写代码对录音分段、调用局部音频/文本子模型，并在持久执行环境中累积证据。在多跳辩论问答、矛盾检测、韵律轨迹估计和开放域语音问答上比较了记忆持久性、分段策略与输入模态；结构化迭代处理在多跳推理上有竞争力，在韵律轨迹与矛盾检测上显著更强。作者同步发布 IQ2-QA（39 道基于 Intelligence Squared 辩论录音的多跳问题）。",
+   "tags": [
+    "Audio LLM",
+    "Long-form Speech",
+    "Reasoning",
+    "ASR"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23024"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23024"
+    }
+   ]
+  },
+  {
+   "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
+   "url": "https://arxiv.org/abs/2612.25128",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Haochen Luo, Qi Liu",
+   "abstract": "指出现有音频语言模型能识别单音、比较高音，但相对音高（音程、和弦）能力落后，瓶颈在于音频 token 未体现对数频率音高的平移对称性。提出 Pitch-RoPE：按对数频率旋转注意力的轻量旁路，使音程对移调不变，并用三阶 chroma 双谱区分共享成对音程的大小三和弦；门控自动判断问题需要相对/绝对音高。基于 4 种合成波形约 49k 音高数据训练后，Qwen2.5-Omni-7B 的 PitchBench 相对音高从 36.3% 提升至 51.9%，和声从 23.2% 提升至 53.5%，在真实吉他旋律/和弦上达 82.9%/83.1%，且保持语音与通用音频能力，可迁移至 Audio Flamingo 3 与 Gemma 4。",
+   "tags": [
+    "Audio LLM",
+    "Music Understanding",
+    "Position Embedding",
+    "Pitch"
+   ],
+   "highlight": true,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.25128"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.25128"
+    }
+   ]
+  },
+  {
+   "title": "Note to Self: Grounded Entity Memory for Conversational ASR",
+   "url": "https://arxiv.org/abs/2612.23471",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Shanil Puri, Woojeong Jin, Yashish M. Siriwardena, Cindy Tseng, Jayadev Billa, Tanmay Laud, Mufan Sang, Shinji Watanabe, Subhabrata Mukherjee",
+   "abstract": "提出开放词表的“假设写入记忆”（HWM）：无需预知词表，从冻结 speech-LLM 识别器自身假设中提取实体并写成共享文本—音频嵌入空间中的软 token，轻量检索头用投影后的音频查询并注入匹配条目引导解码，同一套机制支持批量与分块流式推理。在 TRADE 上相对无上下文基线取得 13.1–14.6% 相对 WER 下降（批量）与 27.0–29.0%（流式，恢复分块损失的 76–84%）；AgentCalls 4.3–6.0%，TEDLIUM 干净数据 12.7%/14.6%。在 Canary-Qwen-2.5B 上八个评测单元均降 WER，已获 AAAI 2027 接收。",
+   "tags": [
+    "ASR",
+    "Conversational ASR",
+    "Memory",
+    "Speech LLM",
+    "AAAI 2027"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23471"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23471"
+    }
+   ]
+  },
+  {
+   "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+   "url": "https://arxiv.org/abs/2612.23279",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Kirill Borodin, Maxim Maslov, Vasilii Kudryavtsev, German Berezin, Ksenia Lysikova, Nikita Vasiliev, Ivan Viakhirev, Grach Mkrtchian",
+   "abstract": "提出可泛化的语音深度伪造检测器 AASIST4：W2V-BERT 2.0 前端 + 加深加宽的 AASIST 图后端，基于 42 个语料、40 多种语言、2.6 万小时训练。在 15 个公开测试基准及 5 个新基准（阿拉伯语、俄语、构音障碍语音）上，15 个公开基准汇总 EER 4.05%，比已发布最佳系统（16.3%）低四倍，20 个测试集里 16 个最佳；十项基准 EER <1%。对 80+ 模型的研究显示前端最关键、训练数据而非架构造成差距、增强必需（去掉后汇总 EER 升 59%）、KAN 层无益。同步开源模型/代码/数据及含 76 系统 × 34 数据集的 Speech Anti-Spoofing Arena 榜单。",
+   "tags": [
+    "Deepfake Detection",
+    "Anti-Spoofing",
+    "Benchmark",
+    "Foundation Model"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23279"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23279"
+    }
+   ]
+  },
+  {
+   "title": "Observation-Only Spatial Voice Conversion: Joint Source and Propagation Estimation with Graph Neural Networks for SVC",
+   "url": "https://arxiv.org/abs/2612.23586",
+   "date": "2026-12-17 公布（12-15 提交，ICASSP 2027 投稿）",
+   "authors": "Xiaoyang Liu, Shinnosuke Takamichi",
+   "abstract": "提出基于图神经网络的仅观测空间语音转换（SVC）方法：将多麦克风场景建模为图（声源为节点、传播为边），单次前向即可从多通道观测联合推断干净源表征与传播描述，无需传统级联方案依赖的已知导向矢量。MUSHRA 主观测试中，在 r=0.1 与 0.5 时空间一致性接近隐藏参考（r=0.1 时 84.0 vs 87.5），表明这是 SVC 的可行路径；但在强反射 r=0.9 时降至 26.5，低于两个锚点。",
+   "tags": [
+    "Voice Conversion",
+    "Spatial Audio",
+    "Graph Neural Network",
+    "ICASSP 2027"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23586"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23586"
+    }
+   ]
+  },
+  {
+   "title": "Who Speaks, How They Feel, and What Lies Between: TriAD for Speaker-Emotion Disentanglement",
+   "url": "https://arxiv.org/abs/2612.23634",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Shi Quan Marcus Foo, Vi Shean Lim, Pai Chet Ng, Xiaoxiao Miao, Ian McLoughlin",
+   "abstract": "说话人身份与情绪共享声学线索，导致声纹验证受情绪影响、语音情绪识别受说话人影响。提出 TriAD，结合对称跨嵌入对抗与双重跨干扰度量学习，明确任务表征应抑制什么、保留什么；残差嵌入配合重构与独立性正则容纳两类监督属性之外的信息。在七源、说话人分离的 IEMOCAP 评测协议与四个冻结 SSL 骨干上，相比 Joint-MTL 将 EER 降低 2.25–5.04 个百分点、UAR 提升 0.36–6.90 点、联合均衡成功率提升 3.32–6.52 点，并优于各自单任务基线。",
+   "tags": [
+    "Speaker Verification",
+    "Speech Emotion Recognition",
+    "Disentanglement",
+    "SSL"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.23634"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.23634"
+    }
+   ]
+  },
+  {
+   "title": "RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer",
+   "url": "https://arxiv.org/abs/2612.24571",
+   "date": "2026-12-17 公布（12-15 提交）",
+   "authors": "Haonan Li, Linxin Guo, Hongyuan Liang, Haojie Ren, Yu Tang, Simeng Tao, Jian Wen, Hao Yang, Xiaoya Yang, Dehai Yu, Huajian Yu, Yihan Zhang, Zhu Zhang",
+   "abstract": "RH-H3 Infinite 在 8 张 RTX 5090（经两个 PCIe 交换机互联、无 NVLink）上驱动 33B MiniMax-H3 扩散 Transformer，实现端到端 1:1 实时、长时程音视频联合生成：两次运行各生成 600.167 秒立体声与 768×1344@24fps 视频，耗时约 596 秒（实时因子 0.993–0.994）。方法包括四步自强制蒸馏、旋转与 NVFP4-RHT16 打包融合、同时调度 PCIe 传输与 CUDA kernel 的稀疏掩码（每 GPU 对请求字节减少 66.81%）等。代码与预量化权重已发布。",
+   "tags": [
+    "Audio-Visual",
+    "Diffusion Transformer",
+    "Real-Time",
+    "Long-Horizon"
+   ],
+   "highlight": false,
+   "links": [
+    {
+     "label": "arXiv",
+     "url": "https://arxiv.org/abs/2612.24571"
+    },
+    {
+     "label": "PDF",
+     "url": "https://arxiv.org/pdf/2612.24571"
+    }
+   ]
+  }
+ ],
+ "news": [
+  {
+   "title": "Google 发布 Gemini Live 1 与 Gemini Live Duplex 1，Duplex 1 登顶语音到语音指数榜首",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNlhSYlVuZERJTWlOOXJFMjhHTzRGVGJBcDAtQ25nWDFMdVdiVmhhRUtvRnhXT0NtTzBXNFJVZTNubUt0RnFRZ1g3MXhRbkpDYTA5NjVoVnE5d0RDRWxLR1cxbjNPUk1YVlBGZjdmdHJjNEZUVVBJUm5lRlpyZm1UdGxoMkV5SWhYLWl0bF83cWdFaHBId3k1VA?oc=5",
+   "summary": "12 月 16 日，Google 正式推出 Gemini Live 1 与 Gemini Live Duplex 1 两款实时语音模型。Duplex 1 支持全双工“边听、边看、边说”，可同时处理音频与视觉输入并在对话中保持自然节奏；发布即登上 Artificial Analysis Speech-to-Speech 指数第一。Gemini Live 1 则是对两周前音频模型的快速升级，提供 2K+ 音色与地区口音，已接入 Gemini App、Search Live 与开发者 API。"
+  },
+  {
+   "title": "OpenAI 发布 Skydive：用语音直接操控 Mac 应用",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORkFOUllmWTMyOUZYUDhfMVNZZFlyRndvX0FieTlOdmcwUUNwUG9UTGgyd2FTaW9SckJPTWszZWdvTDNCWGZaTTdOYndxbnlvQXZSQ2RDVnZfLW1nOGZLMkcxY3Jpc1dXT2t6Y3hvXzJTZ0d5SFV2VDVSTE1hNGNveWQxTWVRaURwNlJhaGpvU3hoc2tUVTFEb2RsYzJ6bEU?oc=5",
+   "summary": "12 月 16 日，OpenAI 推出面向 macOS 的语音交互新界面 Skydive，用户可通过语音指令直接操作桌面应用、完成多步导航与输入，官方与媒体称其速度最高可达传统方式的 17–26 倍。它被视为 ChatGPT 从“语音聊天”迈向“语音操控电脑”的 Voice UX 新尝试，同期开源社区也出现了 Opensky 0.8.0 等替代实现。"
+  },
+  {
+   "title": "Google 发布 Lyria 4 音乐生成模型：支持分轨编辑与 5 分钟长曲",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSEg0Tm5rY2VUTk9xSHNiSkVkTEQ0a1BQdGUtdW5qWi1vOE9VczJzMVl5UEo2NkhIVXpsTnRvRFF1RlNBaVpBRmxEYmZ1REtSTTNNZ3NKZGYtQVUzR2FmTmZZajh2cEF6Y1NfOVlLZWlabzNNR2VsSjhnUGdsS09jdVZkUXFDdFXSAYcBQVVfeXFMTkhINE5ua2NlVE5PcUhzYkpFZExENGtQUHRlLXVualotbzhPVXMyczFZeVBKNjZISFV6bE50b0RRdUZTQWlaQUZsRGJmdURLUk0zTWdzSmRmLUFVM0dhZk5mWWo4dnBBemNTXzlZS2VpWm8zTUdlbEo4Z1",
+   "summary": "12 月 16 日，Google 推出新一代音乐生成模型 Lyria 4，支持最长 5 分钟的歌曲生成，并提供分轨（stem）级别的局部编辑能力——用户可以只重写某一段落或某个声部而不必重新生成整首歌。同期 Google 还发布了面向音乐创作的“Nano Banana”式编辑能力，进一步将生成式音频工具推向专业制作流程。"
+  },
+  {
+   "title": "阿里巴巴发布面向持续对话的实时语音模型，并升级世界模型文本控制",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdmNiX2VyeVhFYzhKUmtMQTl6WUhRQzBnT1ltek15TkJwRnVDN1dETzBoYV94clQ5Nnc2MlRyS1N5M1NzWkNHR3FFTzhJcHA1eUFWU21ia0pWTG9QZVlVcTFkTmN5a2Y3VXE5aUtpSy1BVzQ1Qkx4b0F0RkZXN2JJc1psTms3TnJFek1oRHlOVWUxcFh5ZkFTNFdBdFY0cU5QTWMwcHV3akZSNFBRWFpjSlNDemRZd0duN0hJYjBJaWlZcUNiLU1RaEZlWXEyZElUMEE?oc=5",
+   "summary": "12 月 16 日，阿里巴巴发布面向“不停说话”场景设计的实时语音模型（Qwen Audio 3.1 Live 系列），主打长时连续对话与低延迟实时交互；同时为其世界模型新增实时文本控制能力。该发布与 Google Gemini Live Duplex 1 同日，显示大厂在全双工实时语音入口上的竞争明显升温。"
+  },
+  {
+   "title": "ElevenLabs 推出 ElevenCreative MCP，为 ChatGPT 接入语音、音乐与音效",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZjFfNmZmVVhHVXJHY2pSVVI2TWdrWjlGdE1hNkpDS3dVaEstY3kxVFZjX2VRbmZkY2NUMnlFVmppTFBNUUUyVm9HUnlZTjlxSmVRYlJEVHZTdUpTTm1qNzA5UkI0YlFuWTZfRUxyYmptWXlUSS1lRjZydzBFSUVvOEF2Z3ktMzlyOUE?oc=5",
+   "summary": "12 月 17 日，ElevenLabs 发布 ElevenCreative MCP 服务，让 ChatGPT 可直接调用其配音、音乐生成、音效与声音克隆能力，用户在 ChatGPT 内即可完成多模态音频创作。这是 ElevenLabs 继 Dubbing v2.5 后一周内的又一产品动作，意在通过 MCP 生态嵌入主流 AI 助手工作流。"
+  },
+  {
+   "title": "清华系聆芯智语发布 LingX-TTS 2.0：零样本音色克隆，普通话 Voice Arena 全球第四",
+   "url": "https://baike.baidu.com/item/LingX-TTS%202.0/70130676",
+   "summary": "12 月 16 日，清华系公司聆芯智语发布高表现力语音合成模型 LingX-TTS 2.0，支持零样本音色克隆与 23 种副语言（情感、语气等）控制。官方称其在 Controlled Voice Arena 普通话与音色克隆赛道以 1264 Elo 位列全球第四、参评厂商第三，在 NVV-SuperBench 副语言生成榜以 93.92% 准确率排名第二，定价约 $19 / 100 万字符。"
+  },
+  {
+   "title": "德国电信联合 OpenAI 与 ElevenLabs 推出 AI Calls：通话实时翻译与摘要",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSmRzNVpmRklRMERpZ0RFQmU0OGJqVkUtRlNSRk5NU1BqX0lpd2lPQU5neVlhd3JGTVZJcFdsV3UwSDIxbzVadUoyUlc1Q21abVRURk9idzRtMVpKZ2J5QlRpWDZ3WmEya1RRc1RFWUQzTHl5aUxiSXNfeV80N3B6bFdBSldXM2Q4MXhCelJUdTl4QQ?oc=5",
+   "summary": "12 月 16 日，德国电信（Deutsche Telekom）发布 Magenta AI Assistant / AI Calls 服务，联合 OpenAI 与 ElevenLabs 为实时通话提供跨语言语音翻译、通话摘要与实时问答。这是电信运营商把语音 AI 直接嵌入原生通话链路的最新案例，也显示 ElevenLabs 语音技术正加速进入运营商级产品。"
+  }
+ ]
+}
