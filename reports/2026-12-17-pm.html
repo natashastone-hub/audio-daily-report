@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-17-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-17-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月17日 (周四) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">10</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">4</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 17 日 09:35–14:00（北京时间）的增量。arXiv 一级抓取（max_results=50）首次走 http 失败、改用 https 重试成功，返回完整 50 条且标题无截断；与晨报及此前各期去重后，新增为 12-16 提交的 10 篇音频/语音论文（剔除呼吸音、鸟鸣、车辆传递函数等非语音方向）。重点包括 12 轨音乐源分离模型 DeFormer、语音语言模型测试时自蒸馏框架 SOFT、音频语言模型增益方向探针 AcousticCompass、合成音引导推理链的跨模态机制研究，以及 N-Best ASR 蒸馏中的选择-识别悖论、热词过滤双通道分析、德语深伪检测基准研究、音驱动数字人语料 SyDH、886k 录音的声学性别/年龄感知研究和抗遮挡主动说话人检测。HuggingFace Daily Papers 12-17 无音频条目。新闻侧 6 小时内无新的语音模型发布，Gemini Live 1 / Duplex 1 等已在晨报收录，未重复。已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，均无 6 小时内新增。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.27220" target="_blank">DeFormer: Latent-Based Music Source Separation Beyond Four Stems</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Or Tal, Yossi Adi</span></div>
+      <div class="abstract">多数音乐源分离系统沿用鼓、贝斯、人声、残余四轨约定，把其他乐器都塞进 other 轨。本文提出 DeFormer，把混合音分离为 12 个乐器组轨道，细分带来稀疏性、频谱（音色）纠缠等更细粒度挑战。方法上扩展分离过程中的跨源交互结构，并配套适配稀疏、偏斜监督的训练配方。在留出集上，12 个目标平均 cSDR 达 6.59 dB，比重新训练的四个同目标数基线中最好的高 1.06 dB；邀请有专业音乐制作背景的领域专家开展主观听测，在整体音质与相邻源串音两项上同样明显领先。</div>
+      <div class="tags"><span class="tag">Music</span><span class="tag">Source Separation</span><span class="tag">Latent</span><span class="tag">Audio</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.27220" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.27220" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.25816" target="_blank">Internalizing the Unspoken: Test-Time Self-Distillation for Implicit Response Control in Speech Language Models</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Yuxiang Wang, Kunyu Feng, Haoning Xu, Shengbo Cai, Yingda Shen, Liqiang Zhang, Zhizheng Wu</span></div>
+      <div class="abstract">长对话中正确回复常依赖用户未重申的状态（情绪漂移、语气变紧或几十轮前的偏好），语音语言模型每轮重读全部历史仍会随历史变长而丢失线索，尤其声学线索。作者提出 SOFT（测试时快权重自蒸馏）：每轮由冻结模型读完整历史当教师，短窗口学生用 0.08M–0.13M 快权重无标签对齐教师，并把回复写回对话，使后续教师读到更好的历史，从而在同一骨干上超过全上下文解码。在两个骨干上，SOFT 对情绪、韵律与长程偏好的控制均优于短/全上下文解码（LLM 评委与人工评估），在模拟用户会对回复作出反应的设定下仍保持领先；逐字回忆是例外，但把状态拼回全历史解码可将精确回忆命中从 0.41 提至 0.60。代码已开源。</div>
+      <div class="tags"><span class="tag">Speech LLM</span><span class="tag">Test-Time Adaptation</span><span class="tag">Dialogue</span><span class="tag">Prosody</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.25816" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.25816" target="_blank">🔗 PDF</a> <a href="https://github.com/JensenYX/SOFT" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.25904" target="_blank">How Synthetic Sounds Steer Chain-of-Thought in Large Audio-Language Models</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Xiutian Zhao, Fengtong Du, Ismail Rasim Ulgen, Aurosweta Mahapatra, Philipp Koehn, Berrak Sisman</span></div>
+      <div class="abstract">通常认为无关音频会干扰大音频语言模型的文本推理，本文反向证明非语音音频可以引导甚至提升推理：在 10 个开源权重 LALM 上，前置 1 秒静音往往抑制思维链（CoT），而精心挑选的 1 秒合成音在多数设置下无需文本推理指令即可恢复或增强 CoT，且常提升准确率。效应主要通过回复首 token 起作用；隐状态分析显示其沿“文本 CoT 指令”所诱导的方向推移后层表征，沿该方向干预即可复现或消除大部分效应。仅以该方向前向打分，无梯度的进化策略在每个搜索设定中都能稳定找到能触发 CoT 的声音（多数情况下与人工挑选相当）。这把无关音频从单纯失败模式重新定义为可解释的推理操控通道。</div>
+      <div class="tags"><span class="tag">Audio LLM</span><span class="tag">Chain-of-Thought</span><span class="tag">Interpretability</span><span class="tag">Synthetic Audio</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.25904" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.25904" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26262" target="_blank">AcousticCompass: Matched Representations Reveal Gain Direction in Audio Language Models</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Jiaming Li, Zilu Zong, Xin Deng</span></div>
+      <div class="abstract">增益方向本质上是相对源录音定义的，而声学探针通常只看单一隐状态。作者提出 AcousticCompass，用配对录音的独立状态差或顺序敏感配对表征来比较。在两个冻结音频语言模型、两个语音语料上，配对探针准确率 82.79–97.71%，单状态探针仅 53.36–64.05%；顺序敏感分量经尺度校正后的类内方差比仅 0.80–1.07%。尽管探针准确率很高，模型自身的 A/B 响度判断仍接近随机。</div>
+      <div class="tags"><span class="tag">Audio LLM</span><span class="tag">Probing</span><span class="tag">Representation</span><span class="tag">Loudness</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26262" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26262" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26096" target="_blank">Better Selection, Worse Recognition? Joint Relative and Absolute Supervision for N-Best ASR Distillation</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Yuanzhong Zheng, An Zhu, Mingjie Chen, Youhai Jiang</span></div>
+      <div class="abstract">一个 transducer 能从 N-best 列表里选出正确转写，却在自由解码时丢掉大部分内容。作者在 1,299 条诊断语音上发现，listwise KL 蒸馏提升了列表选择，却把自由解码字错率从 6.16% 推到 8.60%；两个不同随机种子的 KL 模型在 25 个共同失败样本上各自给出不同短输出，且都更偏好对方的输出而非目标。加入目标似然损失后偏好反转：两轮五次评测中，KL 基线共 1,995 次严重删除，单独目标损失 23 次，联合 16 次；剔除严重样本后，保留 KL 在每次评测、每个数据集上都降错。建议在每个领域逐句检查列表覆盖率。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Distillation</span><span class="tag">Knowledge Distillation</span><span class="tag">N-best</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26096" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26096" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26099" target="_blank">One Gate, Two Channels: Separating Prefix Support from Word Rewards in Acoustic Hotword Filtering</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Yuanzhong Zheng, An Zhu, Mingjie Chen, Youhai Jiang</span></div>
+      <div class="abstract">图式束搜索中，声学热词过滤器同时控制前缀支持度与完整词奖励。作者在保持每条完整路径最终分数不变的前提下改变支持度：在 17,786 条 GigaSpeech 请求上（无任何奖励资格），仅支持度就改变了 35.4% 的转写，每千词增加 4.68 个错误。当面偏置从 s1 升到 s2，新恢复峰值预测出现在声学亏空带 (-s2, -s1)，同模型 CTC 分数配线性逐 token 奖励时端点无需校准；普通话上峰值位置偏移与预测一致，六种设定下该带新恢复率比相邻桶高至少 24 个百分点。只给奖励资格并不能保证恢复；LibriSpeech 上固定奖励、扩展支持后命中从 172 增至 375（516 个新合格目标）。建议分别测试奖励资格与搜索支持度。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Hotword</span><span class="tag">Decoding</span><span class="tag">Beam Search</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26099" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26099" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.25574" target="_blank">Deepfake Speech Detection in German: The Effects of Bona Fide Speech Sources and Synthesis Methods</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Adéla Skryjová, Lam Pham, David Fischinger, Martin Boyer</span></div>
+      <div class="abstract">德语深伪语音检测基准在真实语音来源与伪造生成方法上各不相同，本文系统考察这些差异对检测器性能的影响。作者用 WavLM-Large 加注意力统计池化、交叉熵损失与中心对比损失，在 ML-DF 与 CVoiceFake 德语子集上分别及联合训练检测器，并在 SCDF、HQ-MPSD、XMAD-Bench、TUDA-De 和 RVG1 等多样数据集上评测。实验得到两个关键结论：训练集应覆盖多样生成器与真实语音来源；推理阈值应在多个数据集上充分分析 EER 后再选。</div>
+      <div class="tags"><span class="tag">Deepfake Detection</span><span class="tag">Anti-Spoofing</span><span class="tag">German</span><span class="tag">Benchmark</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.25574" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.25574" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26353" target="_blank">SyDH: An Audiovisual Speech Corpus of Audio-Driven Digital Humans</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Dinh Nam Pham, Alexander Wißmann, Jasmin Riegel, Tobias Reichenbach, Dorothea Kolossa</span></div>
+      <div class="abstract">虚拟人日益普及，但其对音视频语音感知的影响仍缺乏研究。作者发布 SyDH：面向音驱动数字人的大规模语料，管线遵循行业标准工作流——Character Creator 建 3D 角色、NVIDIA Audio2Face 驱动面部动画、Unity 实时渲染。语料含 12 个数字人的 27,200 段视频（22.6+ 小时），子集变化光照、表现力、面部对称性与时序平滑度。质量指标证实高保真，自动音视频语音识别实验显示噪声下的音视频增益。完整 Unity 工程与语料以非商业许可开放。</div>
+      <div class="tags"><span class="tag">Dataset</span><span class="tag">Audiovisual Speech</span><span class="tag">Digital Human</span><span class="tag">ASR</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26353" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26353" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26855" target="_blank">Perceived vs. self-reported gender and age from voice: a study on 886k consumer app recordings</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Mikalai Karaliou</span></div>
+      <div class="abstract">某语音训练消费级 App 想告诉用户“你的声音听起来如何”，但规模化时只有自报性别/年龄（描述人而非声音）。作者在 17 万用户、88.6 万条录音上研究二者差距：300 条盲听金标准由三名听者标注（性别 Fleiss κ=0.929，年龄 Krippendorff α=0.723）；WavLM-Base+ 端到端模型以自报标签训练并设显式模糊区，对自报的性别 ROC-AUC 0.992。在 226 条明确金标准上模型与听者一致率 0.973、与自报 0.912（McNemar p=0.001，差异主要来自富集配额，按人群加权后为 0.984/0.974）。年龄四桶精确 0.590、±1 桶 0.955（对自报）。生产环境影子后上线，3 周内回答 59,724 条录音的 98.7%，中位延迟 3.6 秒。数据、代码与模型未开源。</div>
+      <div class="tags"><span class="tag">Speech Analysis</span><span class="tag">Voice</span><span class="tag">Production</span><span class="tag">WavLM</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26855" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26855" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.26002" target="_blank">Structured Cross-Modal Bottleneck for Robust Active Speaker Detection</a></h4>
+      <div class="meta"><span>📅 2026-12-17 公布（12-16 提交）</span><span>👥 Jisoo Park, Jin Hong, Junseok Kwon</span></div>
+      <div class="abstract">主动说话人检测（ASD）依赖唇动作为主要视觉线索，带来捷径偏置，在遮挡、模糊或侧视时失效。作者不增加输入模态或模型复杂度，而是提出基于信息瓶颈的解耦框架，把视觉表征分解为说话人相关与无关分量，设计三个互信息目标对齐 ASD 的多模态结构，并用随机掩码在训练中抑制唇部等空间局部捷径。在 AVA-ActiveSpeaker、Columbia、Talkies、WASD 及真实退化场景上，标准与遮挡挑战设置均取得一致提升。</div>
+      <div class="tags"><span class="tag">Active Speaker Detection</span><span class="tag">Audiovisual</span><span class="tag">Information Bottleneck</span><span class="tag">Robustness</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.26002" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.26002" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-17-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
