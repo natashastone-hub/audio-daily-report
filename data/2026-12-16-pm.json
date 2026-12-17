@@ -1,0 +1,122 @@
+{
+  "note": "本期覆盖 12 月 16 日 09:30–14:00（北京时间）的增量（午间版补发）。arXiv 一级抓取（max_results=50）成功，新增条目为 12-15 13:25–18:56 UTC 提交、晨报尚未覆盖的 4 篇（其余 46 条均已在此前各期收录，已去重）；标题、作者、摘要取自 arXiv API 原文，无截断。HuggingFace Daily Papers 12-16 页面无新增音频条目（仅 Irodori-TTS v5 等已收录）。必搜关键词（GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）已逐条执行，6 小时内无 OpenAI/Google 新语音模型发布；OpenAI Skydive、Gemini 4 Live、ElevenLabs 印度办公室、AI 语音工具在美企普及等均已在 12-15 午间版收录，未重复。新闻侧本时段 2 条：聆芯智语 LingX-TTS 2.0 上线 OrcaRouter API、Bajaj Finance 向 Vaani AI 投资 100 万美元。",
+  "papers": [
+    {
+      "title": "Small Enough for One Core: Multilingual Streaming TTS with 4.6M Parameters",
+      "url": "https://arxiv.org/abs/2612.24460",
+      "date": "2026-12-16 公布（12-15 提交）",
+      "authors": "Andrija Petrović, Boris Delibašić, Miloš Milićević, Vasilije Todorović",
+      "abstract": "论文提出一个仅 460 万参数的单模型，可在单个 CPU 核心上以流式方式合成 8 种语言的语音。设计有三点：其一，音色与语言作为各自独立的查表输入网络，因此在一种语言上录制的音色可以直接说其他七种语言；其二，注意力与卷积只看词块与过去上下文，使流式与整句合成音频的差异低至信号以下 59 dB，自然度仅下降 0.19、词错率无损失；其三，用匹配音高与谱包络时间分布的损失项，缓解低音色发闷的过度平滑问题。在 123 小时公开录音上，平均词错率 2.4%，比 Piper 低 0.9 个点、比 MMS-TTS 低 6.7 个点，单核上达 16–69 倍实时、首音频计算延迟 13–80 ms。500 万参数变体可零样本克隆未见音色，词错率优于 XTTS-v2 与 OmniVoice（说话人相似度略低）；训练中用两个说话人网络作为判别器后，克隆音色在跨语言时与母语一样相似。代码与模型已开放。",
+      "tags": [
+        "TTS",
+        "Streaming",
+        "Multilingual",
+        "Voice Cloning",
+        "Tiny Model",
+        "eess.AS"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.24460"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.24460"
+        }
+      ]
+    },
+    {
+      "title": "Cockatiel Singer: A Unified Song Foundation Model with Attention-Anchored Post-Training",
+      "url": "https://arxiv.org/abs/2612.24481",
+      "date": "2026-12-16 公布（12-15 提交）",
+      "authors": "Xiangyu Zhang, Xiaohuai Le, Lishi Zuo, Xiong Cai, Xinlei Niu, Daijiao Liu, Xianjun Xia, Chuanzeng Huang, Lina Yao",
+      "abstract": "歌曲生成面临表征保真度与自回归可靠性之间的张力：高帧率能保留更多时间与声学细节，却拉长误差累积的预测链；低帧率易建模但牺牲保真度，对需要数分钟协同演化的歌声与伴奏尤为棘手。Cockatiel Singer 保留 25 Hz 混合音乐表征与单一预训练 instruct 骨干，通过后训练解决长时生成问题。作者发现 on-policy 自蒸馏虽能提供稠密的 token 级反馈，却在音乐实验中破坏正常续写；扰动探针显示相似的音乐内容对应差异很大的 token 序列，即表征歧义限制了蒸馏迁移。为此提出 Attention-Anchored Policy Optimization（AAPO）：在解码歌曲上计算奖励的同时，对上下文使用施加注意力锚点——允许 token 预测改变，但约束模型如何利用歌词、指令与音乐历史。在 SongEval、SongBench 与 Audiobox 评测中，AAPO 在相同奖励下均进一步提高三项分数，并比无锚点优化保留更多文本对齐与模型行为。",
+      "tags": [
+        "Music Generation",
+        "Song",
+        "Foundation Model",
+        "RL Post-training",
+        "eess.AS"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.24481"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.24481"
+        }
+      ]
+    },
+    {
+      "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
+      "url": "https://arxiv.org/abs/2612.25128",
+      "date": "2026-12-16 公布（12-15 提交）",
+      "authors": "Haochen Luo, Qi Liu",
+      "abstract": "音频语言模型已能说出单个音符名称、比较两个音的高低，但对构成旋律与和声的音程、和弦等相对音高能力仍明显落后。作者认为瓶颈是结构性的：音频 token 未体现对数频率音高的平移对称性。论文提出 Pitch-RoPE，把旋转位置编码（RoPE）引入音高——按对数频率旋转注意力，使音程对移调不变；并用三阶 chroma 双谱区分大调/小调等具有相同两两音程的和弦；另设一个只读取问题的门控，无需路由标签即可自行判断问题需要相对音高、绝对音高还是都不需要，且能泛化到未见问法。用四种合成波形约 4.9 万条音高数据训练后，Pitch-RoPE 在 Qwen2.5-Omni-7B 上把 PitchBench 相对音高从同数据微调的 36.3% 提升到 51.9%，和声从 23.2% 提升到 53.5%，在音程与和弦上领先 GPT-6.3 Astra 47–79 个点；在真实吉他旋律与和弦上达 82.9% 和 83.1%，在 34 种训练中未见的真实乐器上达 86.0%，同时保持语音与通用音频能力。消融显示增益来自几何本身，该方法可原样迁移到 Audio Flamingo 3、Gemma 4 等其他音频语言模型。代码已开源：https://github.com/Haochen-Luo/pitch-rope",
+      "tags": [
+        "Audio LLM",
+        "Music",
+        "Pitch",
+        "RoPE",
+        "cs.SD"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.25128"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.25128"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Haochen-Luo/pitch-rope"
+        }
+      ]
+    },
+    {
+      "title": "RH-H3 Infinite: Real-Time and Long-Horizon Audiovisual Generation with a 33B Diffusion Transformer",
+      "url": "https://arxiv.org/abs/2612.24571",
+      "date": "2026-12-16 公布（12-15 提交）",
+      "authors": "Haonan Li, Linxin Guo, Hongyuan Liang, Haojie Ren, Yu Tang, Simeng Tao, Jian Wen, Hao Yang, Xiaoya Yang, Dehai Yu, Huajian Yu, Yihan Zhang, Zhu Zhang",
+      "abstract": "RH-H3 Infinite 在 8 张 RTX 5090、经两块 PCIe 交换芯片且无 NVLink 的配置上，用 33B MiniMax-H3 扩散 Transformer 实现端到端 1:1 实时长时音视频生成：两轮各生成 600.167 秒立体声音频与 768×1344、24fps 视频，从预热后首个请求到本地发布耗时 596.061 与 596.697 秒（实时因子 0.9932 与 0.9942）。固定窗口限制每步计算但会反复让模型接触自身预测：作者采用四步自强制蒸馏（4-NFE），并将旋转与 NVFP4-RHT16 打包融合；用单一稀疏掩码统一调度 PCIe 传输与 CUDA kernel 填充，每对 GPU 请求字节减少 66.81%，语音段使用稀疏层。解码窗口平均间隔从 4.275 秒降到 4.216 秒，低于 4.25 秒播放预算。十分钟长跑中，纠错使新 latent 的协方差距离降低 16.7%，对沿用的 7 帧 latent 影响很小。Y3 为固定机位延迟第二个锚点一步；单卡上 Curve-AdaLN 将两遍渲染（2+2 或 3+3 步）的调制存储减少 335 倍；因果 SenseNova-Realita 模型在四卡上含解码达 25.68 fps；CinemaDirector 与实时 Agent 控制镜头切换与响应时机；自适应 9+3 图视频预算在满载下将去噪时间减半。",
+      "tags": [
+        "Audio-Visual",
+        "Diffusion Transformer",
+        "Real-Time",
+        "Long-Horizon",
+        "cs.SD"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.24571"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.24571"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "聆芯智语 LingX-TTS 2.0 上线 OrcaRouter API：普通话榜第 4，对标 ElevenLabs 等主流 TTS",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBNWC1HNWhSd0l6UGltN1JLWWFBZ2FsaDRuaFZaeG1LTmxCMElXYnA5T0QxbkI2ZTJkQ3p1WWczTkFOaXczWk1xRWdmM3ZkUW5sRURmMVppNk5JTF9rMEtlSDc2SW9DbVhtWWhGdFYwNA?oc=5",
+      "summary": "12 月 16 日中午（北京时间），OrcaRouter 平台上线聆芯智语 LingX-TTS 2.0 API，并连发多条评测帖：普通话榜排名第 4，定价 19 美元/百万字符，被拿来对标 ElevenLabs（称有 32 Elo 差距但价格差 4 倍）、Fish Audio Drama 3、Cartesia Sonic 3.6、Qwen Audio 3.0 TTS 等。"
+    },
+    {
+      "title": "Bajaj Finance 向 Vaani AI 投资 100 万美元，押注印度本土多语言语音模型",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOFBXNVFQVm5nOUw2b1hOTnNhNmJBMHlOZG81Z1gtQVJqcmJnZHpSM1BZSS1BRXhpQ01qVi1PZHN6R0hvZElPRmRTOS1xYTIyaC03TWU0NUluYUJaVDF6TGFfeXdPUy1pRkFOdThTcGl2VzhUY3M2eFRhM0liNzBYTnRzNjFNWjAwbVVwZVVBcVlGU0w0WlhiUTB6aHhnTnQxMl9YMDNHM3BIU1R2N3c?oc=5",
+      "summary": "12 月 16 日，印度 Bajaj Finance 宣布向语音 AI 初创公司 Vaani AI 投资 100 万美元，用于研发面向印度市场的多语言语音模型，应用于客户开户、客服等场景。"
+    }
+  ]
+}
