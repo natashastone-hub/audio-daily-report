@@ -1,0 +1,21 @@
+{
+  "note": "本期覆盖 12 月 17 日 09:30–12 月 18 日 09:35（北京时间）增量。arXiv API 一级抓取（max_results=50，另扩展至 80 条核验）成功，最新条目仍为 12-16 提交（2612.25574–2612.27220），且 12-16 的 10 篇音频/语音论文已在 12-17 午报全部收录；按日期范围查询 12-17 提交结果为 0 条，故本期无新增论文（24 小时内 arXiv 无新音频论文发布）。HuggingFace Daily Papers 12-17 榜单仅 DeFormer（2612.27220）属音频方向且已收录，12-18 榜单尚未更新。已逐条执行 GPT-Live、OpenAI voice、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，24 小时内无 OpenAI GPT-Live 新版本发布。新闻侧收录 3 条 24 小时内的前沿动态：Meta 向开发者开放 Muse Realtime Voice API（每分钟 0.02 美元、支持中文、AA 语音榜 87 分）、云知声 U2-ASR/U2-TTS 多语种能力升级（新增 13 种国际语言识别与 8 种东南亚语言合成）、Deepgram Flux STT v1.5 与 Flux TTS 更新（跨轮上下文、55 语言）。",
+  "papers": [],
+  "news": [
+    {
+      "title": "Meta 向开发者开放 Muse Realtime Voice API：每分钟 0.02 美元，支持中文",
+      "url": "https://stock.10jqka.com.cn/20261218/c683012197.shtml",
+      "summary": "12 月 18 日，Meta 宣布通过 Meta Model API 正式向开发者开放实时语音模型 Muse Realtime Voice。该模型是语音到语音（speech-to-speech）系统，将对话语音模型与负责推理和工具调用的智能体文本后端配对，需要更强智能时自动委派给后端模型，官方称其在智能体语音任务上以远低于同类的成本实现顶级性能，Artificial Analysis 语音榜得分 87。语音服务定价为每分钟 0.02 美元（每小时 1.2 美元），推理模型费用另计，并支持中文，此前已用于驱动 Meta 个人 AI 助手 Muse 的实时语音与虚拟形象。"
+    },
+    {
+      "title": "云知声 U2-ASR 与 U2-TTS 能力升级：新增 13 种国际语言识别、8 种东南亚语言合成",
+      "url": "https://www.aastocks.com/tc/stocks/analysis/stock-aafn-con/09868/aafn/now.1535194/hk-stock-news",
+      "summary": "12 月 17 日，云知声（09678.HK）宣布完成语音大模型 U2-ASR 与 U2-TTS 的能力升级，从“百种方言”本土深耕拓展至“全球多语种”。U2-ASR 新增 13 种国际语言识别，覆盖欧洲、东南亚、中东及拉美重点市场；U2-TTS 新增 8 种东南亚语言合成，采用流式神经网络声学模型实现逐 chunk 实时输出 24kHz 高保真语音，首包延迟显著降低。至此 U2 语音大模型已支持超过 100 种中国方言及超过 15 种国际语言，官方称统一评测口径下 113 种语言平均字错率仅 6.58%，升级后模型已全量上线 TokenHub 并开放标准 API。"
+    },
+    {
+      "title": "Deepgram 更新 Flux STT v1.5 与 Flux TTS：跨轮上下文、55 种语言",
+      "url": "https://developers.deepgram.com/changelog",
+      "summary": "12 月 17 日，Deepgram 发布 Flux STT v1.5，新增英语与多语言新版本模型，准确率高于 v1.0，更好处理“是”“人名”“账号”等简短回复，并强化提示词关键术语效果；两个版本均引入跨轮上下文（cross-turn context），每一新轮次会利用流中先前内容转写，多语言版还提升了语种检测准确度。同日 Flux TTS（/v2/speak）更新英语模型，音色在对话多轮及不同通话间更稳定一致，流式首音更快，模型字符串与音色目录保持不变。"
+    }
+  ]
+}
