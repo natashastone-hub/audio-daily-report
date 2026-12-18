@@ -1,0 +1,214 @@
+{
+  "note": "本期覆盖 12 月 18 日 09:35–14:00（北京时间）的增量。arXiv API 一级抓取（max_results=50，http 自动跳转 https）成功，返回完整 50 条且标题无截断。晨报运行时最新批次仍为 12-16 提交，故本期收录其后新公告的 12-17 提交批次（2612.27694–2612.29415，UTC 12-17 00:42–18:56 提交，对应北京时间 12-17 08:42 至 12-18 02:56 陆续发布），与晨报及此前各期去重后共有 17 条音频/语音论文，剔除阿拉伯语塞音时长习得（语音学发音研究）与 MIDI 音乐情绪识别 2 篇非核心方向，实际收录 15 篇，涵盖全双工（DuplexKV、Duplex-Qwen3-4B、Project Alicization/ALICE）、音频编辑（Muguet）、LALM 半自回归生成（Audio-NSP）、音乐源分离（Stem Fission）、泰语 ASR（Chao Phraya ASR）、低延迟变声、音效/视频转音频、长音频评测与音频基准等。HuggingFace Daily Papers 12-18 榜单中仅有 2612.22854 属音频方向且为此前已收录旧稿，本期无新增音频条目。新闻侧 6 小时窗口内命中 1 条：Anthropic 为 Claude 上线 Quick Write 跨应用语音输入、Live Translation 实时翻译及语音模式任务派发，听写语言扩至 60 种、语音模式语言扩至 50 种。已逐条执行 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，未发现 6 小时内新的 OpenAI/Google 语音模型发布（Meta Muse Realtime Voice、Gemini Live 1/Duplex 1 等已在晨报或更早收录，未重复）。",
+  "papers": [
+    {
+      "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
+      "url": "https://arxiv.org/abs/2612.29415",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Jungwon Choi, Saehoon Kim, Byungseok Roh, Juho Lee",
+      "abstract": "全双工口语对话模型同时听说，双方每个音频帧都会向 KV 缓存追加状态，显存随会话时长线性增长（包括静音期间）。作者在 MiniCPM-o 4.5 与 Raon-SpeechChat 上分析发现：丢弃一个 token 的代价不仅取决于新近度与累计注意力，还取决于其内容以及属于用户还是智能体；预算受限的驱逐还可能导致模型抢话但回复丢失内容，而 next-token loss 难以捕捉这类失败。为此提出 DuplexKV：与骨干联合训练的轻量 L0-Gate（L0 正则、固定缓存预算，推理时结合注意力与新近度），以及用 LLM 评委对生成回复的判定来调优门控的 Judged Eviction Tuning（JET）。在 Full-Duplex-Bench 用户打断任务上，DuplexKV+JET 在两个骨干、小预算下均取得高于既有驱逐策略的评委分，几乎能响应所有打断，且对话越长优势越明显。ICLR 2027 接收，代码已开源。",
+      "tags": ["Full-Duplex", "KV Cache", "Speech LLM", "Efficient Inference"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.29415"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.29415"},
+        {"label": "GitHub", "url": "https://github.com/jungwon-choi/DuplexKV"}
+      ]
+    },
+    {
+      "title": "Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech",
+      "url": "https://arxiv.org/abs/2612.28911",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Project Alicization Team, Xiangxiang Ji, Chang Zeng, Xuan Shi, Junqing Ma, Chuanbo Hua, Xuehao Yang, Jun Liu, Xiaolong Lin",
+      "abstract": "全双工语音智能体既需要亚秒级打断处理，又需要数秒级推理与工具调用。Project Alicization 实现模块化语音运行时 ALICE：投机式草拟语音、在用户让出话轮前暂缓外部写入，并通过 Agent Client Protocol（ACP）把长任务委派给 Claude Code 或 Codex。在 Full-Duplex-Bench v1-v3 上，ALICE-Live 取得中断响应 90.5%、含不流畅场景工具调用 pass@1 72.0%、实时对话 4.212/5（官方 Gemini-2.5-Flash 评委）的最高已报告成绩，已作答轮次首包音频 p50 为 0.589 秒；开启思考后在 Big-Bench Audio 上达 96.4%。ALICE Memory Fast 纯 CPU 运行、零在线 LLM 调用（p50 26.5 毫秒），LoCoMo10 上配 GPT-4o-mini 达 77.08%、配 GPT-4.1-mini 达 81.23%。ALICE TTS 将三语 emotion2vec+ 情绪识别从 5.0–17.9% 提升至 68.1–82.1%，中英文 CV3-Eval Omni 情绪准确率分别提升 12.7 与 8.7 个百分点。运行时 Apache-2.0 开源，语音权重以非商用协议发布在 Hugging Face。",
+      "tags": ["Full-Duplex", "Voice Agent", "Long-Term Memory", "Expressive TTS"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28911"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28911"},
+        {"label": "GitHub", "url": "https://github.com/kkcc-1/Alicization"},
+        {"label": "Hugging Face", "url": "https://huggingface.co/kkcc-x/Alice-Live"}
+      ]
+    },
+    {
+      "title": "Duplex-Qwen3-4B: A Full-Duplex Language Model That Listens While It Speaks",
+      "url": "https://arxiv.org/abs/2612.28729",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Aradhye Agarwal",
+      "abstract": "口语对话并非轮流发言。作者基于 Qwen3-4B-Instruct-2507 构建全双工语言模型 Duplex-Qwen3-4B，以 80ms 为时钟：每一帧读取对方一个已听到的词元，同时输出自己的一个词元（词片或静音），并用分解式输出头把“何时说”与“说什么”分离。训练数据为 4,237 段合成对话（65.8 小时，来自 397 类话轮转换场景注册表，TTS 合成并强制对齐）+ 1,000 段合成冲突场景，且任何动作都不依赖说话人尚未听到的词。每段对话双向训练，同一检查点既可扮演助手也可扮演用户，两份模型可自博弈。被告知先说时，99–100% 的留出开场在 1 秒内开口；被告知等待时从不抢话；自博弈中会用语音退让解决同时开口并遵循语音计时规则。作者设计其作为开源全双工语音到语音模型骨干，并公开权重与两个数据集。",
+      "tags": ["Full-Duplex", "Speech-to-Speech", "LLM", "Open Weights"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28729"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28729"},
+        {"label": "Hugging Face", "url": "https://huggingface.co/aradhye/duplex-qwen3-4b"}
+      ]
+    },
+    {
+      "title": "Muguet: Precise Audio Editing - Change What You Want, Preserve the Rest",
+      "url": "https://arxiv.org/abs/2612.29252",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Hao Liang, Shangyue Jia, Xu Shen, Shiyu Lou, Siyu Chen, Jingru Ma, Enze Zhao, Wenhao Li, Lijian Yang, Yike Zhu, Jingbin Hu, Huakang Chen, Xupeng Liu, Yunxiang Chen, Houdun Liu, Su Feng, Lei Xie, Liumeng Xue",
+      "abstract": "音频编辑的关键挑战是准确遵循自然语言指令，同时保留非目标音频的内容与声学属性。作者提出 Muguet，将监督微调与细粒度评分细则（rubric）引导的强化学习结合，用于精确音频编辑。在 ICASSP 2027 Audio Editing Challenge 中，Muguet 取得 21.13% 的精确匹配率，在单模型赛道排名第二。演示页面已公开。",
+      "tags": ["Audio Editing", "Reinforcement Learning", "Audio Generation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.29252"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.29252"},
+        {"label": "Demo", "url": "https://muguet-audio.github.io/"}
+      ]
+    },
+    {
+      "title": "Audio-NSP: Data-Centric Semi-Autoregressive Generation for Large Audio-Language Models",
+      "url": "https://arxiv.org/abs/2612.28142",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Liang Cao, Xize Cheng, Dongjie Fu, Weihao Wu, Fuming You, Zhiyong Wu, Haifeng Hu",
+      "abstract": "大音频语言模型因逐 token 自回归解码长音频序列而延迟很高。作者提出 Audio-NSP（Next Sequence Prediction），仅通过以数据为中心的监督微调，就激活预训练 LALM 的半自回归并行生成：用分块注意力重排训练序列，无需修改架构即可同时预测多个 token。应用到音频时暴露出确定性文本与高熵音频 token 之间的熵差导致解码困境，作者引入模态感知动态截断策略，对文本用严格阈值、对音频用宽松阈值，避免退化为单步解码同时保持保真度。实验显示最高 3.42 倍加速，且质量保持显著优于多 token 预测基线。Interspeech 2026 接收。",
+      "tags": ["Audio LLM", "Semi-Autoregressive", "Efficient Inference", "Speech Generation"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28142"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28142"}
+      ]
+    },
+    {
+      "title": "Stem Fission: Source Separation Using Pre-learned Embeddings",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Reuben Dunn, Labinot Polisi, Zhentian Qian, Jiahui Cheng, Gene-Ping Yang",
+      "abstract": "音乐源分离传统上依赖带孤立分轨标注的混合数据做纯监督学习，但高质量多轨录音稀缺，而可用混合音频语料庞大。作者提出 Stem Fission，以自监督音乐基础模型 PupuM2D（在数百万首歌上无分轨预训练）提取的特征作为分离器条件，连接分轨标注数据与大规摸无标注音乐。作者围绕条件骨干、编码器规模、频谱前端、频带数、Transformer 几何、时间上下文等做了系统单变量消融。在 MUSDB18-HQ 四轨基准上平均 cSDR 达 14.97 dB（人声 15.30、鼓 16.84、贝斯 15.68、其他 12.05），在最严格的联合 museval 协议下也有 14.48 dB，刷新全部四个轨道的已发表学术与商业基线。",
+      "tags": ["Music", "Source Separation", "Self-Supervised", "Foundation Model"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.27694"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.27694"}
+      ]
+    },
+    {
+      "title": "Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data",
+      "url": "https://arxiv.org/abs/2612.28904",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Phurinat Polasa, Thanapon Thanadunpremdet, Pattarapol Vanitchayakitpaiboon, Phatthanasak Kraiduang, Kritpawit Soongswang, Narabodee Rodjananant, Saksorn Ruangtanusak",
+      "abstract": "作者发布 618M 参数的泰语语音识别模型 Chao Phraya ASR，由开源泰语 transducer Pathumma ASR RNNT 0.6B 在 15,074 小时公开语音（多为无人工转写）上微调而来；网页与机器标签在与教师模型一致时保留或由双教师一致时替换，并统一部分高频口语词拼写。贪婪解码下六个公开泰语测试集加权 CER 为 12.80%，优于起点的 14.55% 与 VISAI OpenSpeech 束搜索的 13.47%，提升主要来自会议语音与依善语；依善语 CER 从 7.44% 降至 4.83%。仅人工标注的 2,354 小时数据即可把 CER 降到 13.03%，机器标签主要改善网络视频。H200 微调仅需 16 GPU 小时；110M 端侧版 CER 14.77%。模型在泰语 ASR 榜单 62 个系统中排第 11、开源第 3，远场会议仍较难（CER 44.11%）。",
+      "tags": ["ASR", "Thai", "Low-Resource", "Open Models"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28904"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28904"},
+        {"label": "Hugging Face", "url": "https://huggingface.co/Mahasamut-Lab/chaophraya-asr-th-large"}
+      ]
+    },
+    {
+      "title": "SelFoley: Turning Audio-Conditioned Video-to-Audio Models into Text-Guided Source Selectors",
+      "url": "https://arxiv.org/abs/2612.28992",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "HaeJun Yoo, Danni Shen, Gwangwoong Park, Doeun Jeong, Insung Lee, Taeyoung Jeong, Myoung-Wan Koo, Du-Seong Chang",
+      "abstract": "一段无声篮球视频暗示多种声音，如何让生成器只产生哨声而非观众或运球声？作者发现 ControlFoley 在给定孤立音频参考时已能做出该选择：分别替换内容与音色输入表明内容输入控制哪个声源占主导。基于 StemFoleyDB-3.3K 人工审核分轨训练 1.31M 参数适配器 CSIO（干净声源隔离算子），从文本描述预测该内容输入，生成器保持冻结。推理时 SelFoley 仅需无声视频与文本描述，并在采样早期加强视觉引导以改善时序。在 50 个自然场景的 113 个目标上，M2D-CLAP TargetSel 下选中指定声源比例 78.76%，官方 SelVA 为 51.33%；18 名听者在 20 个场景上对“抑制其他声音”评分更高（3.30 对 1.98/5），但同步性与自然度较低。ICLR 2027 接收，代码已开源。",
+      "tags": ["Video-to-Audio", "Foley", "Audio Generation", "Source Control"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28992"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28992"},
+        {"label": "GitHub", "url": "https://github.com/JudeJiwoo/SelFoley"}
+      ]
+    },
+    {
+      "title": "Improving Model Expressivity and Speaker Matching in Low-Latency Voice Conversion",
+      "url": "https://arxiv.org/abs/2612.28111",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Anders R. Bargum, Simon Lajboschitz, Stefania Serafin, Cumhur Erkut",
+      "abstract": "实时语音转换（VC）系统在零样本场景、尤其轻量计算约束下很难取得高说话人相似度，根源是模型表达能力不足以及在严格延迟要求下难以捕获完整说话人信息。作者提出实时 VC 框架：通过激励信号显式补回丢失的韵律信息，并把互补信息融合进传统全局说话人嵌入；训练时采用编码器特定的信息扰动策略以增强特征解耦。方法保持因果推理要求，在低延迟约束下保留韵律与语言内容，实验显示说话人匹配指标优于当前实时基线。",
+      "tags": ["Voice Conversion", "Real-Time", "Speaker Similarity", "Prosody"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28111"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28111"}
+      ]
+    },
+    {
+      "title": "MMAX-ja: A Japanese Audio Benchmark that Localizes, Extends, and Audits Its Source Benchmarks",
+      "url": "https://arxiv.org/abs/2612.28201",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Daisuke Niizumi, Yukiya Hono, Haesung Jeon, Ryo Sato, Hayato Futami, Quentin Jodelet, Yu Nakagome, Yuki Ito, Yusuke Fujita, Yui Sudo",
+      "abstract": "通用音频基准难以覆盖区域性的音频理解能力。作者提出日语音频理解基准套件 MMAX-ja：将 MMAU、MMAU-Pro、MMAR 本地化为日语（7,305 条）以测试通用音频理解，并补充 775 条日本本土采集音频测试区域声音理解。构建过程采用人机协同与 LLM-人类质量门控完成翻译与生成；跨语言校验还审计出原基准中 394 条存疑样本（会扭曲子类得分）和 231 条超出听辨本身的本地知识题。对五个 LALM 的评测确认分数在翻译后保持一致，扩展题能有效考察区域声音理解。基准已公开。",
+      "tags": ["Audio Benchmark", "Japanese", "Audio LLM", "Evaluation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28201"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28201"}
+      ]
+    },
+    {
+      "title": "Complete audio-to-lead-sheet transcription using modular and end-to-end approaches on the new SheetSage-A2LS dataset",
+      "url": "https://arxiv.org/abs/2612.28192",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Alexandre D'Hooge, Eoin Cummins, Zhongyi Huang, Benjamin Honeray Lee, Yaolong Ju",
+      "abstract": "领谱（lead sheet）紧凑表示歌曲的旋律、和弦与歌词，但现有系统无法完整转写。作者提出 Audio-to-Lead-Sheet（A2LS）任务：在单一流程中从音频转写旋律记谱、和弦与音节对齐歌词，并发布 SheetSage-A2LS 数据集，含 5,919 段流行音乐片段（37.5 小时）的真实录音及对应领谱。比较两条路线：模块化流水线（音频转乐谱+歌词转写+强制对齐+音节到音符映射）与端到端直接转写完整领谱。最佳模型采用模块化流程，总符号错误率 19.81%，建立完整 A2LS 首个基准；推理代码与演示页已公开。",
+      "tags": ["Music Transcription", "Audio-to-Score", "Dataset", "Lyrics Alignment"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28192"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28192"}
+      ]
+    },
+    {
+      "title": "Are the Judges Really Listening? Causal Acoustic Grounding for Reliable Long-Audio Evaluation",
+      "url": "https://arxiv.org/abs/2612.28509",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Zekai Sun, Huanjie Wang, Yuhua Wen, Keqi Chen, Huijun Lian, Yingming Gao, Ya Li",
+      "abstract": "长音频任务中基于 LLM 的评委被广泛用于评测，但生成文本变长后，生成器与评委都会越来越依赖语言模型先验而逐渐脱离真实音频内容，导致评测不可信。作者提出 Causal Acoustic Grounding（CAG）Loop 闭环框架，同时在生成与评测侧强制声学接地：生成时采用双流抑制解码，在声学影响减弱时自适应削弱文本先验主导；评测时设计置信度指标，通过观察评委输出是否随音频语义扰动相应变化来量化其可靠性，并转为榜单权重以降低缺乏声学感知评委的影响。实验表明长音频可靠评测需要两侧都接地于声学信号，CAG 可缓解生成时的语言先验依赖、识别声学接地不足的评委并提升排名稳定性。AAAI 2027 主会接收。",
+      "tags": ["Audio LLM", "Evaluation", "Long Audio", "Decoding"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28509"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28509"}
+      ]
+    },
+    {
+      "title": "What Sounds Are Actually There? Source-Level Counterfactual Evaluation for Audio-Visual Editing Inventories",
+      "url": "https://arxiv.org/abs/2612.28599",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "HaeJun Yoo, Myoung-Wan Koo, Du-Seong Chang",
+      "abstract": "系统在编辑视频音轨前，必须先知道音频里实际有哪些声音、哪些只是画面暗示。作者用声源级反事实探针测试：基于 300 个多声源视频的人工审核分轨，将分轨求和为完整音轨后去掉其中一轨，保持视频与其他分轨不变，得到 636 对配对探针。在五种模型接口上，被移除的声源仍被报告为可听见的比例高达 47.6–82.7%。最明显的是原生视听模型 Qwen3-Omni：仅音频时把被移除声音判为可听的比例 32.5%，加入视频后升至 80.2%，尽管它在 93.4% 的配对比较中能选出含该声源的版本。在更接近编辑的“逐候选声源判断有无”任务上，加入视频使成功率从 43% 降至 29%（50 段新视频）、从 47.5% 降至 30.0%（独立 100 段复现，配对差 -17.5 个百分点）。WACV 2027 UniMuG Workshop 接收。",
+      "tags": ["Audio-Visual", "Counterfactual", "Evaluation", "Audio Editing"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28599"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28599"}
+      ]
+    },
+    {
+      "title": "Ungrounded Spans and Unverified Claims: Auditing and Aligning Explain-then-Decide Models for Partial Audio Deepfake Detection",
+      "url": "https://arxiv.org/abs/2612.28147",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Yunlong Wang, Zengqiang Shang, Li Wang, Pengyuan Zhang",
+      "abstract": "部分语音深伪检测的标准指标无法评估模型是否察觉所报告编辑位置与实际位置的不一致。作者审计两个“先解释再决策”音频语言模型 VeriSpoof 与 ThinkOmni：线性探针可从末层音频 token 表征区分编辑与未编辑区域，但在 PartialSpoof 上超过 91% 的时间戳报告把首个编辑起点标在录音开头 50ms 内；音频固定时，伪造分数更依赖“是否声称有编辑”而非“编辑在哪里”。作者用定位重叠与声称区间验证组合评估解释可靠性，并用配对测试（在真实语音两个位置之一插入伪造片段）要求匹配声明的得分在两侧都更高。基于白盒研究，用 GRPO 训练冻结声学编码器上的低秩适配器做定位，再用反事实监督做验证：VeriSpoof 平均 IoU 从 0.177 提至 0.438，两模型原本接受全部 488 个错位声明，反事实训练后降至 60（VeriSpoof）与 190（ThinkOmni）；配对排序准确率从 12.5% 升至 98.0%（VeriSpoof）和 84.5%（ThinkOmni），在 ADD 2023 Track 2 子集上零训练即达 84.0%。",
+      "tags": ["Deepfake Detection", "Audio LLM", "Localization", "GRPO"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28147"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28147"}
+      ]
+    },
+    {
+      "title": "DECIDE Benchmark: Decision Evaluation in Calls",
+      "url": "https://arxiv.org/abs/2612.28106",
+      "date": "2026-12-18 公布（12-17 提交）",
+      "authors": "Harsh Pare, Naman Jain, Jayakrishna Sahit Patnala, Sachin Kumar Singh, Siddharth Batra",
+      "abstract": "语音 AI 通话系统正从脚本化 IVR 菜单转向类人对话，在银行、金融、医疗等客服场景广泛采用。多数系统采用 ASR 转文本后再决策的级联架构，无法直接利用音频中的韵律等声学线索；现有 LALM 可处理音频但成本与延迟过高。音频决策模型提供了更高效地在语音 AI 中融合声学信号的路径。作者提出 DECIDE 基准，用 570 通真实生产环境 AI-人通话录音构建 4,867 道题，覆盖业务意图、意图路由、工具选择、话轮转换与声音属性等任务，题目基于 3–25 秒通话片段。",
+      "tags": ["Voice Agent", "Benchmark", "Audio Decision", "Calls"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.28106"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.28106"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "Anthropic 为 Claude 上线 Quick Write 语音输入、Live Translation 实时翻译与语音模式任务派发",
+      "url": "https://finance.sina.cn/2026-12-18/detail-inkephqw0741871.d.html",
+      "summary": "当地时间 12 月 17 日，Anthropic 对 Claude 语音能力进行重大升级。桌面端（Mac/Windows/Linux）推出测试版 Quick Write：用户按快捷键即可在系统内几乎任意应用或网站中语音输入，Claude 自动整理口述内容，也可用另一快捷键起草回复或对选中文字进行语音编辑，面向 Free、Pro、Max、Ultra 套餐。手机端新增测试版 Live Translation 实时翻译，两人共用一部手机，Claude 轮流将双方话语译成对方语言出声播放（面向 Pro/Max/Ultra）。语音模式对话语言从 15 种扩至 50 种，听写语言从 23 种扩至 60 种（非英语均为测试版）；语音模式还可通过语音直接下达撰写邮件、制作演示文稿、编辑表格等任务指令。"
+    }
+  ]
+}
