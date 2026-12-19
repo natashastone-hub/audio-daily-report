@@ -1,0 +1,61 @@
+{
+  "note": "本期覆盖 12 月 18 日 09:30–12 月 19 日 09:35（北京时间）增量。arXiv API 一级抓取（max_results=50，http 自动跳转 https）成功返回完整 50 条，标题无截断；最新批次仍为 12-17 提交（2612.28169–2612.29415），该批 19 篇 cs.SD/4 篇 eess.AS 条目已在 12-18 午报收录，经 eess.AS 与 cs.SD recent 列表交叉核验，12-18（周五）无新提交条目进入公告列表，按日期范围查询 12-17 起也无新增，故本期无 24 小时内新发布论文。按补漏要求复核近期批次，补录 3 篇 12-16 深夜提交、被 12-17 午报与 12-18 各期遗漏的音频/语音论文（2612.27650 盲音效估计、2612.27526 Gemjev-EG2 端侧音频多决策、2612.27663 端侧流式语音 LLM 上下文偏置）；另 2612.25253 为 10 月旧稿的 cross-list 公告、2612.28653 为 MIDI 音乐情绪识别（非核心方向），均不收录。HuggingFace Daily Papers 12-19 榜单尚未更新（404），12-18 榜单经核验仅 AASIST4、Can Text-LLMs Directly Read and Write Audio、DECIDE 等音频相关条目，均为已收录旧稿，无新增。已逐条执行 GPT-Live、OpenAI voice model release、Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词。新闻侧命中头条：OpenAI 于 12 月 18 日发布 GPT-Live-1.2，首次将全双工视频引入 ChatGPT 语音与 API；并收录 Skydive 语音操控登陆 Windows、Grok Bot 接入 Apple CarPlay 语音任务委派 2 条动态。",
+  "papers": [
+    {
+      "title": "Streaming Contextual Biasing for On-Device Speech LLMs",
+      "url": "https://arxiv.org/abs/2612.27663",
+      "date": "2026-12-17 公布（12-16 提交）· 补录",
+      "authors": "Mohammad Sadegh Rasooli, Chao-Wei Huang, Suwon Shon",
+      "abstract": "基于提示词的上下文偏置（在 prompt 中给出相关人名列表）可提升语音 LLM 的 ASR 效果，但现有模型对可穿戴设备等端侧场景而言过大、长列表下过慢。作者将提示偏置引入小型流式语音 LLM：准确率上先用混入大量干扰项的实体列表做偏置 SFT，再接偏置感知强化学习（奖励命中列表条目、惩罚错误条目）；效率上用批内共享列表让训练语句共用同一列表、掩码列表注意力只让少数解码层看到列表、以及免训练逐步 top-k 检索只保留当前最匹配条目。在 1000 条列表下，六个公开测试集相对无偏置基线 WER 降低 10%、实体词错误减少 69%；使用各用户通讯录的非公开测试集上 WER 降低 46%。端侧 4-bit 量化下，top-k 检索使每步解码比全列表注意力快 1.9 倍，且不给列表时 WER 与未训练列表的模型相差不超过 0.2 个点。",
+      "tags": ["Contextual Biasing", "Speech LLM", "On-Device", "Streaming ASR"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.27663"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.27663"}
+      ]
+    },
+    {
+      "title": "Gemjev-EG2: Extensible Single-Pass Audio Decisions with Typed Decision Tokens on EmbeddingGemma 2",
+      "url": "https://arxiv.org/abs/2612.27526",
+      "date": "2026-12-17 公布（12-16 提交）· 补录",
+      "authors": "Chandan Karadagur Ananda Reddy, Artem Dementyev, Bala Manikya Prasad Puram",
+      "abstract": "手机常需对同一段音频同时做出多种判断：质量评分、说话人验证、是否有背景噪声及其类型与信噪比等。作者提出 Gemjev-EG2，在开源端侧多模态嵌入模型 EmbeddingGemma 2（其音频塔与 Gemma 4 E2B 音频编码器逐比特一致）上以一次非自回归前向同时回答 17 项决策：为每项决策追加一个可学习决策 token，配合决策掩码使每个 token 只能读取共享上下文与自身，并以类型化读出返回分数、二分类间隔或类别分布。理论证明该掩码使模型可扩展：上下文不依赖所问决策集合，每项决策仅依赖上下文与自身 token，注册音频只影响验证决策。在完整 EG2 主干上追加第 18 项决策对原有 17 项输出影响不超过 1.3e-12，而决策 token 互相注意时相对变化达 38%。在说话人与音源不相交划分下：九项空间质量维度平均 Pearson 0.770、四项单声道质量维度 0.864，VoxCeleb1-O EER 1.85%，噪声类型准确率 87.5%，仅由波形估计 SNR 误差 1.14 dB；额外加入伪造语音检测后原有输出不变，在训练未见攻击与编解码的 ASVspoof 5 上 EER 13.9%。",
+      "tags": ["Audio Understanding", "On-Device", "Speaker Verification", "Audio Quality"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.27526"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.27526"}
+      ]
+    },
+    {
+      "title": "Blind audio effects estimation with parameter-domain flow matching",
+      "url": "https://arxiv.org/abs/2612.27650",
+      "date": "2026-12-17 公布（12-16 提交）· 补录",
+      "authors": "Tancrède Martinez, Ben Hayes",
+      "abstract": "音频效果对音乐制作至关重要，制作人通常从个人效果库中挑选效果器并串联成链以得到目标音色。但现有自动效果参数估计方法多依赖固定效果链、专用可微实现或参数代理，与实际工作流不兼容。本文提出贴合该实践的黑盒音效估计：给定固定效果器库，选择一条有序效果链来复现目标信号中的处理。该问题天然病态——不同排列与组合会产生对称性，多种配置可得到相同结果——因此采用基于置换等变（permutation-equivariant）流匹配的生成式框架。在音频重建指标与听音测试中，该方法优于回归基线与推理时优化基线，推理开销仅为后者的一小部分，且无需干声参考信号。",
+      "tags": ["Audio Effects", "Flow Matching", "Music Production", "Generative Model"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.27650"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.27650"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI 发布 GPT-Live-1.2：首个原生支持全双工视频的语音模型，ChatGPT 可边听边说边看",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "summary": "当地时间 12 月 18 日，OpenAI 发布 GPT-Live-1.2，号称迄今最智能、声音最自然的语音模型，也是 GPT-Live 系列首款原生支持全双工视频（full-duplex video）的模型：在语音对话中可持续处理摄像头画面或共享手机屏幕，同时决定何时说话、何时把复杂推理委派给前沿文本模型，用于分步指导、实时纠错与路牌/菜单翻译。GPT-Live-1.2 成为 Plus/Pro/Business/Enterprise 用户 ChatGPT 默认语音模型（iOS/Android 支持实时视频与屏幕共享），Free/Go 用户默认使用 GPT-Live-1.2 Quip；新上线 15 个英语（英国、印度、澳大利亚、爱尔兰）、埃及阿拉伯语、普通话、西班牙语、土耳其语等音色，ChatGPT 共 41 个音色/11 种语言。开发者可在 API 中使用 GPT-Live-1.2 及全双工视频能力，新增 10 个 API 音色（共 40 个），并新增 speech_eagerness 参数调节回应节奏；官方评测称在 4/5 语音基准与 4/5 视频基准上持平或领先所有对比模型，另有第三方称其在 τ-Voice 2.0 上以 89.1% 登顶。"
+    },
+    {
+      "title": "ChatGPT 的 Skydive 语音操控登陆 Windows",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRmRUVENZQ2RoQjkxTzEyM2JFWHRSbVpDSjB2UUR0S1AwQmFwekFqSi1WemRoblNSbktNaWNyckVST3UxU1BWdWRDR3hNNzZ5UWszSFhvNDA4cVlLYzFEVC03MGpIUFdZTXdLOEZGLTBDa3BaU0NKZm1zUmRhX2JNZUdZSHJycUtHcUhsczk1Tm1UQmRzM2hlZG82YjZTZ2dYRm9TR2ZMVQ?oc=5",
+      "summary": "12 月 18 日，The Verge 报道 OpenAI 的 Skydive 语音操控功能在继 Mac 首发后正式登陆 Windows，桌面端用户可用语音指令直接操作应用；同日还有第三方开发者将 Skydive 非官方移植到 Android 手机并接入智能眼镜。Skydive 此前于 12 月 17 日发布，主打用语音直接操控桌面应用。"
+    },
+    {
+      "title": "Grok Bot 接入 Apple CarPlay，支持语音任务委派",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUW5lR2NQLVYtSkRWUkEybDhoY3lDRkh6QVVxMWNvS3RCTzhIbWxxc0FBakR2RTh2X1VlRHRxVjZZR1k5Y04xX18yZHNCa2lGWEsyYWtuLU1CMTRFUXl5Y2JhUzJ6YTBxalBQMFZUei1GZWgtaHNmWlJqa0NOTXlpTWNYeTNDaUpvcFFR?oc=5",
+      "summary": "12 月 19 日，Unite.AI 报道 xAI 的 Grok Bot 新增 Apple CarPlay 支持，用户可在车载场景通过语音把任务委派给 Grok 执行，标志着语音智能体进一步进入车机生态。"
+    }
+  ]
+}
