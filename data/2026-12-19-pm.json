@@ -1,0 +1,5 @@
+{
+  "note": "本期覆盖 12 月 19 日 09:35–14:00（北京时间）增量，论文与新闻方向下午时段暂无新内容。arXiv API 一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新批次仍为 12-17 提交（2612.27694–2612.29415），该批音频/语音论文已在 12-18 午报全部收录；12-18、12-19 均无新提交进入公告列表（周六 arXiv 不发布新公告），按日期范围复核亦无新增。HuggingFace Daily Papers 12-19 榜单为空（返回 []），12-18 榜单中的音频相关条目（AASIST4、Can Text-LLMs Directly Read and Write Audio 等）均为已收录旧稿。已逐条执行 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词并追加 Google News RSS 6 小时滚动扫描；窗口内新闻仅为晨报已收录的 OpenAI GPT-Live-1.2 后续转述（API 定价、语音模式按套餐限流等）与 12 月 17 日裁定、18 日报道的孟买高院 Shreya Ghoshal 声音人格权禁令，前者与晨报重复、后者不在本时间窗口，均不重复收录。",
+  "papers": [],
+  "news": []
+}
