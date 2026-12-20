@@ -1,0 +1,5 @@
+{
+  "note": "本期覆盖 12 月 20 日 09:30–14:00（北京时间）增量，论文与新闻方向下午时段暂无新内容。arXiv API 一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新批次仍为 12-17 提交（2612.27694–2612.29415），该批音频/语音论文已在 12-18 午报全部收录；12-18、12-19、12-20 均无新提交进入公告列表（周末 arXiv 不发布新公告），按日期范围与站点交叉搜索复核亦无新增。HuggingFace Daily Papers 12-19 榜单为空（返回 []）。已逐条执行 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词并按 freshness=day 过滤，命中的仍是 12-17/18 集中发布的旧闻（OpenAI GPT-Live-1.2、Google Gemini Live Duplex 1、Meta Muse Realtime Voice、Gemini Transcribe Live 1），均已在前期日报收录且不在 6 小时窗口内；另追加 Google News RSS 滚动扫描，窗口内无新条目，故不重复收录。",
+  "papers": [],
+  "news": []
+}
