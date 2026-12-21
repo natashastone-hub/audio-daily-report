@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-21</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-21</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月21日 (周一) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">6</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 20 日 09:30–12 月 21 日 09:40（北京时间）增量。arXiv 论文：一级抓取（max_results=50，http 自动跳转 https）成功返回完整 50 条且标题无截断，最新批次仍为 12-17 提交；交叉核验 eess.AS recent 列表（最新公告日 12-18，仅 4 条，均为 12-17 批次）与 cs.SD recent 列表（最新公告日 12-18，19 条，同为 12-17 批次），周末 arXiv 不发布新公告，12-18 至 12-21 无新提交进入公告列表；12-17 批次音频/语音论文已在 12-18 午报全部收录，12-16 漏稿已在 12-19 补录，故本期（含补漏复核）无新论文。HuggingFace Daily Papers 12-20 榜单为空（返回 []），12-21 榜单尚未生成（400），近期榜单音频条目均为已收录旧稿。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day/week），官方渠道（OpenAI News RSS、Google Blog RSS）窗口内无新语音模型发布，命中内容仍为 12-17/18 的 GPT-Live-1.2、Muse Realtime Voice、Gemini Transcribe Live 1 等旧闻，均已在前期日报收录。新闻侧通过 Google News RSS 多组关键词滚动扫描，收录窗口内 6 条动态：飞利浦 SpeechLive Legal/Professional Direct、ChatGPT 语音印度免费用户升级与新印度英语音色、Rivian 新一代 AI 语音助手上车、OpenAI 无屏 AI 音箱推迟至 2027 春季、Thinking Machines 新语音 AI 评测表现、InnoCaption Live 免费面对面字幕。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>飞利浦 SpeechLive 推出 Legal Direct 与 Professional Direct：语音识别直出光标位置</h4>
+      <p>12 月 20 日，Speech Processing Solutions 发布 Philips SpeechLive Legal Direct 与 Philips SpeechLive Professional Direct，主打实时语音识别直接输出到光标所在位置，面向法律及专业口述场景，用户可在任意文档或系统中直接口述成文，无需切换应用。 <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBuTUgzUjE0eURNT2JmVUhhUGlCQ2JBVUwtbmFFNGNVMHozQ1NFc0ZKYkpOS0Zwb3pGZklwUjJCZE1oTEJ1S1JWWjR2VQ?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>ChatGPT 语音面向印度免费用户升级，新增印度英语音色</h4>
+      <p>12 月 20 日 Gizbot 报道，OpenAI 为印度免费用户带来能力更强的 ChatGPT 语音模式，并上线新的印度英语（Indian English）音色，进一步推进语音交互的本地化。 <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOExnTEI1RGI5OTl6RlRQTzdBRDU5OWRuaHhqTkZ2aVBxUHpBcllGeWRPY1hHSnktM3hQMlcya05LcG9IYUx2RDdFTkl0c3hSSElhTGoyQ2dSYThBWUVIOEpZRTBLeTFPX2wxcG1LbzFfT1FsY0V0emhvbTltcGxubmNzaS1wRUlBR25lZm1HbndKblRITmFHaHVwaTNyZkZHcTVjLWNBaWNjRjNocU5pbExrSXR1TTY3THBkWkdCcks?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Rivian 新一代 AI 语音助手开始推送</h4>
+      <p>12 月 20 日 InsideEVs 报道，Rivian 全新 AI 语音助手开始向车主推送，可在车内以自然语言完成车辆控制与信息查询，语音交互的自然度和可用场景较上一代明显提升。 <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE1HMEhJUHRQaVR4eGJxcmE2WGtiRFg3V0FoUkVCRkFRU2pQaDJJZzlHTUpSeFgxVmU0ZjI5dEZseVV5VFl3bm9LMU5QbHZjaURNVW8xbjJ6UHlnWGt6MU1iVldTUGxIUldfZUM0ZXU4Mk5CYzJUaURQQg?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>OpenAI 无屏 AI 音箱推迟至 2027 年春季</h4>
+      <p>12 月 20 日 Andro-News 报道，OpenAI 首款无屏 AI 语音硬件（智能音箱）发布窗口由原计划推迟至 2027 年春季，给近期火热的语音硬件赛道再添变数。 <a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQUlplblhWdnp3Y1UwczdPTDJRQU4xVUFkSUpJZEVjR1FnSzU4RHcwS0lCLWw1V1Rwd19xTTZfU3pVcDluaEdWRXd2dHZsMklQQTlEdThWYkpValM3WHpSNTB6U05XUjR1OS1NdFlGVWhpN1RsTU5YLXUteHBrVF9yU0xKOA?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Thinking Machines 发布新语音 AI，在其引用的榜单上不敌五家竞品</h4>
+      <p>12 月 20 日 PPC Land 报道，Thinking Machines 推出新的语音 AI 模型，但在其官方引用的语音评测榜单上落后于五家竞争对手，引发外界对该榜单与模型定位的关注。 <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQRV9ZTlFyXzZ1LXJBdWNaVEZLWXhOSklxVDJCTVBEVldDeV9QVTUxbVdXWkttSVJYQUMyVDNEU3hmUW5fd3NrekJFUHNxOGJDT21vODJtMHl6OWt6YkRjamFLVUNHZUtvSXpUWkJmcE5aUVZvVWJrV2IxNUtQWTQ1dmJreW5VR1U2RElCMTVubGVZaHM?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>InnoCaption Live 新增免费面对面实时字幕</h4>
+      <p>12 月 20 日 TechnoSports 报道，实时字幕应用 InnoCaption 的 Live 功能新增免费面对面字幕能力，听障用户在线下对话场景也可通过手机获得实时转写。 <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1DdUJCMjFhVWZoR0RrNG16MkNyY2JPd1BYVGszZmdqU3ZCZklhZktoc3hzbjVyeHktS1ZVdUROZExxc3kyYXV2cFUzMklfS0x2R2taemtsMVpfNjZRX0pzelFkOEN5TlR3RWc5b3Z5UWw?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-21') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
