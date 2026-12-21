@@ -1,0 +1,124 @@
+{
+  "note": "本期覆盖 12 月 21 日 09:30–14:00（北京时间）增量。arXiv：API 一级抓取（max_results=50）返回完整 50 条但最新仍为 12-17 批次；随后核查 arXiv 官方 recent 列表发现今日（Mon, 21 Dec 2026）已发布新公告——eess.AS 5 条、cs.SD 4 条（去重后 8 篇），均为此前日报未收录的新稿（多数 12-18 提交），已全部收录并逐篇读取摘要，标题均取自 arXiv 原文无截断。HuggingFace Daily Papers 12-21 榜单共 11 条，无 audio/speech 相关条目。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），命中均为 12-17/18 的 GPT-Live-1.2、Gemini Live/Duplex 1、Meta Muse Realtime Voice、Gemini Transcribe Live 1 等旧闻，已在前期日报收录。新闻侧通过 Google News RSS 多组中英文关键词滚动扫描并逐条核实，收录窗口内 2 条动态：OpenAI 被曝为三星 Galaxy 开发「Hey ChatGPT」语音唤醒（头条）、阿里云智能媒体服务人声克隆基础版升级为 CosyVoice 版本。"
+  ,
+  "papers": [
+    {
+      "title": "Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation",
+      "url": "https://arxiv.org/abs/2612.30247",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Haoyuan Yang, Dongmei Wang, Yang Liu, Xiaohang Sun, Fanjie Kong, Zhu Liu, Rohith Mysore Vijaya Kumar, Yuzong Liu",
+      "abstract": "提出 COMUS：端到端会话式多说话人语音翻译（S2ST）框架，基于 Qwen3-Omni 改造 Thinker，以单条自回归流同时预测文本、说话人标签与 BiCodec 语音 token（替换原多 token 语音生成模块），在一次生成中完成带说话人归属的翻译与说话人一致的语音合成，并利用完整会话上下文。为此构建 SODA-SoulX 数据集，约 26K 小时中英配对、说话人一致的会话语音。在 AMI、AliMeeting 等真实会话数据上，英→中 / 中→英的 speaker-attributed ASR-BLEU 分别为 31.9 与 20.4，优于多数级联基线；噪声与重叠语音下翻译优势更明显，听测在说话人相似度、翻译准确度与会话自然度上均优于多数级联方案。ICLR 2027 接收。",
+      "tags": ["S2ST", "Multi-Talker", "Speaker-Attributed", "Speech LLM"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30247"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30247"}
+      ]
+    },
+    {
+      "title": "PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis",
+      "url": "https://arxiv.org/abs/2612.29967",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Waris Quamer, Fanjie Kong",
+      "abstract": "针对表现力配音重合成，提出 PromptDub 多模态「配音导演」流程：用视觉语言模型捕捉场景动态与角色情绪、音频语言模型提取发声表达线索，再由 LLM 融合为结构化、人类可编辑的自然语言导演提示（含全局情感与句内情感演进），输入基于 LLM 的 TTS 模型，无需新增声学或声码器骨干。另提出基于 DTW 的情感轨迹指标，评估合成语音的帧级情感时序一致性。在 MELD-ST 基准上，全局情感相似度提升至 0.90（基线 0.87），情感轨迹 DTW 距离最多降低 54%，人类 ABX 听测中 91% 偏好其情感与韵律对齐效果。IEEE SLT 2026 接收。",
+      "tags": ["Expressive TTS", "Dubbing", "Multimodal Prompt", "Emotion"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.29967"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.29967"}
+      ]
+    },
+    {
+      "title": "DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents",
+      "url": "https://arxiv.org/abs/2612.30797",
+      "date": "2026-12-21 公布（12-16 提交）",
+      "authors": "Seungho Lee, Aayush Singh, Arjun Bahuguna",
+      "abstract": "指出现有音频基准只打分终点结果，无法区分「过时信念 + 侥幸动作」与正确推理。提出 DUAL-AudioBench：84 个场景、42 组配对、14 个领域的回合制音频回放基准，配对分为 aligned / misaligned 两支，仅一个早期事实不同、改变隐藏结果，间隔后的语音与动作菜单完全相同；同时评估智能体的状态概率与所选动作。在 4,368 条轨迹、3 个音频模型上失败呈不对称：misaligned 分支最终动作准确率 39.3–60.7%，而 aligned 分支（正确动作只是关闭请求）准确率骤降至 4.8–33.3%；两个模型几乎不会朝真实状态做正向信念修正，第三个仅 0.309。用自然语言直接给出真实状态可把 aligned 准确率拉到 44.0–78.6%，但仍有模型不优于恒定动作基线。2026 NeurIPS IAB。",
+      "tags": ["Voice Agent", "Benchmark", "Belief State", "Audio"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30797"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30797"}
+      ]
+    },
+    {
+      "title": "Latency Controllable Speech Enhancement",
+      "url": "https://arxiv.org/abs/2612.30650",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Hiroshi Sato, Takafumi Moriya, Tsubasa Ochiai, Marc Delcroix",
+      "abstract": "流式语音增强需要在几毫秒（助听设备）到数百毫秒（电话/离线）的不同延迟预算下工作，而多数神经网络只针对单一固定 lookahead 训练，多预算需部署多套完整模型。本文提出延迟可控语音增强框架：在因果增强模型上加入 Latency Control Adapters（LCA），通过改变可用未来上下文长度切换延迟；配合批内多延迟训练，单个 LCA 模型支持 7 种延迟模式，增强质量超过各延迟专用模型，推理 MACs 恒定，存储参数减少 76%。Interspeech 2026 接收。",
+      "tags": ["Speech Enhancement", "Streaming", "Low Latency"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30650"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30650"}
+      ]
+    },
+    {
+      "title": "RAESep: Shaping Latent Representations for Language-Queried Target Sound Extraction",
+      "url": "https://arxiv.org/abs/2612.30088",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Hao Ma, Xiao-Lei Zhang, Xuelong Li",
+      "abstract": "研究语言查询目标声音提取中音频表征的作用：在同一分离器架构下，三种自监督音频表征虽重建误差更高，却一致优于幅度谱。作者分析其对声音事件的表征能力、与自然语言描述的对齐度，并提出 RAESep——受限表征自编码器（C-RAE）加 flow-matching 分离器，用音频特征蒸馏、描述对齐、辅助目标提取三个辅助目标训练 C-RAE，以 12.5 Hz 低帧率编码 32 kHz 音频并保留语义线索。在五个数据集上显著优于纯声学自编码器基线和多种现有方法。",
+      "tags": ["Target Sound Extraction", "Self-Supervised", "Audio Representation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30088"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30088"},
+        {"label": "Demo", "url": "https://aisaka0v0.github.io/RAESep_demo/"}
+      ]
+    },
+    {
+      "title": "D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes",
+      "url": "https://arxiv.org/abs/2612.30171",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Kaimin Mao, Haitian Zhang, Mohan Liu, Addison Lin Wang",
+      "abstract": "针对多声源干扰与混响环境下「到达方向（DOA）偏离直达路径」导致传统音视导航失效的问题，提出方向解耦框架 D2AVN：TargetDOA 模块从复杂混合声中直接提取目标专属到达分布（借助成对的目标单独声学参考，保留环境传播），DREAM 模块结合局部几何与自运动历史将其重塑为奖励对齐的导航方向偏好，并配套在线声学渲染与强化学习训练。结果：一阶 Ambisonics 成功率 42.6%、双耳音频 26.4%；在双耳输入下较最强基线 MAGNet 的 SPL 高 54.4%、SNA 高 98.3%。ICLR 2027 接收。",
+      "tags": ["Audio-Visual Navigation", "Spatial Audio", "Embodied AI"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30171"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30171"}
+      ]
+    },
+    {
+      "title": "EpiGate: Epistemic Signal Gating via Mutual Cross-Reasoning Graphs for Noisy Embodied Audio-Visual Question Answering",
+      "url": "https://arxiv.org/abs/2612.29480",
+      "date": "2026-12-21 公布（10-31 提交，cross-list）",
+      "authors": "Xiangyu Kong, Yajing Zhou",
+      "abstract": "具身音视问答（AVQA）需融合空间音频与视觉定位目标，真实噪声与传感干扰会使 SAVVY 等 SOTA 流程方向定位精度大幅下降。受人类跨模态校验启发，提出 EpiGate：先构建粗略空间拓扑图锚定多模态观测，再在视觉观测与声学线索间执行双向互证循环（Mutual Cross-Reasoning），动态评估信号可靠性、消解跨模态冲突，作为区分视野内/外目标的显式决策边界。实验表明其在严重噪声下几乎恢复到干净数据水平的方向准确率。",
+      "tags": ["AVQA", "Spatial Audio", "Robustness"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.29480"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.29480"}
+      ]
+    },
+    {
+      "title": "Musical Concepts in the Latent Space of Symbolic Music LLMs",
+      "url": "https://arxiv.org/abs/2612.30933",
+      "date": "2026-12-21 公布（12-18 提交）",
+      "authors": "Federico Simonetta, J. J. Morgado-Vega 等",
+      "abstract": "用基于锚点的投影方法检验预训练符号音乐模型的嵌入空间是否隐含音乐语义维度：由少量标注样本构建一维轴并从投影位置预测目标值，比较 musif 手工特征与 ARIA、CLaMP3 的全局 MIDI 嵌入，评估创作年代、效价、唤醒度、音高四条连续轴。结果显示：嵌入在多数设置下秩相关更好且所需锚点更少（2–28 个样本即可暴露方向）——ASAP 年代 Spearman 0.93（手工特征 0.72），VG-MIDI 效价 0.76（0.50）、唤醒度 0.76（0.60），合成音高集 0.96。代码已开源。ICPRAM 2027 接收。",
+      "tags": ["Symbolic Music", "Latent Space", "Music LLM"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.30933"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.30933"},
+        {"label": "GitHub", "url": "https://github.com/LaudareProject/music_llm_understanding"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI 被曝为三星 Galaxy 开发专属「Hey ChatGPT」语音唤醒功能",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ldThIN1ZiOUFtMmM0M1VVRmtCdXFraC02OHQwbkF1TExUdS1EMno0SmJyV1RkOUNiRnFiRVQ0Sl8yVEtkaEpjZ01SdnI?oc=5",
+      "summary": "12 月 21 日，据 Android Authority 12 月 20 日报道（凤凰网科技、财联社、36Kr 等转载），OpenAI 被曝正在为三星 Galaxy 设备开发专属「Hey ChatGPT」语音唤醒功能。媒体对 ChatGPT 安卓应用 v1.2026.349 进行 APK 拆解，发现「Hey ChatGPT」「samsung_wakeword」「SamsungWakewordEntryPoint」等字符串，以及检测 Galaxy 设备是否支持该唤醒词的校验逻辑。若最终落地，用户无需打开应用或按键、直接说唤醒词即可调用，ChatGPT 将获得手机系统级语音入口。"
+    },
+    {
+      "title": "阿里云智能媒体服务人声克隆基础版升级为 CosyVoice 版本",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBDbE1VU09ITm4tSGdoTFhzb1lqQ2ppSkMwempHZ2JyWEh2dnhoRktQdFNaSjJaNS16dGdEMTZoU1gwMGwxYmlEUFMtZw?oc=5",
+      "summary": "12 月 21 日，阿里云发布智能媒体服务人声克隆基础版变更通知：基础版人声克隆将升级为 CosyVoice 版本，原基础版声音复刻服务停止提供；已复刻成功的声音不受影响，声音 ID 保持不变，可继续使用。"
+    }
+  ]
+}

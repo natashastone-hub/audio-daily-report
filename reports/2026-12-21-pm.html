@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-21-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-21-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月21日 (周一) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">8</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">2</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 21 日 09:30–14:00（北京时间）增量。arXiv：API 一级抓取（max_results=50）返回完整 50 条但最新仍为 12-17 批次；随后核查 arXiv 官方 recent 列表发现今日（Mon, 21 Dec 2026）已发布新公告——eess.AS 5 条、cs.SD 4 条（去重后 8 篇），均为此前日报未收录的新稿（多数 12-18 提交），已全部收录并逐篇读取摘要，标题均取自 arXiv 原文无截断。HuggingFace Daily Papers 12-21 榜单共 11 条，无 audio/speech 相关条目。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），命中均为 12-17/18 的 GPT-Live-1.2、Gemini Live/Duplex 1、Meta Muse Realtime Voice、Gemini Transcribe Live 1 等旧闻，已在前期日报收录。新闻侧通过 Google News RSS 多组中英文关键词滚动扫描并逐条核实，收录窗口内 2 条动态：OpenAI 被曝为三星 Galaxy 开发「Hey ChatGPT」语音唤醒（头条）、阿里云智能媒体服务人声克隆基础版升级为 CosyVoice 版本。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30247" target="_blank">Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Haoyuan Yang, Dongmei Wang, Yang Liu, Xiaohang Sun, Fanjie Kong, Zhu Liu, Rohith Mysore Vijaya Kumar, Yuzong Liu</span></div>
+      <div class="abstract">提出 COMUS：端到端会话式多说话人语音翻译（S2ST）框架，基于 Qwen3-Omni 改造 Thinker，以单条自回归流同时预测文本、说话人标签与 BiCodec 语音 token（替换原多 token 语音生成模块），在一次生成中完成带说话人归属的翻译与说话人一致的语音合成，并利用完整会话上下文。为此构建 SODA-SoulX 数据集，约 26K 小时中英配对、说话人一致的会话语音。在 AMI、AliMeeting 等真实会话数据上，英→中 / 中→英的 speaker-attributed ASR-BLEU 分别为 31.9 与 20.4，优于多数级联基线；噪声与重叠语音下翻译优势更明显，听测在说话人相似度、翻译准确度与会话自然度上均优于多数级联方案。ICLR 2027 接收。</div>
+      <div class="tags"><span class="tag">S2ST</span><span class="tag">Multi-Talker</span><span class="tag">Speaker-Attributed</span><span class="tag">Speech LLM</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30247" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30247" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.29967" target="_blank">PromptDub: Multimodal Director Prompts for Expressive Dubbing Resynthesis</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Waris Quamer, Fanjie Kong</span></div>
+      <div class="abstract">针对表现力配音重合成，提出 PromptDub 多模态「配音导演」流程：用视觉语言模型捕捉场景动态与角色情绪、音频语言模型提取发声表达线索，再由 LLM 融合为结构化、人类可编辑的自然语言导演提示（含全局情感与句内情感演进），输入基于 LLM 的 TTS 模型，无需新增声学或声码器骨干。另提出基于 DTW 的情感轨迹指标，评估合成语音的帧级情感时序一致性。在 MELD-ST 基准上，全局情感相似度提升至 0.90（基线 0.87），情感轨迹 DTW 距离最多降低 54%，人类 ABX 听测中 91% 偏好其情感与韵律对齐效果。IEEE SLT 2026 接收。</div>
+      <div class="tags"><span class="tag">Expressive TTS</span><span class="tag">Dubbing</span><span class="tag">Multimodal Prompt</span><span class="tag">Emotion</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.29967" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.29967" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30797" target="_blank">DUAL-AudioBench: Closed-Loop Evaluation of Belief-State Synchronization in Audio-Conditioned Voice Agents</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-16 提交）</span><span>👥 Seungho Lee, Aayush Singh, Arjun Bahuguna</span></div>
+      <div class="abstract">指出现有音频基准只打分终点结果，无法区分「过时信念 + 侥幸动作」与正确推理。提出 DUAL-AudioBench：84 个场景、42 组配对、14 个领域的回合制音频回放基准，配对分为 aligned / misaligned 两支，仅一个早期事实不同、改变隐藏结果，间隔后的语音与动作菜单完全相同；同时评估智能体的状态概率与所选动作。在 4,368 条轨迹、3 个音频模型上失败呈不对称：misaligned 分支最终动作准确率 39.3–60.7%，而 aligned 分支（正确动作只是关闭请求）准确率骤降至 4.8–33.3%；两个模型几乎不会朝真实状态做正向信念修正，第三个仅 0.309。用自然语言直接给出真实状态可把 aligned 准确率拉到 44.0–78.6%，但仍有模型不优于恒定动作基线。2026 NeurIPS IAB。</div>
+      <div class="tags"><span class="tag">Voice Agent</span><span class="tag">Benchmark</span><span class="tag">Belief State</span><span class="tag">Audio</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30797" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30797" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30650" target="_blank">Latency Controllable Speech Enhancement</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Hiroshi Sato, Takafumi Moriya, Tsubasa Ochiai, Marc Delcroix</span></div>
+      <div class="abstract">流式语音增强需要在几毫秒（助听设备）到数百毫秒（电话/离线）的不同延迟预算下工作，而多数神经网络只针对单一固定 lookahead 训练，多预算需部署多套完整模型。本文提出延迟可控语音增强框架：在因果增强模型上加入 Latency Control Adapters（LCA），通过改变可用未来上下文长度切换延迟；配合批内多延迟训练，单个 LCA 模型支持 7 种延迟模式，增强质量超过各延迟专用模型，推理 MACs 恒定，存储参数减少 76%。Interspeech 2026 接收。</div>
+      <div class="tags"><span class="tag">Speech Enhancement</span><span class="tag">Streaming</span><span class="tag">Low Latency</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30650" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30650" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30088" target="_blank">RAESep: Shaping Latent Representations for Language-Queried Target Sound Extraction</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Hao Ma, Xiao-Lei Zhang, Xuelong Li</span></div>
+      <div class="abstract">研究语言查询目标声音提取中音频表征的作用：在同一分离器架构下，三种自监督音频表征虽重建误差更高，却一致优于幅度谱。作者分析其对声音事件的表征能力、与自然语言描述的对齐度，并提出 RAESep——受限表征自编码器（C-RAE）加 flow-matching 分离器，用音频特征蒸馏、描述对齐、辅助目标提取三个辅助目标训练 C-RAE，以 12.5 Hz 低帧率编码 32 kHz 音频并保留语义线索。在五个数据集上显著优于纯声学自编码器基线和多种现有方法。</div>
+      <div class="tags"><span class="tag">Target Sound Extraction</span><span class="tag">Self-Supervised</span><span class="tag">Audio Representation</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30088" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30088" target="_blank">🔗 PDF</a> <a href="https://aisaka0v0.github.io/RAESep_demo/" target="_blank">🔗 Demo</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30171" target="_blank">D2AVN: Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Kaimin Mao, Haitian Zhang, Mohan Liu, Addison Lin Wang</span></div>
+      <div class="abstract">针对多声源干扰与混响环境下「到达方向（DOA）偏离直达路径」导致传统音视导航失效的问题，提出方向解耦框架 D2AVN：TargetDOA 模块从复杂混合声中直接提取目标专属到达分布（借助成对的目标单独声学参考，保留环境传播），DREAM 模块结合局部几何与自运动历史将其重塑为奖励对齐的导航方向偏好，并配套在线声学渲染与强化学习训练。结果：一阶 Ambisonics 成功率 42.6%、双耳音频 26.4%；在双耳输入下较最强基线 MAGNet 的 SPL 高 54.4%、SNA 高 98.3%。ICLR 2027 接收。</div>
+      <div class="tags"><span class="tag">Audio-Visual Navigation</span><span class="tag">Spatial Audio</span><span class="tag">Embodied AI</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30171" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30171" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.29480" target="_blank">EpiGate: Epistemic Signal Gating via Mutual Cross-Reasoning Graphs for Noisy Embodied Audio-Visual Question Answering</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（10-31 提交，cross-list）</span><span>👥 Xiangyu Kong, Yajing Zhou</span></div>
+      <div class="abstract">具身音视问答（AVQA）需融合空间音频与视觉定位目标，真实噪声与传感干扰会使 SAVVY 等 SOTA 流程方向定位精度大幅下降。受人类跨模态校验启发，提出 EpiGate：先构建粗略空间拓扑图锚定多模态观测，再在视觉观测与声学线索间执行双向互证循环（Mutual Cross-Reasoning），动态评估信号可靠性、消解跨模态冲突，作为区分视野内/外目标的显式决策边界。实验表明其在严重噪声下几乎恢复到干净数据水平的方向准确率。</div>
+      <div class="tags"><span class="tag">AVQA</span><span class="tag">Spatial Audio</span><span class="tag">Robustness</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.29480" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.29480" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.30933" target="_blank">Musical Concepts in the Latent Space of Symbolic Music LLMs</a></h4>
+      <div class="meta"><span>📅 2026-12-21 公布（12-18 提交）</span><span>👥 Federico Simonetta, J. J. Morgado-Vega 等</span></div>
+      <div class="abstract">用基于锚点的投影方法检验预训练符号音乐模型的嵌入空间是否隐含音乐语义维度：由少量标注样本构建一维轴并从投影位置预测目标值，比较 musif 手工特征与 ARIA、CLaMP3 的全局 MIDI 嵌入，评估创作年代、效价、唤醒度、音高四条连续轴。结果显示：嵌入在多数设置下秩相关更好且所需锚点更少（2–28 个样本即可暴露方向）——ASAP 年代 Spearman 0.93（手工特征 0.72），VG-MIDI 效价 0.76（0.50）、唤醒度 0.76（0.60），合成音高集 0.96。代码已开源。ICPRAM 2027 接收。</div>
+      <div class="tags"><span class="tag">Symbolic Music</span><span class="tag">Latent Space</span><span class="tag">Music LLM</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.30933" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.30933" target="_blank">🔗 PDF</a> <a href="https://github.com/LaudareProject/music_llm_understanding" target="_blank">🔗 GitHub</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>OpenAI 被曝为三星 Galaxy 开发专属「Hey ChatGPT」语音唤醒功能</h4>
+      <p>12 月 21 日，据 Android Authority 12 月 20 日报道（凤凰网科技、财联社、36Kr 等转载），OpenAI 被曝正在为三星 Galaxy 设备开发专属「Hey ChatGPT」语音唤醒功能。媒体对 ChatGPT 安卓应用 v1.2026.349 进行 APK 拆解，发现「Hey ChatGPT」「samsung_wakeword」「SamsungWakewordEntryPoint」等字符串，以及检测 Galaxy 设备是否支持该唤醒词的校验逻辑。若最终落地，用户无需打开应用或按键、直接说唤醒词即可调用，ChatGPT 将获得手机系统级语音入口。 <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE1ldThIN1ZiOUFtMmM0M1VVRmtCdXFraC02OHQwbkF1TExUdS1EMno0SmJyV1RkOUNiRnFiRVQ0Sl8yVEtkaEpjZ01SdnI?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>阿里云智能媒体服务人声克隆基础版升级为 CosyVoice 版本</h4>
+      <p>12 月 21 日，阿里云发布智能媒体服务人声克隆基础版变更通知：基础版人声克隆将升级为 CosyVoice 版本，原基础版声音复刻服务停止提供；已复刻成功的声音不受影响，声音 ID 保持不变，可继续使用。 <a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBDbE1VU09ITm4tSGdoTFhzb1lqQ2ppSkMwempHZ2JyWEh2dnhoRktQdFNaSjJaNS16dGdEMTZoU1gwMGwxYmlEUFMtZw?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-21-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
