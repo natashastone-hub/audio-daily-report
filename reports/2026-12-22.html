@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-22</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-22</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月22日 (周二) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">6</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 21 日 09:30–12 月 22 日 09:34（北京时间）增量。arXiv 论文：一级抓取（max_results=50）成功返回完整 50 条，最新批次仍为 12-18 提交；交叉核验 arXiv 官方 recent 列表（eess.AS、cs.SD），最新公告日仍为 Mon, 21 Dec 2026（eess.AS 5 条、cs.SD 4 条，去重后 8 篇），该批次已在 12-21 午报全部收录，无漏稿；12-22 当日新公告在 09:34 尚未发布，故本期无新论文。HuggingFace Daily Papers 12-21 榜单共 36 条，无 audio/speech 相关条目；12-22 榜单尚未生成。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词，窗口内无新语音模型发布，命中内容仍为 GPT-Live-1.2、Gemini Live 1/Duplex 1、Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS 多组关键词滚动扫描：本期头条为 Mistral 发布 Voxtral 3.1 音频模型家族（4 款 STT/TTS 模型进入公开预览，Voxtral Mini TTS 3.1 盲测榜升至第 3），另收录南京大学开源 MiniSkydive、8,979 参数 TTS 塞进 2.8 kB 二维码、ClearCast AI 聆听设备、Haas-ja v1.5、Grok Bot 通话转交共 6 条动态。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>Mistral 发布 Voxtral 3.1 音频模型家族：4 款 STT/TTS 模型进入公开预览，Mini TTS 3.1 盲测升至第 3</h4>
+      <p>12 月 21 日，Mistral 宣布 Voxtral 3.1 音频家族四款模型在 Mistral API 与 AI Studio 进入公开预览：voxtral-mini-tts-3-1 支持 39 种语言、50 多种方言和 43 个预设声音（新增 7 个），提供即时/专业声音克隆与实时流式生成，新增显式语言强制、voice_locale、[pause]/[pause=long] 停顿标签、1.0–4.0 表现力调节和 phoneme_hints；三款转写模型为 Mini Transcribe 3.1（54 语言，$0.0035/分钟）、Small Transcribe 3.1（$0.004/分钟）与 Mini Transcribe Realtime 3.1（延迟低于 500ms，$0.008/分钟）。Artificial Analysis 盲测中 voxtral-mini-tts-3-1 在 Provider Voice 赛道从上一代第 23 名升至第 3（Elo 1344），且价格保持每百万字符 $13 不变，为前五最低；官方称在 21 语种测试中优于 ElevenLabs Scribe v3。 <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPb0VONHFmN2lfRngyYl9TVDNERENyM1lnTDhGUmR3T2xTSEdWcmE4b3lfaDU2cHdVNy11THk4eTVOTWc2MXRkSXdlXy1YWEJwcUZYQ3JMLWM3a0VOMC10M1ZSbDJEM040am1DTkFYQmU1N0tRb3lDNnBqcUZlTEJZbmx5WVI0NUdXVk1HTkpmYlJVZEtpNGc?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>南京大学 MiG 组开源 MiniSkydive：实时语音控制的桌面智能体</h4>
+      <p>12 月 21 日，Pandaily 报道南京大学 MiG 研究组开源 MiniSkydive，一个实时语音控制的桌面智能体，可通过语音指令直接操作桌面完成工作流。此前 OpenAI「Skydive」语音控制电脑引发关注，开源社区随后快速跟进，语音驱动桌面 Agent 的开放生态正在形成。 <a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQLU9pQjhyUHl4cllvc25MU0dnOVNGWFVRU3k2bTdnd1JfTE9tSnR6QVBZU3JMcFpsVE9lSDlxckQ3R2tYRXZWdkt6NTdPR2FwUjdxekx4dXlUNHdJa2Z4UlpkSjlJRTF6MkphUk1HNFVFd0RNWm1RYTVzclVwSm1Td2ZzWmZhcXpSSDdFc0xxZXFhTU9FUVE?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>开发者把 8,979 参数神经 TTS 模型塞进 2.8 kB 二维码，3 美元 ESP32 实现实时离线语音合成</h4>
+      <p>12 月 21 日，Wccftech 报道有开发者把整个 8,979 参数的神经 TTS 模型压缩进一张 2.8 kB 的二维码中，可在 3 美元的 ESP32 微控制器上实现实时、离线的语音合成。极小的模型体量与二维码直接分发的形式，为端侧低功耗语音交互提供了新的极限样本。 <a href="https://news.google.com/rss/articles/CBMimwJBVV95cUxQaHZRWUc3ekhLa05OSS1UM2tBY2FxOUpiaDFNVkNKbGJZNjlfNE4yTFBFY19lVFRBUFQwWUVCcW9HaDFQaGIyXzRpTEtWWjFqRkJ6TnVaczRyS25mc20tZElsX0JwRVZmUjZPV0N2T19DSktrVzdHWFlHTHRSVDhlY0E4ZTQtbWx6ampiZEVQM0F6cFloSTlXZGpsUE42b0l4aFVjSkVvckFYNXJOWDdwbER4bHNVWXI4RDFmejE1U29naWFyOE1BUkdEVkROREFRbGxONFhpbE5YcktPbVNHaFJkc05nMEpvZk0takZEbWxOa2JyWkNHcHN2anJYMFBYOXZNMFZyRWVRQXNHRVFET2plR0c5SWl3T0tN0gGgAkFVX3lxTE5OZTBTVWlMWmU5YjRHazd5UjJGd1cxcE13VkFNYThsU1dwdnRRRENrT1hIN00tV2N6d0ZoWmVKcGRpSjF6Y3AwWlF0ZFNQSGhsZndwdFluQ2VHTmVPT3JnSHFVSmhMZkFhaVhpc216MkdnY2g5Rzh3ZFVadjhLb1RjWF9nS3owejVMSFZQSnVwNElFQmNXX0RxTEk5VERxejdvMmVMTi1XcWdOYk95YVVfSWU3TzFTbEVVWm1IWHBiS3ljT0FabkRwdk4tSGI1UlJMbjM3OTRTQzE3dUpOQVVYVzZ4elMxRC05VE5iNVA5TWJuRkpEbG85ZU1QeUhsYVhHWjVqWWs2WFpfbm5MWno2VHRLYVNXRzhoRWxpc240RA?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>ClearCast 推出 AI 聆听设备：主打从环境声中隔离人声</h4>
+      <p>12 月 22 日，The Hearing Review 报道 ClearCast 推出 AI 驱动的聆听辅助设备（Listening Aids），核心能力是从嘈杂环境中隔离人声、增强目标说话人语音。该产品面向听障及辅听场景，把语音分离与增强技术带入消费级可穿戴硬件。 <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxQd1JNU2ZZbVN1R3FJc3gyUnJ2cGE3VHBlTDI0dHNxYUgzdkotSF9BdktvOVVEN0ZUdTVjajJQY2ZLY211cWMzWUx4X3ZrbG9RMkozZHRTY2otY3BwQ1B4NWRXdUdhNGhCaWdPS0tRbkxzelBzM2Q4TmI5TjRZLWd5N0ZoVExobHNKSHZHY19uSXZSeWhLQUVlRTFHX08wUkpCMm9FQ1BXZ1E1Zkc3bGZvd09weEtsQURGU29NODNhN00wZ3I5Y1h0Q2ptdVVGRk9md1VSQ2VTZzlma2RnUGxmN3dpSlEtUFFWMlE?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>GIGAZINE：日语转写 AI「Haas-ja」发布 v1.5，改进识别精度并支持实时转写与特定说话人识别</h4>
+      <p>12 月 21 日，GIGAZINE 报道日语语音转写 AI「Haas-ja」发布 v1.5 版本，识别精度进一步提升，并新增实时转写（Real-time transcription）与针对特定说话人的语音识别能力，面向日语场景的转写与对话应用。 <a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1ObDF4bWp3aTR1VlRuN2RpMG1MUUVhcmctX2VfSXMyRFNNdVZpbGRpWUpEcnZoM0xnaDlKR1otZ2lsYWpFN1ZfQmJzUkxzemx2QUo1SEVWZndJeXRvWVRiLXVJektDc0thM3hR?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Grok Bot 支持在 iPhone 上把实时通话转交给另一个 bot</h4>
+      <p>12 月 21 日，Tesla North 报道 Grok Bot 在 iPhone 上演示了实时通话转交能力：通话中的 bot 可把正在进行的语音对话交给另一个 bot 继续处理，开启了多语音智能体协作通话的用法。目前仅有一则演示，缺少规格与可用性细节。 <a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE45Y2RFaDRWWWRDSFFsWDVsbndiSV9obTg1UUdLTVVXZXROUlRqc0FaTzkzcXRiT2h2dzFtQjI0aDVQNFJsX21ySmY4OUJUNzBEU09SYURDUmw5M0pTVGR6OEJLTlpqSmttWGJtVXhiOGlUWGpoMHdFZg?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-22') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
