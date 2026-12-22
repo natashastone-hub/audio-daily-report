@@ -1,0 +1,11 @@
+{
+  "note": "本期覆盖 12 月 22 日 09:30–14:00（北京时间）增量。arXiv：API 一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新一条为 12-21 07:08 UTC 提交的 2612.34177（FlowVQ），窗口内无新提交；交叉核验 arXiv 官方 recent 列表（eess.AS、cs.SD），最新公告日仍为 Mon, 21 Dec 2026（eess.AS 5 条、cs.SD 4 条，去重后 8 篇），该批次已在 12-21 午报全部收录，12-22 新公告批次尚未发布，故本期无论文。HuggingFace Daily Papers 12-22 榜单共 11 条，无 audio/speech 相关条目。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），窗口内无新语音模型发布，命中均为 GPT-Live-1.2、Gemini Live 1/Duplex 1、Gemini Transcribe Live 1、Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS（中英文多组关键词）+ Bing News RSS 滚动扫描并逐篇核实原文发布时间：窗口内仅 1 条全新且与语音/音频直接相关的动态已收录——VoxAssure 对 11 款商用 AI 声音做澳大利亚地名读音审计、人工盲听推翻 56 条自动评测结论；其余窗口内条目均为旧闻的后续转述或已收录内容（GPT-Live-1.2 付费档上线/澳洲推广、三星 Galaxy「Hey ChatGPT」唤醒词、2.8 kB 二维码 TTS 的中文转述、Claude Quick Write 泰国报道），Kapture 印地语语音模型（12-21 发布）、Caramel-2 TTS（12-22 08:00）等均在本窗口之前，不重复收录。",
+  "papers": [],
+  "news": [
+    {
+      "title": "VoxAssure 人工盲听推翻 56 条 AI 声音评测结论：11 款商用 TTS 读错澳洲地名，自动打分却全部放行",
+      "url": "https://www.voiceoverherald.com/ai-voices-australian-place-names-ear-audit-56-passes-overturned/",
+      "summary": "12 月 22 日 10:20（北京时间），Voice Over Herald 报道墨尔本语音评测公司 VoxAssure 对 11 款商用 AI 声音做的澳大利亚地名读音测试被人工复核大面积推翻：其自动流程用语音识别把 TTS 朗读转写、比对地名即算通过，但两名盲听者重听后共推翻 56 条结论（首轮 22 条、次轮 34 条），且全部由「通过」改为「不通过」，无一反向。问题根源在于 ASR 会依据上下文（如句中出现 Melbourne、Chapel Street）自动「纠错」补全 Prahran 等地名，导致转写看似干净而实际发音错误——亚马逊 Nova Sonic、微软 Azure AI Speech、Inworld TTS-2 都把 Prahran 读成 par-un/pra-un/pa-run，Google Gemini 3.8 Live 把 Woolloomooloo 读成 wulla-mulla-loo、Goondiwindi 读成 gone-da-windy。Goondiwindi 与 Mooloolaba 各被改判 7 次、Mandurah 6 次；ElevenLabs Eleven v4 Turbo 在 50 题中由 49 降到 47，仍是 11 款中唯一同时通过整套澳洲测试与实时通话时延门槛的声音。该案例被视为「用 ASR 评估 TTS 读音」方法论的警示。"
+    }
+  ]
+}

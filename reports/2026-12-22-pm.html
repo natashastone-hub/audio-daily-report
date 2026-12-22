@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-22-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-22-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月22日 (周二) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 22 日 09:30–14:00（北京时间）增量。arXiv：API 一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新一条为 12-21 07:08 UTC 提交的 2612.34177（FlowVQ），窗口内无新提交；交叉核验 arXiv 官方 recent 列表（eess.AS、cs.SD），最新公告日仍为 Mon, 21 Dec 2026（eess.AS 5 条、cs.SD 4 条，去重后 8 篇），该批次已在 12-21 午报全部收录，12-22 新公告批次尚未发布，故本期无论文。HuggingFace Daily Papers 12-22 榜单共 11 条，无 audio/speech 相关条目。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），窗口内无新语音模型发布，命中均为 GPT-Live-1.2、Gemini Live 1/Duplex 1、Gemini Transcribe Live 1、Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS（中英文多组关键词）+ Bing News RSS 滚动扫描并逐篇核实原文发布时间：窗口内仅 1 条全新且与语音/音频直接相关的动态已收录——VoxAssure 对 11 款商用 AI 声音做澳大利亚地名读音审计、人工盲听推翻 56 条自动评测结论；其余窗口内条目均为旧闻的后续转述或已收录内容（GPT-Live-1.2 付费档上线/澳洲推广、三星 Galaxy「Hey ChatGPT」唤醒词、2.8 kB 二维码 TTS 的中文转述、Claude Quick Write 泰国报道），Kapture 印地语语音模型（12-21 发布）、Caramel-2 TTS（12-22 08:00）等均在本窗口之前，不重复收录。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>VoxAssure 人工盲听推翻 56 条 AI 声音评测结论：11 款商用 TTS 读错澳洲地名，自动打分却全部放行</h4>
+      <p>12 月 22 日 10:20（北京时间），Voice Over Herald 报道墨尔本语音评测公司 VoxAssure 对 11 款商用 AI 声音做的澳大利亚地名读音测试被人工复核大面积推翻：其自动流程用语音识别把 TTS 朗读转写、比对地名即算通过，但两名盲听者重听后共推翻 56 条结论（首轮 22 条、次轮 34 条），且全部由「通过」改为「不通过」，无一反向。问题根源在于 ASR 会依据上下文（如句中出现 Melbourne、Chapel Street）自动「纠错」补全 Prahran 等地名，导致转写看似干净而实际发音错误——亚马逊 Nova Sonic、微软 Azure AI Speech、Inworld TTS-2 都把 Prahran 读成 par-un/pra-un/pa-run，Google Gemini 3.8 Live 把 Woolloomooloo 读成 wulla-mulla-loo、Goondiwindi 读成 gone-da-windy。Goondiwindi 与 Mooloolaba 各被改判 7 次、Mandurah 6 次；ElevenLabs Eleven v4 Turbo 在 50 题中由 49 降到 47，仍是 11 款中唯一同时通过整套澳洲测试与实时通话时延门槛的声音。该案例被视为「用 ASR 评估 TTS 读音」方法论的警示。 <a href="https://www.voiceoverherald.com/ai-voices-australian-place-names-ear-audit-56-passes-overturned/" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-22-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
