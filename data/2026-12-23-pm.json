@@ -1,0 +1,565 @@
+{
+  "note": "本期覆盖 12 月 23 日 09:30–14:00（北京时间）增量。arXiv：API 一级抓取（max_results=50）首次被限流（Rate exceeded），重试后成功返回完整 50 条且标题无截断；最新一批为 12-23 公布的周三新公告批次，共 23 篇增量（2612.35814–2612.37696），均在 12-22 12-21 提交，此前 12-23 早报的 12-22 公告批次未包含，全部纳入筛选，剔除 1 篇非音频论文（2612.37616 证据接地），收录 22 篇。HuggingFace Daily Papers 12-23 榜单共 20 条，仅 MiniSkydive 提及 audio（全双工计算机操作智能体，非语音模型），未单独收录。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），窗口内无新语音模型发布，命中均为 GPT-Live-1.2/Gemini Live 1/Duplex 1/Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS（中英文 13 组关键词）+ Bing News RSS 交叉扫描，并用 Google/Bing 均只命中窗口内 1 条全新音频动态——LG Uplus 车载 AI 语音代理 ixi Driving 发布（12-23）；Bodhan AI 27 语种语音模型、xMEMS×Cirrus 音频平台、Canva Dream Lab 接 ElevenLabs、Ruochen Wang 离职等均为数日前旧闻的当日转述，不重复收录。",
+  "papers": [
+    {
+      "title": "LAST: Towards Unifying Voice Conversion and Speaker Anonymization Across Languages",
+      "url": "https://arxiv.org/abs/2612.37696",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Yudong Li, Junwen Qiu, Yingda Shen, Ruixiang Hang, Ruihai Jing, Zhizheng Wu",
+      "abstract": "把说话人匿名化（SA）与声音转换（VC）统一为一个自监督的说话人变换问题。作者指出：SA 要让语音无法链接到源说话人，VC 则要转向目标身份；简单把匿名化机制移植到 VC 会带来对训练语言的过拟合。LAST 在自监督重建目标中加入「源不相似」的变换约束，让模型只操纵说话人身份而不与语言特定模式纠缠。在多种生成范式与自监督语音表征上同时提升 VC 与 SA，并在训练中未见的语言上保持可懂度与泛化。AAAI 2027 接收，项目页开源。",
+      "tags": [
+        "Voice Conversion",
+        "Speaker Anonymization",
+        "Multilingual",
+        "Self-Supervised"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37696"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37696"
+        },
+        {
+          "label": "项目页",
+          "url": "https://amphionteam.github.io/LAST"
+        }
+      ]
+    },
+    {
+      "title": "AnyEnhance2: Controlling Generative Freedom for Faithful and Universal Audio Restoration",
+      "url": "https://arxiv.org/abs/2612.37562",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Junan Zhang, Chong Jing, Jing Yang, Yingda Shen, Yuancheng Wang, Fan Fan et al.",
+      "abstract": "面向语音、歌声与音乐的单一模型通用音频修复，核心是抑制生成模型的「幻觉」、控制生成偏离输入的程度。方法包含两点：Headroom-Anchored RL 按领域分别跟踪奖励，奖励信号不可靠时回退到稳定监督目标；Condition-Swap Guidance（CSG）用输入自身条件片段的置换副本替代 CFG 的空参考，使引导方向既感知结构又保留退化输入中的证据。500M flow-matching 单模型把退化输入 MOS 从 2.55 提升到 4.12（六个测试集），音乐频谱保真与美学评分均达最佳；CSG 还可迁移到离散 token 语音增强模型。ICLR 2027。",
+      "tags": [
+        "Audio Restoration",
+        "Flow Matching",
+        "RL Post-training",
+        "Guidance"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37562"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37562"
+        }
+      ]
+    },
+    {
+      "title": "Leveraging Anonymized Domain Specific Data To Improve Denoising in Spontaneous Speech",
+      "url": "https://arxiv.org/abs/2612.37452",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Pritish Chandna, Jordi Janer",
+      "abstract": "现有语音降噪模型的训练数据多为叙述型语音，导致降噪器常把自发性语音中的长段喊叫、大笑、歌唱等非语音人声当成噪声抹掉。作者利用匿名的用户主动授权（opt-in）数据收集，对若干 SOTA 降噪模型做微调，证明领域特定的匿名数据可以提升通用数据驱动模型的降噪表现。",
+      "tags": [
+        "Speech Denoising",
+        "Spontaneous Speech",
+        "Data-Centric"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37452"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37452"
+        }
+      ]
+    },
+    {
+      "title": "Cross-corpus prediction collapse in speech emotion recognition: a class-average shift, and what it implies for normalisation",
+      "url": "https://arxiv.org/abs/2612.37347",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Jie Dong, Mahdi Zareei",
+      "abstract": "研究跨语料语音情感识别中的「预测塌缩」（模型把绝大多数语音判为同一类）。作者把目标域与源域的特征均值差精确分解为类别比例部分和类别均值偏移部分，在 18 个语料、8 种语言、306 个源-目标对、22 种模型配置上发现：塌缩由类别均值偏移而非类别先验变化主导，先验校正无法消除；用无标签语音的均值做中心化可在所有配置下提升 UAR（+0.054 至 +0.097），并在线性头上几乎消除塌缩。拟投稿 INTERSPEECH 2027。",
+      "tags": [
+        "Speech Emotion Recognition",
+        "Domain Shift",
+        "Normalization"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37347"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37347"
+        }
+      ]
+    },
+    {
+      "title": "TEA: Trusted Evaluation through Attestation for Verifiable Distributed Speech Model Benchmarking",
+      "url": "https://arxiv.org/abs/2612.37299",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Jing Peng, Lizheng Wang, Bowen Wang, Hanqi Li, Ruichen Sun, Yuncong Hu et al.",
+      "abstract": "面向分布式语音模型评测的可验证框架。集中式评测控制强但算力与集成成本高，分布式评测易扩展却缺乏「确实按规范流程执行」的可验证证据。TEA 借助可信执行环境（TEE）而非全流程密码学证明，把评测配置、原始输出与分数绑定到一次覆盖推理与评分的远程证明运行上，提供可验证的执行溯源。在 Whisper tiny.en 原型上可检测未授权修改，运行时开销 17.68%，WER 不变；并在 Whisper small 与 Qwen3-ASR-0.6B 上检验跨模型敏感性。",
+      "tags": [
+        "Benchmarking",
+        "Trusted Execution",
+        "ASR Evaluation"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37299"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37299"
+        }
+      ]
+    },
+    {
+      "title": "An end-to-end speech accent recognition method based on hybrid CTC/attention transformer ASR",
+      "url": "https://arxiv.org/abs/2612.37259",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Qiang Gao, Haiwei Wu, Yanqing Sun, Yitao Duan",
+      "abstract": "在端到端 Transformer ASR 框架内做口音识别：先用 hybrid CTC/attention 方式预训练 ASR 模型以注入发音与语言学知识，再把口音标签插入输出词表、用带口音语音数据微调网络。在 Interspeech 2020 带口音英语识别挑战赛上，测试集准确率 72.39%、开发集 80.98%，大幅超过基线，在该挑战的口音识别任务中排名第二。",
+      "tags": [
+        "Accent Recognition",
+        "ASR",
+        "CTC/Attention"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37259"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37259"
+        }
+      ]
+    },
+    {
+      "title": "dots.scribe Technical Report",
+      "url": "https://arxiv.org/abs/2612.37240",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Yufeng Ma, Jing Peng, Junfeng Tian, Da Zheng, Bohan Li, Hankun Wang et al.",
+      "abstract": "端到端双语（中英）说话人归属语音识别（SA-ASR）模型，由 Qwen3-Omni-30B-A3B-Instruct 微调而来：0.65B 音频塔 + 30B 参数（3B 激活）MoE 语言模型，单次前向即可处理 2–8 人对话，无需滑窗，在 64K 上下文内可外推到 12+ 说话人、约 25–30 分钟录音。提出交错小数时间戳实现时间定位而无需扩充词表，并用 GSPO-token（Rollout Routing Replay + 截断重要性修正 IcePOP）后训练 MoE。除标准转写与说话人日志指标外，还引入帧级重叠 F1（ovF1）与 0.6 秒持续重叠召回（SOR@0.6s）。CHiME-8 NOTSOFAR-1 单通道盲测达 23.25% tcpWER@5s、5.43% DER@0.25s；在 AMI、AliMeeting、AISHELL-4 的六个双语会议切分及 18 类对话场景 OOD 集上取得 SOTA 的联合转写与日志精度，重叠语音指标全面领先。代码、模型与主页开源。",
+      "tags": [
+        "Speaker-Attributed ASR",
+        "Multilingual",
+        "Overlapping Speech",
+        "MoE"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37240"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37240"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/studio-dots-ai/dots.scribe"
+        }
+      ]
+    },
+    {
+      "title": "Preference-Optimised Music Mastering under Degradation Chains",
+      "url": "https://arxiv.org/abs/2612.37037",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Ambuj Mehrish, Abhinaba Roy, Dorien Herremans",
+      "abstract": "针对音乐母带与修复，训练数据从单一退化改为 1–8 段级联退化（均值 4.8，来自 24 种退化类型，多取自六类制作场景），并加入直通样本让模型学会不改动已良好母带的音乐。在该退化链上训练 PRISM——一个指令条件化的 rectified flow，直接由退化潜变量映射到参考母带；仅匹配参考不足以保证制作质量，因此再做一轮离线偏好优化，按预测制作质量（PQ）与到参考的 mel-SSIM 对自身采样排序。在留出退化链上 mel-SSIM 提升 +0.112（对照 +0.002），对已母带输入保持率 0.98（对照 0.82）；574 首真实低质量发行曲预测 PQ 由 5.36 升至 5.87，79.3% 曲目改善。ICLR 2027。",
+      "tags": [
+        "Music Mastering",
+        "Audio Restoration",
+        "Rectified Flow",
+        "Preference Optimization"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.37037"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.37037"
+        },
+        {
+          "label": "Demo",
+          "url": "https://msonic793.github.io/PRISM-Website/"
+        }
+      ]
+    },
+    {
+      "title": "Mean, Attention, Classification Token, or Statistics? Comparing Acoustic Pooling for Automated Speaking Assessment",
+      "url": "https://arxiv.org/abs/2612.36931",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Nhan Phan, Mikko Kurimo",
+      "abstract": "系统比较自动口语评估中五种声学池化算子：均值（M）、均值+标准差（M-SD）、可学习查询注意力池化、分类 token（CLS）池化，以及 CLS 与 M-SD 的混合（CLS-M-SD），每种用 10 个随机种子评估。在英语 Speak & Improve 2025 上 CLS-M-SD 无需手工特征即达平均测试 RMSE 0.363，与带手工特征的原始 CASA 持平；在 OpenEnded 上取得最佳流畅度相关，在芬兰语 DigiTala 上也保持领先。支持把可学习与统计摘要结合作为鲁棒选择。",
+      "tags": [
+        "Speaking Assessment",
+        "Pooling",
+        "Speech Representation"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36931"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36931"
+        }
+      ]
+    },
+    {
+      "title": "RAPID: Relaxed Acceptance for KL-Bounded Speculative Decoding with Target-Trajectory Distillation in Text-to-Speech",
+      "url": "https://arxiv.org/abs/2612.36890",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Seungbeom Kim, Junwon Moon, Hoseong Ahn, Yoonji Park, Kyuhong Shim",
+      "abstract": "针对 LLM 式 TTS 中投机解码严格验证导致接受率低的问题，把松弛投机解码建模为 KL 散度约束下的接受率最大化，推导该预算内的最优接受准则；并通过对目标模型生成轨迹的蒸馏训练草稿模型，使其与推理时上下文对齐。实验取得相对纯目标推理最高 1.96 倍加速，速度-质量权衡优于已有松弛方法。代码开源。",
+      "tags": [
+        "TTS",
+        "Speculative Decoding",
+        "Inference Acceleration"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36890"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36890"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/slpr-lab/RAPID"
+        }
+      ]
+    },
+    {
+      "title": "FineCtrl-TTS: Fine-Grained Evaluation and Control for Customer-Service Speech Synthesis",
+      "url": "https://arxiv.org/abs/2612.36760",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Yueyi Chen, Xitong Chen, Yichen Xu, Kai Chang, Yizhou Peng, Changsong Liu et al.",
+      "abstract": "面向客服 TTS 的模型无关细粒度评估与控制框架：句级风格与语速指令 + token 对齐的非语言事件标签，并构建 FineCustomer（3,135 条结构化训练对、1,000 条留出评测），提出可审计的 ContextualHL 评测协议，分别评估风格遵循、非语言事件实现与对话呈现。在 CosyVoice3 上微调后，ContextualHL 平均分在 RealWorld 与 SeedBench 上分别从 0.54/0.43 提升到 0.78/0.74，而传统感知质量与说话人相似度指标几乎不变，说明此前基准遗漏了这些细粒度行为差异。",
+      "tags": [
+        "TTS",
+        "Controllable Synthesis",
+        "Evaluation",
+        "Customer Service"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36760"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36760"
+        }
+      ]
+    },
+    {
+      "title": "Right Tool for the Right Task: Detecting Emotive Deepfakes using Emotive Features",
+      "url": "https://arxiv.org/abs/2612.36670",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Magdalena Gołębiowska, Piotr Kawa, Horia Cucu, Nicolas Müller, Piotr Syga",
+      "abstract": "研究带情感表达之语音深伪的检测：在冻结的自监督语音表征上融合情感聚焦嵌入，仅训练一个融合层与分类头（单阶段）。在 EmoSpoof-TTS 上简单拼接融合即达 8.27% EER；在 EmoFake 上共注意力融合将 EER 降至 1.59%（En→En）、0.53%（Zh→Zh）、2.52%（Zh→En）、1.20%（En→Zh），跨语言鲁棒，Zh→Zh 相对此前 SOTA 降低 47.77%。",
+      "tags": [
+        "Deepfake Detection",
+        "Emotion",
+        "Self-Supervised Speech"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36670"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36670"
+        }
+      ]
+    },
+    {
+      "title": "Skydive-Neo: An Open-Source Native Full-Duplex Voice Computer-Use Agent",
+      "url": "https://arxiv.org/abs/2612.36607",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Qize Yu, Yue Chen, Hongming Chen, Ziteng Cui, Minghua He, Haojun Zhang et al.",
+      "abstract": "开源的原生全双工语音计算机操作智能体：在冻结的 27B VLM 上联合对齐因果音频适配器与槽位选择性 CrossLink 端口（仅 0.43% VLM 端口、零附加延迟），共享一条交错 128K 因果主干，并用零交叉熵自蒸馏把跨模态 KL 降低 58.3%，另蒸馏事后多 token 预测（MTP）模块。合成语音 OSWorld-Verified 达 47.50%（接近闭源 Skydive 的约 51.76%，纯文本输入 60.00%），口语 GUI 准确率 91.67%、零像素漂移；语音重叠场景下 MTP 将无损解码从 44.5 提升到 208.5 TPS（TP=2 时 470ms 响应）与 662.6 TPS（TP=8 时语音 TTFT 313ms）。项目页、代码与模型开源。",
+      "tags": [
+        "Full-Duplex",
+        "Voice Agent",
+        "Computer-Use Agent",
+        "Speech LLM"
+      ],
+      "highlight": true,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36607"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36607"
+        },
+        {
+          "label": "项目页",
+          "url": "https://skywalker-yqz.github.io/Skydive-Neo/"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/Skywalker-yqz/Skydive-Neo"
+        }
+      ]
+    },
+    {
+      "title": "RAPM: Retrieval-Augmented Pragmatic Mapper for Speech-to-Speech Translation",
+      "url": "https://arxiv.org/abs/2612.36535",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Xiaoyang Luo, Siyuan Jiang, Shuya Yang, Dengfeng Ke, Yanlu Xie, Jinsong Zhang",
+      "abstract": "Interspeech 2026 TOPI 挑战（英→西）的系统报告：研究从数据存储中检索跨语言范例是否比参数化模型更能引导 S2ST 的韵律映射。最佳配置在 103 维「语用显著」子空间中检索近邻，盲测余弦相似度 0.8331（10 次运行 ±0.002），低于 MLP 基线 0.8574。两个经统计检验的发现：在全 1024 维 HuBERT 空间检索会因说话人身份干扰而在未见说话人上显著退化（p<0.05），投影到筛选子空间可缓解；参数融合组件在仅约 3k 训练对时收益可忽略（+0.0004），显示该规模下混合架构的数据效率瓶颈。",
+      "tags": [
+        "S2ST",
+        "Retrieval",
+        "Prosody",
+        "Speech Translation"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36535"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36535"
+        }
+      ]
+    },
+    {
+      "title": "ThinkVoice-Santral: A Turkish Call Center ASR Evaluation Set",
+      "url": "https://arxiv.org/abs/2612.36347",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Bilal Emir Uçar, Mert Sefa Yavuz, Nur Hazal Çufalcı, Büşra Hadimlioğlu, Yavuz Kömeçoğlu",
+      "abstract": "土耳其语呼叫中心语音识别评测集：2.45 小时人工核验客服语音、1,759 段、10 位说话人通过电话线向语音智能体拨打的 104 通角色扮演通话，覆盖 4 大领域 8 类客服场景。通话录制有标准与挑战两种条件，后者含口语、背景噪声、拼写与邮箱听写，片段按是否含数字、拼写词或邮箱打标。评测 7 个商用 ASR 与 Whisper large-v3：挑战条件下错误率为标准的 2.7–4.6 倍，且两种条件下最优系统并不相同。数据与评测代码已公开。",
+      "tags": [
+        "ASR Benchmark",
+        "Turkish",
+        "Call Center",
+        "Low-Resource"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36347"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36347"
+        }
+      ]
+    },
+    {
+      "title": "Sound Follows Contact: Streaming Audio-Visual Generation with Contact-Aware State Grounding",
+      "url": "https://arxiv.org/abs/2612.36346",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Zhenghao Zhang, Litao Li, Tianyi Zeng, Junchao Liao, Zhichao Wei, Ziying Zhang et al.",
+      "abstract": "流式音视频生成里声音事件需与视觉成因对齐；刚体场景中声音时刻严格由物理接触决定，自回归分块推演会累积误差并表现为延迟、缺失或虚假的音频事件，作者称之为「接触相位漂移」。提出 Tora-live：给少步分块因果生成器加入紧凑的接触感知混合状态（主导物体运动学 + 显式接触相位变量），在线做状态传播、接触相位构建与基于生成视频的闭环校正，并通过当前状态调制和短时状态历史注意力同时条件化两种模态；另引入接触聚焦的 rollout 优化目标抑制漏检与误触发。构建 ContactBench 基准，接触时序、视听对齐与长时程稳健性优于强流式基线。ICLR 2027。",
+      "tags": [
+        "Audio-Visual Generation",
+        "Streaming",
+        "Contact Awareness"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36346"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36346"
+        }
+      ]
+    },
+    {
+      "title": "CROWS: A Multilingual Speech Corpus and a Curation Framework for Adversarially Incentivized Crowdsourcing",
+      "url": "https://arxiv.org/abs/2612.36307",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Yash Vyas",
+      "abstract": "16 种语言的多语语音语料与策展框架：公开发布约 821k 条语音（约 8k 小时）、来自约 46k 个贡献者画像，从 5.47M 条初始池中筛选（贡献者授权使用）。奖励驱动的众包可快速获取长尾口音/方言与多样设备数据，但会引入偏题内容、不专心朗读和高保真合成语音等对抗行为。策展流程显示仅语言验证就损失约 27% 可用产出；贡献者画像级的活跃模式比句子级特征更能预测人工感知的失败。每条音频附带溯源元数据、预处理与质量分数、基准划分与排除率。投稿 IEEE SLT 2026。",
+      "tags": [
+        "Speech Corpus",
+        "Multilingual",
+        "Crowdsourcing",
+        "Data Quality"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36307"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36307"
+        }
+      ]
+    },
+    {
+      "title": "CK-Red: Red-Teaming Voice Agents with Spoken Multi-Turn Attacks",
+      "url": "https://arxiv.org/abs/2612.36128",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Raaghav Raaj, Shashij Gupta, Dileep Chagam",
+      "abstract": "面向语音智能体的口语多轮红队测试：9 家厂商的 12 个语音智能体（9 个 speech-to-speech 模型 + 3 个级联平台）运行同一套 τ²-bench 航空客服智能体（策略、14 个工具、500 名客户数据库），由 LLM 测试代理以 Crescendo 与回合擦除手法攻击 32 个留存目标（10 类）、每目标最多 5 次攻击。共 1,507 次攻击，每个智能体被攻破 7–16 个目标，同时仍能完成普通客服来电。数据泄露最常见（97% 的智能体-目标对攻破），隐私 85%，而捏造与偏见各 8%；单次攻击只能发现 5 次内攻破的 57%，且会给出不同排名；此样本量下安全性与架构或响应时延无明显关系。harness 与结果开源。",
+      "tags": [
+        "Voice Agent",
+        "Red Teaming",
+        "Security",
+        "Multi-Turn"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36128"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36128"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cekura-ai/cekura-bench/tree/main/ck-red"
+        }
+      ]
+    },
+    {
+      "title": "SpeechDecisionBench: Evaluating Structured Decisions from Speech",
+      "url": "https://arxiv.org/abs/2612.36113",
+      "date": "2026-12-23 公布（12-22 提交）",
+      "authors": "Zefang Liu, Rongqing Huang, Sanjay Raghavendra, Chenyang Zhu, Pengshan Cai, Xujun Peng et al.",
+      "abstract": "语音到决策基准：输入语音和预定义问题，输出一个结构化决策——二值判断、多选或序数评分。数据全合成且可组合，每个样本由采样配置项决定其决策、难度与语音条件，并以硬化循环打磨出难度梯度（SpeechDecisionBench-Challenge）。统一接口同时评语音-语言模型与「先转写再决策」流水线，给出总分及按类型/配置的切片。领先系统在全集得分较高，但 Challenge 子集仍有很大空间；难度更取决于「要决策什么」（状态跟踪、大选项集、序数评分）而非声学渲染条件。",
+      "tags": [
+        "Benchmark",
+        "Speech Understanding",
+        "Decision Making"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.36113"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.36113"
+        }
+      ]
+    },
+    {
+      "title": "One Free Knob: Sampling Temperature as an Untested Axis in Speech Deepfake Detection",
+      "url": "https://arxiv.org/abs/2612.35993",
+      "date": "2026-12-23 公布（12-21 提交）",
+      "authors": "Surya Subramani, Jaskirat Singh Sudan, Hafiz Malik",
+      "abstract": "零样本 TTS 的采样温度是推理时的一个参数，但反欺诈语料几乎都在默认温度下生成伪造语音。作者构建 GenVariSpoof：178,495 条伪造与 34,502 条真实语音，覆盖 4 个家族的 10 个零样本声音克隆系统、3 个真实语音来源、每个系统 8 个温度（跨温度共享随机种子）。温度改变的不只是细纹理：低温下 flow-matching 系统会把噪声提示变成稳态嗡鸣、克隆声音偏离目标；高温则把真实提示中的信道特征带入自回归输出。4 个已发表检测器在可听的 E2-TTS 语音上，EER 从默认温度的 12.2–25.5% 升至温度 0.01 时的 62.1–88.4%；在单一说话人伪造上训练的检测头，训练温度越低，迁移到该说话人真实深伪时越差（0.3 温度训练 13.5% vs 混合温度 9.6%）。",
+      "tags": [
+        "Deepfake Detection",
+        "TTS",
+        "Sampling Temperature",
+        "Benchmark"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.35993"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.35993"
+        }
+      ]
+    },
+    {
+      "title": "MusicMorpher: Music Morphing via Style Tokens",
+      "url": "https://arxiv.org/abs/2612.35949",
+      "date": "2026-12-23 公布（12-21 提交）",
+      "authors": "Jay Mahajan, Dongjun Kim, Ge Zhu, Juan-Pablo Caceres, Alex Schwing, Nicholas J. Bryan",
+      "abstract": "连续强度指令编辑（指定改什么、改多少）在图像上已有方法，但在音乐上因缺少源-目标示例或形变路径监督而欠发展，且图像方法迁移到音乐会退化成「音量滑块」、忽略速度与节拍对齐。作者将瓶颈定位为音乐形变本身，提出 MusicMorpher：学习每首歌的 style token，用调制而非注意力施加并连续插值，推理时先把歌曲做 tempo/beat 对齐再计算 style token 以避免节奏断裂。相比 SDEdit、RF-Inversion、FreeMorph、FlowMorph、MorphFader 形变质量与平滑度更好，并引入轨迹级指标；无需监督指令编辑训练即可扩展到连续强度语义编辑。",
+      "tags": [
+        "Music Generation",
+        "Music Editing",
+        "Style Tokens"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.35949"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.35949"
+        },
+        {
+          "label": "Demo",
+          "url": "https://music-morpher.github.io/"
+        }
+      ]
+    },
+    {
+      "title": "Baseline Systems for the Second Low-Resource Audio Codec Challenge (LRAC 2.0)",
+      "url": "https://arxiv.org/abs/2612.35814",
+      "date": "2026-12-23 公布（12-21 提交）",
+      "authors": "Yusuf Ziya Isik, Rafał Łaganowski, Daniel Arismendi",
+      "abstract": "第二届低资源音频编解码挑战赛（LRAC 2.0）的官方基线系统。两个赛道均面向 24 kHz 透明编码，Track 2 另加 150 万参数上限与内存带宽惩罚。系统在原 LRAC 最强参赛方案 VoCodec 基础上扩展：时频编码器/解码器、带旋转位置编码的有界因果自注意力、24 层 DAC 风格残差向量量化器。文中记录训练数据、架构、损失、优化、码率模式、资源核算、checkpoint 选择与评测流程，并分析训练时码率模式分布对 1 kbps 与更高速率性能平衡的影响、输入电平对编解码传递函数与潜表征的影响、以及逐级 RVQ 工作点对解码音频的影响。配方、设计表与权重均公开。",
+      "tags": [
+        "Neural Codec",
+        "Low Bitrate",
+        "Challenge Baseline"
+      ],
+      "highlight": false,
+      "links": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.35814"
+        },
+        {
+          "label": "PDF",
+          "url": "https://arxiv.org/pdf/2612.35814"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/cisco-open/espnet/tree/edition/2026/egs2/lrac2"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "LG Uplus 推出车载 AI 语音代理 ixi Driving：一句话触发多个车控动作，支持分座位语音识别",
+      "url": "https://www.unite.ai/lg-uplus-launches-ixi-driving-for-multi-step-in-car-voice-control/",
+      "summary": "12 月 23 日，LG Uplus 发布车载 AI 语音代理 ixi Driving，基于其自研 AI Agent 平台，将大语言模型用于自然语言对话、车控与日常信息检索。它可在一句自然语言指令中推断意图并同时执行多个车辆与信息娱乐动作——例如司机说「孩子睡着了」，系统会同时停止音乐、调低导航音量并调暗屏幕；能区分说话座位，包括司机在内的每个座位都可独立用语音控制车机；多用户档案保存日程、驾驶习惯与音乐偏好，并与 Google Calendar 同步。语音输出随车辆状态变化：行驶中只播报简要语音，停靠时在屏幕展示详细信息；还可跨任务保留对话上下文。首发落地 KG Mobility 新款 Rexton 插电混动（2027 年 1 月上市），后续扩展到 KGM 其他车型及其他海内外车企；LG Uplus 计划用实车数据继续训练专有名词（地名、艺人名）以提升识别准确率。"
+    }
+  ]
+}
