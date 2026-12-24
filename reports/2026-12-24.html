@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-24</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-24</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月24日 (周四) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">7</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期覆盖 12 月 23 日 09:34–12 月 24 日 09:34（北京时间）增量。arXiv：一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新提交仍为 12-22 18:44 UTC（2612.37696），与 12-23 午报覆盖的「Wed, 23 Dec 2026」公告批次（eess.AS 6 条 + cs.SD 20 条，仅 1 篇非音频论文剔除）完全一致，逐条比对无遗漏；arXiv 官网 /list/eess.AS/recent、/new 与 /list/cs.SD/recent 均显示最新公告日为周三 12-23，24 日尚无新批次，故 24 小时内无新论文可录，本期论文部分为空（未用旧论文填充）。HuggingFace Daily Papers：12-24 榜单尚未发布（API 返回 400），最新仍为 12-23 榜（已在 12-23 午报核验，无音频新论文）。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），窗口内无新语音大模型发布，命中均为 GPT-Live-1.2/Gemini Live 1/Gemini Live Duplex 1/Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS（中英文 20+ 组关键词）+ Bing News RSS 交叉扫描，并用 Bing 补取直链后逐条核验：本期头条为 CNBC「AI 进入语音时代，OpenAI/Anthropic/Meta 竞逐语音入口」；另收录 OpenAI 在 ChatGPT 与 Codex 上线声音生成模型（音效/配乐、立体声、面向全部付费用户）、ElevenLabs 桌面应用 ElevenAI、Telangana×ElevenLabs 泰卢固语语音 AI、GPT-6.3 Astra 凭书写声还原手写字、Google Creative Lab 开源 GemJam 音频技能包、Tether QVAC SDK 0.28 新增语音模型共 7 条。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>CNBC：AI 进入「语音时代」，OpenAI、Anthropic、Meta 竞逐语音入口</h4>
+      <p>CNBC 12 月 23 日刊文指出，语音正在成为大模型公司争夺的下一个用户入口：OpenAI 把 ChatGPT 语音切到全双工 GPT-Live 系列，Anthropic 与 Meta 也相继扩充语音能力（Meta 已开放 Muse Realtime Voice），让用户「放下键盘、用嘴操作 AI」。报道同时提到语音交互的粘性正在快速上升——OpenAI 披露印度用户 ChatGPT Voice 使用时长年内增长近 7 倍，并判断 2027 年语音 Agent 将走向主流。 <a href="https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>OpenAI 在 ChatGPT 与 Codex 上线「声音模型」：可生成音效与配乐，支持高保真立体声</h4>
+      <p>The Defiant 12 月 24 日报道，OpenAI 将声音生成模型（sound model）接入 ChatGPT 与 Codex；据凤凰网科技，该能力可在对话与编程场景中直接生成音效和配乐，支持高保真立体声输出，并向所有付费用户开放。这是 OpenAI 把音频生成从独立工具并入 Chat/Codex 工作流的首次尝试。 <a href="https://thedefiant.io/frontier/ai/openai-adds-a-sound-model-to-chatgpt-and-codex" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>ElevenLabs 发布免费桌面应用 ElevenAI：会议转写 + 语音输入二合一</h4>
+      <p>ElevenLabs 12 月 23 日推出桌面应用 ElevenAI，把会议转写与语音输入做进同一个 App：转写基于其最准的 Scribe v3 识别模型，语音输入可在任意可输入文本的应用中使用，自动去掉口语赘词并补全标点；会后由 AI Agent 生成摘要、待办清单与邮件草稿，会议记录可通过 MCP 直接接入 Claude、ChatGPT、Gemini 与 Codex。支持 90 多种语言（含韩语），目前以免费 early access 形式在 macOS 上线。 <a href="https://biz.chosun.com/en/en-it/2026/12/23/ICKDCTZQ3BGYPC5X2KI66DHTLI/" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>印度 Telangana 邦与 ElevenLabs 签约，为泰卢固语提供语音 AI 服务</h4>
+      <p>据 The Hindu 报道，印度 Telangana 邦政府与 ElevenLabs 签署合作备忘录，围绕泰卢固语（Telugu）提供语音 AI 服务，推动本地语言的语音合成与理解能力在政务等场景落地。这延续了 ElevenLabs 近期在多语言、地方语言公共部门合作上的扩张节奏。 <a href="https://www.thehindu.com/news/cities/Hyderabad/telangana-govt-elevenlabs-ink-pact-for-voice-ai-telugu-services/article71849358.ece" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>GPT-6.3 Astra 凭笔尖书写声还原手写内容，陌生书写者样本也成功</h4>
+      <p>有用户测试发现，GPT-6.3 Astra 能仅凭笔尖在纸上书写的录音「听」出写的内容：模型在推理中自行搭建音频解码流程，分析笔画摩擦的节奏与音色特征再映射到字母与单词，在一位陌生书写者的样本上也还原出整句。这是一次非语音声学信号理解的有趣泛化演示，被多家媒体跟进报道。 <a href="https://www.gadgetreview.com/chatgpt-astra-decodes-handwriting-from-the-sound-of-someone-writing-even-with-an-unfamiliar-writer" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Google Creative Lab 开源 GemJam：8 个技能教 AI Agent 乐理与浏览器音频</h4>
+      <p>Google Creative Lab 在 GitHub 开源 GemJam 技能包：8 个可组合的技能，教 AI Agent 乐理与记谱、用 Web Audio 播放音频、做和声分析、用 MIDI 做控制与评估，另附 5 个 Next.js 示例应用（3D 合唱团、音乐聊天、合成器练习场、交互式爵士三重奏等）。面向开发者与 Agent 环境而非终端用户，代码以 Apache 2.0 发布（非 Google 官方产品），调用 Gemini 需自备 API key。 <a href="https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Tether 的 QVAC SDK 0.28 新增语音模型与机器人控制，GitHub 星数破千</h4>
+      <p>Tether 的端侧 AI 开发框架 QVAC 发布 0.28 版本，新增语音模型（speech models）与机器人控制能力，仓库 GitHub star 数突破 1,000，继续朝「本地可跑的离线语音/智能体能力」方向扩展。 <a href="https://cryptobriefing.com/tether-qvac-sdk-0-28-github-stars/" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-24') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>

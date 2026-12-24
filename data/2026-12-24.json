@@ -1,0 +1,41 @@
+{
+  "papers": [],
+  "news": [
+    {
+      "title": "CNBC：AI 进入「语音时代」，OpenAI、Anthropic、Meta 竞逐语音入口",
+      "url": "https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html",
+      "summary": "CNBC 12 月 23 日刊文指出，语音正在成为大模型公司争夺的下一个用户入口：OpenAI 把 ChatGPT 语音切到全双工 GPT-Live 系列，Anthropic 与 Meta 也相继扩充语音能力（Meta 已开放 Muse Realtime Voice），让用户「放下键盘、用嘴操作 AI」。报道同时提到语音交互的粘性正在快速上升——OpenAI 披露印度用户 ChatGPT Voice 使用时长年内增长近 7 倍，并判断 2027 年语音 Agent 将走向主流。"
+    },
+    {
+      "title": "OpenAI 在 ChatGPT 与 Codex 上线「声音模型」：可生成音效与配乐，支持高保真立体声",
+      "url": "https://thedefiant.io/frontier/ai/openai-adds-a-sound-model-to-chatgpt-and-codex",
+      "summary": "The Defiant 12 月 24 日报道，OpenAI 将声音生成模型（sound model）接入 ChatGPT 与 Codex；据凤凰网科技，该能力可在对话与编程场景中直接生成音效和配乐，支持高保真立体声输出，并向所有付费用户开放。这是 OpenAI 把音频生成从独立工具并入 Chat/Codex 工作流的首次尝试。"
+    },
+    {
+      "title": "ElevenLabs 发布免费桌面应用 ElevenAI：会议转写 + 语音输入二合一",
+      "url": "https://biz.chosun.com/en/en-it/2026/12/23/ICKDCTZQ3BGYPC5X2KI66DHTLI/",
+      "summary": "ElevenLabs 12 月 23 日推出桌面应用 ElevenAI，把会议转写与语音输入做进同一个 App：转写基于其最准的 Scribe v3 识别模型，语音输入可在任意可输入文本的应用中使用，自动去掉口语赘词并补全标点；会后由 AI Agent 生成摘要、待办清单与邮件草稿，会议记录可通过 MCP 直接接入 Claude、ChatGPT、Gemini 与 Codex。支持 90 多种语言（含韩语），目前以免费 early access 形式在 macOS 上线。"
+    },
+    {
+      "title": "印度 Telangana 邦与 ElevenLabs 签约，为泰卢固语提供语音 AI 服务",
+      "url": "https://www.thehindu.com/news/cities/Hyderabad/telangana-govt-elevenlabs-ink-pact-for-voice-ai-telugu-services/article71849358.ece",
+      "summary": "据 The Hindu 报道，印度 Telangana 邦政府与 ElevenLabs 签署合作备忘录，围绕泰卢固语（Telugu）提供语音 AI 服务，推动本地语言的语音合成与理解能力在政务等场景落地。这延续了 ElevenLabs 近期在多语言、地方语言公共部门合作上的扩张节奏。"
+    },
+    {
+      "title": "GPT-6.3 Astra 凭笔尖书写声还原手写内容，陌生书写者样本也成功",
+      "url": "https://www.gadgetreview.com/chatgpt-astra-decodes-handwriting-from-the-sound-of-someone-writing-even-with-an-unfamiliar-writer",
+      "summary": "有用户测试发现，GPT-6.3 Astra 能仅凭笔尖在纸上书写的录音「听」出写的内容：模型在推理中自行搭建音频解码流程，分析笔画摩擦的节奏与音色特征再映射到字母与单词，在一位陌生书写者的样本上也还原出整句。这是一次非语音声学信号理解的有趣泛化演示，被多家媒体跟进报道。"
+    },
+    {
+      "title": "Google Creative Lab 开源 GemJam：8 个技能教 AI Agent 乐理与浏览器音频",
+      "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
+      "summary": "Google Creative Lab 在 GitHub 开源 GemJam 技能包：8 个可组合的技能，教 AI Agent 乐理与记谱、用 Web Audio 播放音频、做和声分析、用 MIDI 做控制与评估，另附 5 个 Next.js 示例应用（3D 合唱团、音乐聊天、合成器练习场、交互式爵士三重奏等）。面向开发者与 Agent 环境而非终端用户，代码以 Apache 2.0 发布（非 Google 官方产品），调用 Gemini 需自备 API key。"
+    },
+    {
+      "title": "Tether 的 QVAC SDK 0.28 新增语音模型与机器人控制，GitHub 星数破千",
+      "url": "https://cryptobriefing.com/tether-qvac-sdk-0-28-github-stars/",
+      "summary": "Tether 的端侧 AI 开发框架 QVAC 发布 0.28 版本，新增语音模型（speech models）与机器人控制能力，仓库 GitHub star 数突破 1,000，继续朝「本地可跑的离线语音/智能体能力」方向扩展。"
+    }
+  ],
+  "note": "本期覆盖 12 月 23 日 09:34–12 月 24 日 09:34（北京时间）增量。arXiv：一级抓取（max_results=50）成功返回完整 50 条且标题无截断，最新提交仍为 12-22 18:44 UTC（2612.37696），与 12-23 午报覆盖的「Wed, 23 Dec 2026」公告批次（eess.AS 6 条 + cs.SD 20 条，仅 1 篇非音频论文剔除）完全一致，逐条比对无遗漏；arXiv 官网 /list/eess.AS/recent、/new 与 /list/cs.SD/recent 均显示最新公告日为周三 12-23，24 日尚无新批次，故 24 小时内无新论文可录，本期论文部分为空（未用旧论文填充）。HuggingFace Daily Papers：12-24 榜单尚未发布（API 返回 400），最新仍为 12-23 榜（已在 12-23 午报核验，无音频新论文）。已逐条执行 OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等必搜关键词（freshness=day），窗口内无新语音大模型发布，命中均为 GPT-Live-1.2/Gemini Live 1/Gemini Live Duplex 1/Muse Realtime Voice 等已收录旧闻。新闻侧通过 Google News RSS（中英文 20+ 组关键词）+ Bing News RSS 交叉扫描，并用 Bing 补取直链后逐条核验：本期头条为 CNBC「AI 进入语音时代，OpenAI/Anthropic/Meta 竞逐语音入口」；另收录 OpenAI 在 ChatGPT 与 Codex 上线声音生成模型（音效/配乐、立体声、面向全部付费用户）、ElevenLabs 桌面应用 ElevenAI、Telangana×ElevenLabs 泰卢固语语音 AI、GPT-6.3 Astra 凭书写声还原手写字、Google Creative Lab 开源 GemJam 音频技能包、Tether QVAC SDK 0.28 新增语音模型共 7 条。"
+}
