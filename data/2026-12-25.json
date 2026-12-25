@@ -1,0 +1,48 @@
+{
+  "note": "2026-12-25（周五）。时间窗口：12-24 09:30 → 12-25 09:45（北京时间）。① arXiv 无新增：eess.AS / cs.SD 按 submittedDate 倒序取 50 条，最新批次仍为 12-24 提交的 9 篇（2612.37829–2612.39586），均已见于 12-24 午报；arxiv.org/list/eess.AS/recent 页面同样显示最新一组为 Thu 24 Dec（9 篇），12-25 无新公告批次（arXiv API 今日多次返回 429 限流，故以列表页交叉核对）。② 补录：12-21/12-22 提交、12-24 首次被 HuggingFace Daily Papers 收录、此前两期未覆盖的 2 篇音频论文（OmniSpeak、Confucius4-T3PO），已核实非重复收录。③ HuggingFace Daily Papers 42 条中音频相关仅上述 2 篇（另 2612.38306 机器人、2612.39594 RL 调度为非音频，已排除）。④ 新闻 3 条，均为 24 小时内、经过原文核实的音频动态。",
+  "papers": [
+    {
+      "title": "Holistic Speaker Grounding of Who, Where, and When in the Wild (OmniSpeak)",
+      "url": "https://arxiv.org/abs/2612.35372",
+      "date": "2026-12-21（12-24 补录）",
+      "authors": "Zhongrui Gui et al. (VGG, University of Oxford)",
+      "abstract": "活跃说话人检测（ASD）通常依赖预先抽取的人脸轨迹，活跃说话人定位（ASL）则需要检测-跟踪-分类的级联流水线。作者提出 OmniSpeak：直接从整帧视频中联合定位可见说话人并预测其说话状态。核心观察是音视频同步本身提供了说话人的空间线索，因此先在图像区域上做稠密同步预训练，再用 query-based 解码器端到端完成定位与说话活动预测。同时发布 MovieTalk——21.9 小时院线电影级基准，带帧级的画内说话人与画外语音标注。OmniSpeak 在 6 个定位基准上全面超过多阶段流水线；单一跨数据集模型在 7 个 ASD 基准中的 6 个追平或超过专用模型；基于它的简单 diarization 流水线在 5 个音视频 diarization 基准中的 4 个取得最低或并列最低错误率。",
+      "tags": ["ASD", "ASL", "音视频说话人定位", "Benchmark", "Diarization"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.35372"},
+        {"label": "Project Page", "url": "https://www.robots.ox.ac.uk/~vgg/research/OmniSpeak/"},
+        {"label": "GitHub", "url": "https://github.com/zhrgui/OmniSpeak"}
+      ]
+    },
+    {
+      "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
+      "url": "https://arxiv.org/abs/2612.36232",
+      "date": "2026-12-22（12-24 补录）",
+      "authors": "Lixin Wu et al. (上海交通大学)",
+      "abstract": "同声传译（SiMT）需在每一步不可撤销的 READ/WRITE 决策中权衡翻译质量与延迟，把大模型改造成流式同传既要合适的流式监督，也要优化两个冲突目标。Confucius4-T3PO 是纯文本到文本的 SiMT 模型，两阶段训练：其一，SIBS（句级迭代束搜索分段）用目标模型自身作为译者构造分段对齐数据，结合延迟引导的分段采样、软语言权重与以全文翻译质量打分的迭代束搜索，为流式冷启动提供模型对齐的监督；其二，FAT-GRPO 为采样轨迹补充共享前缀的「更早/更晚承诺」备选分支，并用 Satisficing Pareto Advantage (SPA) 按质量感知的 Pareto 排序与组内延迟偏好分配优势，而不是对所有轨迹做单一排序。",
+      "tags": ["SiMT", "同声传译", "RL", "LLM", "Latency"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.36232"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "阿里 HappyShrimp（快乐虾米）即将上线 2.0：多参考组合、音色克隆、局部编辑、10 分钟长曲",
+      "url": "https://finance.sina.com.cn/cj/2026-12-24/doc-inkffwuc6985563.shtml",
+      "summary": "钛媒体独家（12-24 21:26）：阿里 ATH 事业群「Happy 系列」音乐模型 HappyShrimp 即将升级 2.0，针对 1.0「难精确控制、修改只能整首重来、时长与结构对不上画面」三个缺口做了四项升级——最多同时传 3 条参考音频（旋律/音色/风格/采样任意组合，哼唱、口技、弹唱小样均可扩成完整歌曲）；音色克隆（声线、咬字、唱法还原，跨语种跨曲风一致，支持对唱与多人合唱，1.0 曾明确不做原歌手音色克隆）；字级歌词修改、旋律局部调整与段落/乐器插入；单次生成 10 秒–10 分钟、秒级指定段落时长，面向短剧/短视频卡点配乐。"
+    },
+    {
+      "title": "OpenAI 声音生成上线后 Codex 被指不再直接写 MIDI/乐谱：开发者称专业音乐制作工作流被切断",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "summary": "随着 ChatGPT/Codex 声音生成（Sound 插件）面向全部付费用户上线，用户与开发者反馈模型在普通编码请求下不再生成 MIDI 文件、记谱文本或做作曲创作，而是被引导到「sound」插件。开源项目 Ascolta（让多模态模型直接操作 REAPER 等 DAW）的开发者在 openai/codex issue #70477 中详述：这一行为变化让「用模型写 MIDI 驱动专业音乐制作」的整条工作流失效，MLQ.ai 也以「Codex 用户称 Sound 上线后它不再原创 MIDI 音乐」为题跟进。"
+    },
+    {
+      "title": "台湾 VoAI（网际智慧）推出 Mosa 台语模型：输入中文即可生成台语配音，65+ 声线",
+      "url": "https://www.techritual.com/ai/zh-CN/news/model-release-942068783/",
+      "summary": "补录（12-24 00:00 发布，前两期遗漏）：台湾 VoAI（网际智慧）发布 Mosa 台语（闽南语）语音模型，只需输入中文文本即可生成台语配音，提供超过 65 条声线。其「绝好声创」平台累计用户超 65,000，拥有 75+ 以台湾授权语料训练的商用台湾口音 AI 声音；旗下 AI NOWCAST「时时听」把文字新闻转成两位台湾口音 AI 主播对谈节目在 LINE 播出，会员达 13 万人，企业可将配音、虚拟人与简报转影片能力接入自有服务。"
+    }
+  ]
+}
