@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-25-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-25-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月25日 (周五) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">16</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">3</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">7</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>2026-12-25 下午版。arXiv 50 条 API 与 eess.AS/cs.SD 当日列表页交叉比对后，新增 16 篇（均为 12-24 UTC 提交、12-25 公布，与早报的 2612.35372/2612.36232 无重叠）；HuggingFace Daily Papers 当日 20 篇内未见新的音频条目，故论文全部来自 arXiv。新闻侧 Artificial Analysis 榜单与三家厂商语音竞赛为当日上午至中午报道；Google News 聚合链接无法解析原站深链的条目已在摘要中注明。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.41148" target="_blank">I, ERICA: Intelligent Embodied Real-time Interactive Codec Agents</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-10 提交）</span><span>👥 Vasu Agrawal, Akshay Venkatesh, Wei Mao, Yu Han, Filip Marić, Zhang Chen 等</span></div>
+      <div class="abstract">端到端实时「编解码智能体」（Codec Agent）系统：全身写实虚拟人可与 VR 用户共享 3D 空间、实时带表情与手势对话、随用户位置转头，并向独立头显串流 120 Hz 立体画面。难点在于把 12.5 Hz 音频块、25 Hz 面部 / 30 Hz 身体动作与 120 Hz 渲染在一条管线上同步：工程化全双工音频引擎由 VAD + ASR + LLM + 流式 TTS 组成，TTS 用连续隐变量扩散头与自训练把实时率从 0.46 降到 0.23（H200）同时提升自动质量评分；下游用单步 GAN 一次生成五帧动作块以对齐 25 Hz 面部合成与 30 Hz 播放，自回归 flow-matching 身体模型从单人参训数据学会相对用户的朝向与头部方向目标，再用 256k 高斯点完成渲染。</div>
+      <div class="tags"><span class="tag">全双工</span><span class="tag">TTS</span><span class="tag">Codec Agent</span><span class="tag">VR</span><span class="tag">实时交互</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.41148" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.41148" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40932" target="_blank">SherryOmni: How Far Can One GPU Take You? Parameter-Efficient Adaptation of Qwen4 for Spoken Dialogue</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 José Carlos García Ortega, Marta Barea-Sepúlveda</span></div>
+      <div class="abstract">单卡（RTX PRO 6000 Blackwell）适配语音对话：冻结已适配的 Qwen4-35B-A3B，只训练 1495 万语音接口参数，模型不经中间转写直接处理连续语音、只朗读可见答案。BF16 / FP8 / NVFP4 三个版本共用同一最终声学 checkpoint，transfer210 在第 1000 步。低推理档下首个 BF16 版在原生 vLLM-Omni 中答对 938/1000 BBH、418/455 OpenBookQA、234/300 MMSU；另 273 条西班牙银行口语请求，从语音分类正确 262 条、从文本 263 条。融合前保持文本与音频顺序可把 BBH 从 771 提到 933（同权重）。NVFP4 体积减少 54.4%，BBH 920/1000 vs BF16 937/1000，但短句仍难；低推理档把中位文本补全时延从 183 ms 拉到 580 ms，三轮脚本浏览器对话中播放起于约 1 秒内（原文截断）。</div>
+      <div class="tags"><span class="tag">语音对话</span><span class="tag">Speech LLM</span><span class="tag">端到端</span><span class="tag">量化</span><span class="tag">参数高效微调</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40932" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40932" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40640" target="_blank">ACE Music v1 Flash: Loop Is All You Need for SOTA Music Generation</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Junmin Gong, Junyan Jiang, Shengyuan Xu, Sen Wang, Yulin Song, Wenxiao Zhao 等</span></div>
+      <div class="abstract">面向消费级设备的文本生歌模型：用「循环 Transformer」（8 个中间层复用，1.95B 参数执行 32 层深度）+ 训练时学习循环次数分布（一个 checkpoint 可 1/2/3 次循环），据称是首个用于歌曲生成的 looped Transformer；模型先写歌曲规划、可选 ABC 乐谱（旋律与和弦的文本记法）与 25 Hz 语义音乐 token，再音频化。流式方面，仅在整曲上训练的 flow-matching 扩散 Transformer 边接收 token 边渲染重叠窗口，并用投机式草稿器缩短首窗等待。WildSongBench 上歌曲质量超过最强开源基线，在 RTX 3080 Ti 这类消费卡上请求后约 7 秒即开始出声。</div>
+      <div class="tags"><span class="tag">音乐生成</span><span class="tag">Looped Transformer</span><span class="tag">流式</span><span class="tag">扩散</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40640" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40640" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40385" target="_blank">From Zero-Shot to Fine-Tuned: Speech-in-Noise Intelligibility Benefits Across Open-Source Voice-Cloning Systems</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Yang Chao, Han Wang, Patti Adank, Josef Schlittenlacher</span></div>
+      <div class="abstract">已有证据（克隆语音在噪声下比真人原声更易听懂）几乎只来自一个闭源商业系统，本文用四个开源声音克隆系统、十位说话人、四档噪声水平验证普适性，并对比零样本与说话人个性化微调。基于 ASR 的大规模可懂度评估与真人听者数据高度一致：克隆语音普遍比匹配的真人原声在噪声下更可懂，原本越难听懂的说话人获益越大；Fun-CosyVoice3 两种策略收益最大（最高 16.2% 与 11.9%）；相较零样本，微调仅对训练数据最少的 XTTS-v2 显著提升可懂度（最高 8.3%）。</div>
+      <div class="tags"><span class="tag">声音克隆</span><span class="tag">可懂度</span><span class="tag">噪声</span><span class="tag">开源TTS</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40385" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40385" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40493" target="_blank">LatentAttack: A Black-Box Framework for Audio Watermark Removal in Neural Codec Latent Spaces</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Xincong Zhong, Shengyao Wang, Lingfeng Yao, Yihang Bao, Miao Pan, Jiang Liu</span></div>
+      <div class="abstract">音频水印（现广泛用于标记和追溯 AI 生成语音）的威胁已从信号级失真转向神经重合成，因此越来越多方案把水印耦合到神经音频编解码器的隐空间。LatentAttack 针对这一暴露面：用干净/加水印语音对训练生成器，在编解码器隐空间预测水印残差，解码前减去即可；在拿不到检测器的黑盒设定下移除七种已公开 SOTA 水印，语音质量与内容保持不差于现有刻意去除攻击。作者呼吁今后水印设计把该攻击纳入安全评估，代码与 demo 已放出。</div>
+      <div class="tags"><span class="tag">音频水印</span><span class="tag">安全</span><span class="tag">神经编解码器</span><span class="tag">对抗攻击</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40493" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40493" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40235" target="_blank">AAC-BENCH: Benchmarking Audio as Context for Proactive Voice Agents</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 The Hieu Pham, Phuc Huynh, Long Quan Ton, Duc Dung Nguyen</span></div>
+      <div class="abstract">现有基准多把音频当作要识别、转写或查询的内容，本文提出「音频即上下文」：环境声应恰当改变智能体行为，而非作为预测目标。AAC-Bench 显示前沿模型普遍吃力——当上下文必须靠听而非靠读时，MiMo-V2.6-Flash 的 AAC-F1 从 79.7 跌到 55.6（-30%），Gemini 3.8 Live 从 82.9 跌到 45.8（-45%）。两类失败模式：一是用户同时说话时关键声学事件识别更不可靠；二是即便识别出事件也常不据此行动，而同样场景给成文本却能选对，说明强模型的瓶颈不在策略理解。</div>
+      <div class="tags"><span class="tag">语音智能体</span><span class="tag">LALM</span><span class="tag">基准</span><span class="tag">主动交互</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40235" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40235" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.39974" target="_blank">SpeechReader: Text LLMs Understand, Edit, and Generate Speech without Ever Hearing It</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-23 提交）</span><span>👥 Yi-Jen Shih, Haohe Liu, Puyuan Peng, David Harwath, Abdelrahman Mohamed</span></div>
+      <div class="abstract">现有语音 LLM 把文本 LLM 适配到语音表示，需大量配对数据与算力，且常损伤原文本能力。本文反问：能否只用纯文本表示语音，让任何冻结文本 LLM 直接处理？SpeechReader 的编码器把一句语音的语谱图描述为 SpectroText——带时长、音高、响度、频谱形状（物理单位）标注的音素纯文本序列；重构训练出的解码器可从任意 SpectroText 合成语音，保留语言内容、时序与大部分声学属性。冻结文本 LLM 借助语法定义、可选少样本示例或习得的技能即可读、改、生成语音；在语音理解、编辑与声音克隆上，从未听过音频的前沿文本 LLM 多数任务零样本即表现强，少样本提示与技能学习进一步提升。</div>
+      <div class="tags"><span class="tag">Speech LLM</span><span class="tag">文本表示</span><span class="tag">SpectroText</span><span class="tag">语音编辑</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.39974" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.39974" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.41009" target="_blank">Creating Music as a Go Player: a Process Reward Model of Music Generation</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Ziya Zhou, Hongrui Wang, Haotian Zhou, Jiahao Pan, Bei Liu, Zecheng Li 等</span></div>
+      <div class="abstract">借鉴 AlphaGo 用稀疏结果导出稠密中间价值的思路，提出 MusicGo：把过程奖励估计表述为「前缀通向高质量完整作品的可能性预测」，在 TD 框架下给部分音乐序列打稠密时序奖励，以极少人工过程标注把曲目级偏好转成细粒度过程监督；同步发布首个音乐生成过程奖励模型训练与验证数据集 MusPR，并在离线与在线强化学习中评估，用于定位纠错与细粒度策略优化。</div>
+      <div class="tags"><span class="tag">音乐生成</span><span class="tag">过程奖励模型</span><span class="tag">强化学习</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.41009" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.41009" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40614" target="_blank">RoboHEARD: An Audio-Visual Dataset for Multi-Speaker Speech Recognition in Real-World Human-Robot Interaction</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Wang Xiang, Fei Su, Peijun Yang, Dong Liu, Guoqing Wang, Youde Liu 等</span></div>
+      <div class="abstract">服务机器人走向家庭陪伴与导览后，真实人机交互中的相对位置变化、多人语音重叠、机器人自身回声与运动噪声、视觉遮挡叠加，给多说话人语音识别带来复合挑战，而现有语料很少同时覆盖这些因素。RoboHEARD 用装在实体机器人上的六麦克风阵列与六路摄像头采集 62.75 小时多模态普通话数据（91 位参与者、314 个会话、家庭陪伴与导航购物两类场景），提供说话人身份、句级起止时间与转写，并给出离线/流式统一评测协议与基线，联合评估识别与…（原文截断）。</div>
+      <div class="tags"><span class="tag">多说话人ASR</span><span class="tag">音频视觉</span><span class="tag">数据集</span><span class="tag">机器人</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40614" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40614" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40611" target="_blank">Detecting Alzheimer's Disease from Speech with Whisper: Dual Acoustic-Linguistic Analysis and Contextual Coherence via Full-Transcript Prompting</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Jinpeng Li, Wei-Qiang Zhang</span></div>
+      <div class="abstract">用 Whisper 做阿尔茨海默病（AD）早期检测：针对分段处理造成的上下文碎片，提出全转写提示（FTP）策略，以完整对话转写作为语义锚点建立跨段一致性；三项设计为 Whisper 声学嵌入 + 语言文本分析的双模态特征、不改结构充分利用预训练参数的迁移学习、以及联合训练 + 增强微调的多语言扩展，取得「有竞争力」的识别结果（摘要截断）。</div>
+      <div class="tags"><span class="tag">语音健康</span><span class="tag">Whisper</span><span class="tag">阿兹海默</span><span class="tag">多模态</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40611" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40611" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.41034" target="_blank">Is Explicit Phonetic Knowledge Worth It for Whisper? Cue Weighting and Knowledge Injection for the Korean Lenis-Aspirated-Fortis Contrast</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Joon Park, Geonhwi Hwang</span></div>
+      <div class="abstract">首尔韩语的平音-送气音-紧音对立正从 VOT 转向后接元音的 F0。本文以该对立检验「显式语音学知识」能否给 Whisper 已从数据学到的东西加料：这一系列内部的混淆至多占 Whisper 字符错误的 1.01%，全部修正也只能把 CER 降 ≤0.13 个百分点，而不看音频、只修转写的 LLM 就能修好约一半。重合成语音的强制选择任务中，三个预训练 Whisper 对 F0 的权重高于 VOT，与首尔听者报道的顺序一致；把类别作为辅助任务或把 F0 作为输入对 whisper-small 做 10 小时微调，三个种子下的置信区间都排除了目标错误率的可检测相对下降——显式语音知识的边际收益在这一设定下未被证实。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Whisper</span><span class="tag">语音学</span><span class="tag">韩语</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.41034" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.41034" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40546" target="_blank">Pretraining Objective, Not Input Representation, Shapes Item-Level Severity Classification of Korean Articulation Disorders from Few Speakers</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Aditi, Yeoreum Jung</span></div>
+      <div class="abstract">临床语音语料往往只有几十位说话人，语音障碍自动评估很依赖预训练带来什么。本文把分类器、数据划分、标签三者固定，只在 52 位韩语说话人的 16,214 条 U-TAP 测试项目上换表示，检测高错误发音（项目级 PCC ≤ 50）：从头训练的梅尔谱网络与 AudioSet 谱 Transformer AUC 0.76–0.79，自监督编码器 0.87–0.90，而语音识别编码器 0.94–0.96；三组匹配对比中，对同一自监督 checkpoint 做韩语 ASR 训练可把最佳层 AUC 提高 0.05–0.07。结论是预训练目标而非输入表示决定表现；跨医院、跨说话人、留出被试、微调后及 5–41 位训练者设定下该排序均成立，目标身份本身即可达 0.73。</div>
+      <div class="tags"><span class="tag">语音障碍</span><span class="tag">预训练</span><span class="tag">临床语音</span><span class="tag">表示学习</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40546" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40546" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40726" target="_blank">Modeling Emotion in German Ordinary Speech</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Neda Mousavi, Felix Burkhardt, Björn Schuller</span></div>
+      <div class="abstract">情绪识别模型多在受控情绪语料上训练评估，却越来越多用于情绪线索细微且不严格对应离散类别日常交流。本文用 Pertsch 语料（30 位德语母语者 × 七种说话任务：正式/非正式朗读、对话、看图描述、讲故事、正式/非正式语音留言），用 nkululeko 工具包分别从声学模型（演绎情绪语料训练）与零样本文本分类（ASR 转写）得到情绪相关分数，不赋予离散标签、而当作概率画像来看。结果显示说话任务是形塑分布的最强因素（摘要截断）。</div>
+      <div class="tags"><span class="tag">情绪识别</span><span class="tag">德语</span><span class="tag">多模态</span><span class="tag">语用</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40726" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40726" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.41032" target="_blank">Human vs. AI: Do Automated Audio Aesthetic Scores By Meta Audiobox Overlap with Human Perceived Music Complexity? A Study of Popular Drum Patterns</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-24 提交）</span><span>👥 Jakub F. Juranek</span></div>
+      <div class="abstract">检验 Meta Audiobox Aesthetics 的四项音乐美学分（AES）是否反映人类知觉维度：取 Lucerne Drum Patterns 的 40 条流行鼓点，与 220 位听者的复杂度评分（Senn 等, 2023）比较，并看哪些声学特征影响人/模型判断、MP3 与 WAV 下是否一致。Audiobox Production Complexity 与人类复杂度排序仅弱相关且不显著（rho=+0.29, p=.072）；15 个声学特征中模型复杂度主要跟音符起音数量与密度走（起音数 rho=+0.59），人类判断则更相关于修订切分度指数（rho=+0.76）与 Kolmogorov 复杂度（rho=+0.75）。</div>
+      <div class="tags"><span class="tag">音乐美学</span><span class="tag">评测</span><span class="tag">Audiobox</span><span class="tag">可解释性</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.41032" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.41032" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40516" target="_blank">Zero-Shot Pronunciation Assessment Using Pre-trained Spoken Language Models</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（09-08 提交）</span><span>👥 Pei Chin Tsai, Liang-Hsuan Tseng, Hung-yi Lee</span></div>
+      <div class="abstract">二语学习中的发音评估是否能用「免训练」的口语语言模型（SLM）信号？本文考察 GSLM、TWIST、TASLM、Flow-SLM 四者的似然分数，与人类在准确度、流利度、韵律三维度标注做相关：TASLM 与 TWIST 对发音质量呈中等敏感，其余明显落后；进一步分析指出非语言语音特征的保留程度与底层数据分布是关键因素。当前 SLM 仍逊于 SOTA 发音评估方法，但免训练结果已显示出对发音质量的敏感性，可启发后续 L2 发音评估系统设计。</div>
+      <div class="tags"><span class="tag">发音评估</span><span class="tag">零样本</span><span class="tag">SLM</span><span class="tag">语音评测</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40516" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40516" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.40024" target="_blank">Shared State Hierarchical Hidden Markov Mixtures for Clustering Full Opera Audio Data</a></h4>
+      <div class="meta"><span>📅 2026-12-25 公布（12-23 提交）</span><span>👥 Adam B Kashlak</span></div>
+      <div class="abstract">复杂音频聚类（语音、动物声、音乐）在贝叶斯层次模型下研究颇多，但「整部歌剧」这种带作曲家、录音制品差异与演奏顺序结构的数据缺少专门方法。本文提出共享状态层次隐马尔可夫混合模型，同时在三层聚类：顶层是整部歌剧的混合模型，每部歌剧由 HMM 建模其曲段序列，每个曲段再由拓扑 HMM 建模函数型时间序列片段；并在共享相同曲式类型（器乐、二重唱等）与相同片段状态（各曲段中的乐器与人声）的歌剧之间共享信息，从而在超大规模数据上得到更强拟合。</div>
+      <div class="tags"><span class="tag">音乐聚类</span><span class="tag">HMM</span><span class="tag">歌剧</span><span class="tag">贝叶斯</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.40024" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.40024" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>阿里 Qwen Audio 3.1 Realtime Flash 在 Artificial Analysis 语音榜拿到 84.7 分</h4>
+      <p>12 月 25 日上午，Crypto Briefing 报道阿里 Qwen-Audio-3.1-Realtime-Flash 在 Artificial Analysis 语音指数上拿到 84.7 分；中午 NeoTeo 以「Qwen Audio 3.1 Speech to Speech benchmark score」为题跟进。该模型主攻低时延端到端 speech-to-speech 实时对话，与同日榜单上 ByteDance Seed ASR 2.5 登顶语音转写准确率榜一起，构成本周中国厂商在语音榜单上的两波冲击。（注：Artificial Analysis 榜单页为动态渲染，分数来自外媒转述，尚未逐项核对官方页面。） <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1hMjNMd2pkMm0xQXJpLTRMWFh5bDE1ZmNvcHlyVkphS0Frcy0wWklhVGdNU28zUWVJSnpua3BFMFVKQl8ycHE1dzE0S1paN05hUzBZeTdqLXVnaVRaU19FaTVWSzlONTBGMWFGX2NBR18?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>字节 Seed ASR 2.5 登顶 Artificial Analysis 语音转写准确率指数</h4>
+      <p>12 月 25 日 08:53（早报截稿后、本时段窗口内）Crypto Briefing 报道，字节跳动 Seed 的 ASR 2.5 在 Artificial Analysis 语音转写（speech-to-text）准确率指数上排名第一，超过上一轮榜首模型；报道称该版本在中文、方言与嘈杂场景转写上有明显提升。这是 Seed 语音团队在语音识别榜单上的又一次登顶，也给同一榜单上主打实时语音对话的 Qwen Audio 3.1 Realtime Flash 形成「识别 + 对话」双线对照。 <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE9JUHBHQ3ZGa0lyODdISVlkLU8wSHphZTRqWnJGQ01aZjZEYlRUYzVpOGFOUWE0TlpIeXpweVhxZlhsd3VoMlVvRlNDX0lzTVFpWktqUEhvdExUTnF0N2d6QlFsLTA2UXhBOUdDR0lzcHBNdElITmFv?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>36Kr：阶跃星辰把多步任务交给车载语音助手（StepNova）</h4>
+      <p>12 月 25 日 12:02，36Kr 发文《阶跃星辰把多步任务交给车载语音助手》（英文版标题 StepNova: Efficient Multi-Step Task Assignment for In-Vehicle Voice Assistants），介绍阶跃星辰面向智能座舱的语音助手方案：让车载语音不止做单指令车控，而能对一句话里的多步出行/车控任务做拆分与分派。相关中文报道亦在 36Kr 站内同日出现。该文为聚合链接，未能解析到 36Kr 原站深链，具体指标与发布形态以原文为准。 <a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE1lNUt4Z0xpeXVTWVJxTWJ2MlhZTG9yaTM1dHh4TUJVYmQxMmVHalpTT0RBSWNwOXlFb2sybVVKdFNiVTl6TlFUWGlORUdoa3J5dTdR?oc=5" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-25-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
