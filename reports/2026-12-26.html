@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-26</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-26</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月26日 (周六) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">5</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 12 月 26 日（周六）早报：arXiv 周六无新公告，12 月 25 日公布的 eess.AS/cs.SD 条目（去重后 16 篇）已全部在 12-25 午间版收录，故今日论文 0 篇；以下为过去 24 小时内的语音/音频产品与产业新闻。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>京东上线行业首个 Computer Use 语音支付：AI 选好商品后一句「确认」即可付款</h4>
+      <p>12 月 25 日京东宣布在 PC 端上线行业首个面向 AI 操作电脑（Computer Use）场景的语音支付功能。AI 完成搜索、比价、加购并进入收银台后，用户按提示语音确认，经动态语音指令 + 活体声纹识别双重验证及风控检查完成付款，可防范录音回放与 AI 声纹合成攻击；用户仍保留每笔付款确认权，AI 不能自主扣款。该功能不绑定硬件终端、不依赖单一 AI 软件，已接入京东收银台的商家可一键升级开通。 <a href="https://www.sohu.com/a/1119912868_258768" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>面壁智能发布 MiniCPM-o 5.5：全球首个原生全双工全模态智能体模型</h4>
+      <p>面壁智能在 12 月 23 日 Tech Day 2026 上发布 MiniCPM-o 5.5，定位为首个原生全双工全模态智能体模型。在上一代 MiniCPM-o 4.5「边看、边听、边说」实时全双工对话基础上，新一代把思考与行动也原生融入，做到「边听边看边说、边思考边行动」。同期刘知远、韩旭等还阐述了 Densing Law（智能密度每约 3.5 个月翻倍、100 天可用一半参数达到同等智能）与端侧高密度路线。 <a href="https://www.sohu.com/a/1119782909_122500757" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>媲美科技 M5-TTS 2.0：50M 端侧 TTS 支持 6 语 2 方言与 13 类副语言，部分中文指标逼近 1.7B 级</h4>
+      <p>媲美科技（LycheeAI）宣布开源 50M 参数端侧 TTS 模型 M5-TTS 升级 2.0：支持中英日韩德法 6 种语言与四川话、粤语，6 类情感、3 档语速/音量可组合控制，并可呈现笑声、叹气、呼吸、思考语气等 13 类副语言表达；支持 48kHz 生成，训练经 SFT→GRPO→OPD 迭代，部分中文核心指标接近 1.7B 级 TTS。公司称端侧语音技术已进入某车型智能座舱，并完成数千万元天使+轮融资。 <a href="https://finance.sina.com.cn/tech/roll/2026-12-25/doc-inkfikvp7194207.shtml" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Netflix 德国配音新合同：AI 声音克隆需单独同意并提高版税，但演员无法退出录音训练</h4>
+      <p>据 BBC 报道，Netflix 与德国配音工会 BFFS 谈成的新协议（11 月达成、1 月生效）要求制作 AI 声音克隆前须取得演员单独同意，并承诺显著提高未来版税；但演员仍无权拒绝其录音被用于 AI 训练。德国配音演员协会 VDS 批评合同对录音使用界定不清。今年早些时候数百名配音演员曾因 AI 条款停止与 Netflix 合作，新条款并未让所有人回归，部分演员仍在抵制。 <a href="https://superpowerdaily.com/posts/netflix-s-german-voice-deal-adds-cloning-consent-but-no-training-opt-out-bbc-says" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>MOSS-TTS 2.0 Pro 预览版并列登顶 Artificial Analysis 英文定制音色榜：Elo 1248，价格约为 ElevenLabs 旗舰 1/27</h4>
+      <p>模思智能（MOSS AI / OpenMOSS）的 MOSS-TTS-2.0-Pro-Preview 在 Artificial Analysis 英文「受控音色（Controlled Voice）」盲听榜与 QwenAudio4-TTS-Preview 并列第一（Elo 1248±17 对 1263±17，分差 15 在误差范围内，名次区间同为 1–2）。其 API 价格约 2.99 美元/百万字符，而同榜 ElevenLabs Eleven v4 旗舰为 80 美元/百万字符；该预览版 2026 年 12 月发布，通过 MOSS API 提供。 <a href="https://digi.china.com/articles/20261225/202612252003847.html" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-26') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
