@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-27</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-27</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月27日 (周日) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">6</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 12 月 27 日（周日）早报：arXiv 周末无新公告，eess.AS/cs.SD 最新批次仍停在 12 月 24 日提交（12-25 公布，16 篇已全部收录于 12-25 午间版），12-26 及 12-27 无新论文，故今日论文 0 篇。以下为过去 24 小时内发布的语音/音频技术与产品动态，含昨日早报未覆盖的 HappyShrimp 2.0、TinyASR、ZONOS3-Small、NeuTTS Mini 1 等补录。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>阿里发布 HappyShrimp 2.0：AI 音乐模型可克隆歌手音色、唱腔与口音，最长生成 10 分钟歌曲</h4>
+      <p>阿里巴巴发布 AI 音乐模型 HappyShrimp 2.0，可从参考录音中克隆演唱音色，并连唱法、咬字与地域口音一并复现，单曲最长 10 分钟。用户最多可组合 3 段参考录音（如取 A 的旋律配 B 的声线），支持对唱；可用文本提示只改某句歌词或局部旋律而保持其余部分不变。API 文档要求使用他人声音/歌曲/歌词前先获授权，默认每首歌结尾附带可听见的 AI 声明（开发者可关闭）。除中文外还支持英语、韩语等；海外版 happyshrimp.ai 可免费试用（最多两段参考），订阅 5 美元/月起，国内另有安卓 App；API 每首歌 0.2 元，带参考音频 0.4 元。 <a href="https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Telegram 开源 TinyASR：INT4 量化仅 30–38MiB，覆盖 75 种语言、手机端约 39 倍实时离线转写</h4>
+      <p>Telegram 开源轻量语音识别库 TinyASR 及一串 INT4 量化模型（附 float32 检查点），单模型仅约 30–38MiB（gzip），覆盖 75 种语言及书写变体，定位可在手机、桌面和浏览器（WebAssembly）全离线运行。官方数据：三星 Galaxy Z Fold7 上约 39 倍实时，Apple Silicon M5 Pro 4 线程约 120 倍实时（Chrome 约 60 倍），支持边录边出的流式识别与录完后更高精度的全文二次解码（beam=4）。代码以 Rust/C API/WASM 提供（GitHub: dkaraush/tinyasr），模型采用 GPL-3.0 许可；HuggingFace 上已出现 GGUF/CoreML/ONNX 等社区移植版本。 <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Zyphra 开源 ZONOS3-Small：61B 总参 / 3.9B 激活的 MoE 音频语言模型，统一 TTS、ASR 与音频理解</h4>
+      <p>Zyphra 发布并开源 ZONOS3-Small（Apache 2.0），一个 61B 总参数、3.9B 激活参数的 MoE 音频-语言模型，基于 48 层 Gated DeltaNet + 全局注意力混合骨干与 15fps/10 codebook/44.1kHz 的 Zyphra Audio Codec 1（ZAC 1）。单一模型统一支持零样本声音克隆（最多 240 秒参考）、文字描述设计音色、带副语言标签（如 [laughs]、[dog barking]）与多说话人对白的 TTS、提示可控的描述性 ASR，以及 100+ 语音语言、195 种目标语言的语音翻译与开放音频问答；同步开源推理引擎、Python 库、Studio UI 及训练数据集 ZONOS3-dataset / ZONOS3-Omni-Atlas。 <a href="https://www.zyphra.com/our-work/zonos3-small" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Neuphonic 发布 NeuTTS Mini 1：80MB 端侧 TTS 模型，支持 9 种语言与声音克隆</h4>
+      <p>英国语音公司 Neuphonic 发布 NeuTTS Mini 1，一个约 80MB 的端侧语音合成模型，支持英语、法语、德语、西班牙语、葡萄牙语、意大利语、韩语、中文、日语共 9 种语言，具备零样本声音克隆能力，可在本地设备离线运行。模型采用 NeuTTS Open License 1.1（声音编码器 Apache 2.0、日语词典 BSD 3-Clause），需同意许可后在 HuggingFace 下载；发布数日内已获 7000+ 下载，并出现 GGUF 等社区量化版本。 <a href="https://huggingface.co/neuphonic/neutts-mini-1" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>咪咕音乐发布「咕得国风音乐模型」：Artificial Analysis 人声音乐榜全球前五，17 类流派中 13 类接近最优</h4>
+      <p>成都高新区企业咪咕音乐发布自主研发的「咕得国风音乐模型」，称其为国内首个立足中华传统音乐体系、具备强可控生成能力的中国特色音乐模型。在国际独立评测机构 Artificial Analysis 的人声音乐生成榜单中进入全球模型前五、企业前四，17 类音乐流派中有 13 类达到接近最优水平；清华大学牵头的音乐专家盲测显示其在民族器乐等维度表现突出。 <a href="https://news.qq.com/rain/a/20261226A0GH8E00" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>全新坦克 300 首次 OTA 推送：Master Agent 智慧语音大模型上车，支持多意图并行语音</h4>
+      <p>12 月 26 日长城汽车面向全新坦克 300 系列（含 Hi4-Z、Hi4-T、燃油版等四款车型）开启首次 OTA 推送，Master Agent 智慧语音大模型正式上车。升级后的语音助手支持多意图并行处理，无需反复唤醒即可一句话执行多个指令（如同时调空调、切歌、改导航），并同步新增苹果 CarPlay、数字钥匙等功能。 <a href="https://finance.sina.com.cn/tech/digi/2026-12-26/doc-inkfnkxu6449707.shtml" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-27') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
