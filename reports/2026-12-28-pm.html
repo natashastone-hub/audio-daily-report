@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-28-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-28-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月28日 (周一) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">5</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 12 月 28 日（周一）午间版，时间窗口 12-28 09:30 → 14:00（北京时间），仅收录下午新增内容，已避开早报已收录条目。arXiv：一级抓取（max_results=50）连续返回 HTTP 429，自动降级至 max_results=25 成功返回完整 25 条，最新提交仍为 12-24 14:15 UTC；用 web_search 交叉检索 arxiv eess.AS/cs.SD 亦无 12-25 之后的新提交，故论文 0 篇。HuggingFace Daily Papers 12-28 返回 11 篇，均非 audio/语音方向（12-27 为空），无新增收录。新闻方面，按要求逐条检索 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI 等重磅关键词，6 小时内无新模型发布（GPT-Live-1.2、Gemini 4 Live 等均为 12 月上旬/中旬发布），以下 5 条为窗口内新报道的音频/语音相关动态。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>行业首个 Computer Use 语音支付上线：京东「开口即付」，动态语音指令 + 活体声纹双因子核验</h4>
+      <p>随着 Skydive 等 AI 工具开始直接操作网页帮用户选品、比价、加购，支付环节成为 AI 购物的断点（ONAA 对近 1.5 万家店铺测试显示，49% 允许智能体走到待付款，但没有一家允许第一次就独立完成付款）。京东在 PC 端上线语音支付：AI 选定商品进入收银台并播报金额后，用户按提示语音确认即可付款，无需输入支付密码。安全上采用「动态语音指令 + 活体声纹识别」双重验证，既识别「说了什么」也核验「是谁在说」，可防范录音回放与 AI 声纹合成攻击；商家侧无需改造现有网页收银台，一键升级即可开通。 <a href="https://finance.ce.cn/home/jrzq/dc/202612/t20261228_3344423.shtml" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>Sophos 红队披露：自建声音克隆工具实施「鲸鱼攻击」的完整链路</h4>
+      <p>Sophos 红队公开其如何搭建 deepfake 声音克隆工具并用于针对高管的鲸鱼攻击（whaling）演练：利用公开与泄露的语音素材合成目标人物声线，配合邮件/电话社工链路完成诈骗演示。文章从攻击者视角拆解语音克隆门槛下降后的可复用流程，并给出企业侧检测与流程防控建议（如语音回拨验证、非语音渠道二次确认等），是本周声音克隆安全方向最具实操性的披露。</p>
+    </div>
+
+    <div class="news-item">
+      <h4>Flitto 预计 AI 口译与翻译业务收入同比增长 200%，加速 B2B 布局</h4>
+      <p>韩国翻译与语言数据平台 Flitto 预计其 AI 口译与翻译业务收入将实现 200% 的同比增长，并宣布加速 B2B 市场推进。该动向反映在实时语音翻译/同传模型能力提升后，AI 口译正从 C 端工具向企业级服务与语言数据供应延伸，成为语音 AI 商业化中增长最快的细分方向之一。</p>
+    </div>
+
+    <div class="news-item">
+      <h4>Rabbit R1 推送 OS3 更新：可语音调度 AI 代理，单账号最多连接 20 台设备</h4>
+      <p>Rabbit 为 R1 推送 OS3 系统更新：用户可通过语音直接调度 AI agent 完成任务，单账号最多可关联 20 台设备。这是继年初 Rabbit OS 2 之后对语音优先交互与多设备 agent 编排能力的又一次升级，显示轻量硬件厂商正把「语音入口 + 多代理编排」作为差异化路线。</p>
+    </div>
+
+    <div class="news-item">
+      <h4>YouTube 新政策落地：全 AI 生成音乐不参与订阅分成，新增歌唱声线仿冒检测</h4>
+      <p>今日多家媒体报道 YouTube 正式执行 AI 音乐新规（政策于 12 月 4 日宣布）：1）全 AI 生成曲目不参与 YouTube Music 订阅分成，但保留广告收入资格；2）向艺人及代理开放行业首个「歌唱声线仿冒检测」工具，自动扫描 AI 生成内容并可由权利人申请下架；3）推荐系统降低低质 AI 音乐曝光，并对显著使用 AI 的歌曲打标。此前 Suno 等平台也已支持排除全 AI 曲目的分润。 <a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-28-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
