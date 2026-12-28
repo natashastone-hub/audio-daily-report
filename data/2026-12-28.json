@@ -1,0 +1,26 @@
+{
+  "papers": [],
+  "news": [
+    {
+      "title": "2026 语音 AI 年度盘点：全双工模型、Voice Computer Use 等 12 项关键技术",
+      "url": "https://www.marktechpost.com/2026/12/27/top-12-voice-ai-technologies-of-2026/",
+      "summary": "MarkTechPost 发布 2026 年度语音 AI 盘点，梳理全双工语音模型、Voice Computer Use（边听边操作界面）等 12 项技术的最佳模型、价格与局限。文中引用数据：OpenAI 称每周有 2.5 亿人使用 ChatGPT 语音或听写（7 月为 1.5 亿）；今年企业语音交互中语音 AI 处理占比不足 10%，Gartner 预计 2030 年将超过 70%。"
+    },
+    {
+      "title": "Windows 11 语音输入（Voice Typing）将于 2027 年改版：圆角界面、提示音并加入人声隔离",
+      "url": "https://m.ithome.com/html/1048202.htm",
+      "summary": "爆料者 @phantomofearth 透露微软计划于 2027 年改版 Windows 11 内置语音输入（Voice Typing）：采用更圆润简洁的界面（类似新版 Windows 搜索）、新增收听提示音，并有望支持人声隔离（Voice Isolation）以减少环境噪声对语音识别的干扰（微软此前已为 Voice Access 引入类似能力）；相关设置或迁入系统设置。微软尚未公布上线时间。"
+    },
+    {
+      "title": "特斯拉 FSD v15.2 上线 Grok 语音控制：可语音设定导航目的地与车速",
+      "url": "https://www.thenews.com.pk/latest/1429344-teslas-fsd-v152-brings-grok-voice-controls-and-smarter-parking",
+      "summary": "特斯拉 FSD v15.2 更新加入基于 Grok 的语音控制能力，驾驶员可通过自然语言设定导航目的地、调整车速，同时带来更智能的自动泊车。"
+    },
+    {
+      "title": "ChatGPT 被曝内测内置 Spotify 播放器：对话内直接播放完整歌曲",
+      "url": "https://www.testingcatalog.com/chatgpt-is-working-on-a-built-in-spotify-music-player/",
+      "summary": "研究员 @nima_owji 曝光 ChatGPT 内置 Spotify 播放器界面：可在对话中直接播放完整歌曲（含进度条与暂停/切歌控件）、保存或移除 Liked Songs，并显示 Spotify 图标与展开按钮。ChatGPT 曾于 2025-10 接入 Spotify 应用、2026-03 支持音频预览与完整播客，此次升级将播放能力完全收进对话内。"
+    }
+  ],
+  "note": "本期为 12 月 28 日（周一）早报，时间窗口 12-27 09:30 → 12-28 09:34（北京时间）。arXiv：一级抓取（max_results=50）成功返回完整 50 条，最新提交仍为 12-24 14:15 UTC；按 submittedDate 范围查询 12-25 至 12-28 返回 totalResults=0，eess.AS/cs.SD 无新提交；HuggingFace Daily Papers 12-27、12-28 均为空；12-24 提交批次已完整收录于 12-25 午间版（16 篇），故今日论文 0 篇。新闻方面，OpenAI GPT-Live、Gemini voice、全双工语音模型等重磅关键词均无 24 小时内新品发布，以下为过去 24 小时内语音/音频相关动态。"
+}
