@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-29</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-29</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月29日 (周二) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">4</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 12 月 29 日（周二）早报，时间窗口 12-28 09:30 → 12-29 09:34（北京时间）。arXiv：一级抓取（max_results=50）与二级兜底（max_results=25）多次返回 HTTP 429（http/https、不同 UA 与延时重试均失败）；改用 arXiv 官方 recent 列表页（eess.AS 与 cs.SD，show=50）核对，两类目最新公告日均为 12 月 25 日（12-24 提交批次已完整收录于 12-25 午间版共 16 篇），12-26 至 12-29 无新公告；web_search 交叉检索亦显示 arxiv.org/list/eess.AS/new 最新条目为 5 天前，故今日论文 0 篇。HuggingFace Daily Papers 12-28 / 12-29 返回 21 / 30 条，均为 12-16 至 12-23 旧条目（其中仅 AF-JEV 为 audio 方向，12-22），无新增，故未收录。新闻方面，按要求逐条检索 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI，24 小时内无重磅新模型发布（GPT-Live-1.2、Gemini 4 Live 均为 12 月上旬/中旬发布），以下 4 条为窗口内新增的语音/音频相关动态。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>蚂蚁 inclusionAI 开源 Duo 1.2：全双工实时音视频「互惠世界模型」，放出基础版 / 4 步蒸馏 / FP8 量化全套权重</h4>
+      <p>蚂蚁 inclusionAI 12 月 28 日在 Hugging Face 放出 Duo 1.2 全套权重：causal-base 完整基础版、4 步蒸馏版 Duo-1.2-distill（Euler 4 步、flow shift 5.0）与 FP8 量化版，权重由 MiniMax H3 初始化并按 MiniMax H3 社区许可发布。Duo 定位「面向全双工交互的互惠世界模型」（A Reciprocal World Model for Full-Duplex Interaction），可在持续感知音视频流的同时实时回应，支持自然轮换与随时打断；基础权重包内含 Intent v2.1.3 意图模型与适配器、视频/音频编解码器、语音识别器与强制对齐器，仓库标注 library_name: duo-world-model，配套 vLLM-Omni 运行时、GitHub 代码与技术报告。causal-base 上线约半天下载量已超 6.1 万。 <a href="https://huggingface.co/inclusionAI/Duo-1.2-causal-base" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>MOSS AI：MOSS-TTS-2.0-Pro-Preview 在 Artificial Analysis Controlled Voice Arena 英文榜排名第二，Elo 1249 且价格最低</h4>
+      <p>上海多模态实验室 MOSS AI 宣布，按 Artificial Analysis 12 月 18 日榜单，MOSS-TTS-2.0-Pro-Preview 在英文 Controlled Voice Arena（同一组 8 个克隆音色、4 美式 4 英式，对比重音、停顿与语气处理）排名第二，Provider Voice Arena 排名第五，Elo 1249。API 标价 2.99 美元/百万字符（约 0.03 美元/1 万字符），是各榜单前五中最低，处于价格-质量帕累托前沿（对比 Fish Audio S3 Pro 15 美元、ElevenLabs Eleven v4 80 美元）。同系列还有 MOSS-TTS-2.0-Flash-Preview 与 MOSS-Voice-Design-2.0（自测 InstructTTSEval 声学属性匹配 86.9%、语义对齐 90.0%），支持多语种合成、流式输出与音色 ID 复用。 <a href="https://www.manilatimes.net/2026/12/28/tmt-newswire/globenewswire/moss-ais-moss-tts-20-pro-preview-ranks-second-on-artificial-analysis-controlled-voice-arena/2498274" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>小米 OmniVoice 开源语音模型 HuggingFace 下载量突破 1800 万次，GitHub 1.89 万 Star</h4>
+      <p>小米 AI Lab 的开源 TTS 模型 OmniVoice 截至 2026 年 12 月中旬在 Hugging Face 下载量突破 1800 万次，GitHub 累计 1.89 万 Star、2800 Fork。该模型由 Kaldi 创建者 Daniel Povey 领衔的新一代 Kaldi 团队研发，2026 年 4 月开源，支持 600 余种语言的语音合成与零样本声音克隆（仅需一小段参考音频、无需微调），并支持跨语言克隆（如用中文参考音频生成英语/法语并保留原声特征）。架构上采用扩散语言模型风格的单阶段非自回归设计，骨干基于 Qwen3-0.6B 预训练权重，引入全码本随机掩码训练策略；官方称推理最快达实时 40 倍，可按性别、年龄、音调、方言自定义音色，生成笑声、耳语等非语言表达，并支持拼音/音素级发音纠正。 <a href="https://www.sohu.com/a/1121115670_122066678" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>韩国音乐表演者联合会调查：50.8% 歌手与乐手预期 AI 音乐令收入下降，85.1% 要求使用前征得同意</h4>
+      <p>韩国音乐表演者联合会（Federation of Korean Music Performers）12 月 29 日公布 12 月 16–27 日对 851 名会员（歌手、乐手、指挥）的调查结果：50.8% 预计收入将下降，40.9% 预计工作机会减少；对 AI 生成音乐扩散持负面态度者占 41.0%，正面仅 25.7%；15.4% 已感到工作或机会减少、8.3% 收入下降，仅 5.6% 表示机会或收入增加。权利方面，85.1% 认为用 AI 合成其声音前应事先获得同意，81.2% 认为用其既有录音训练 AI 前也须取得同意。 <a href="https://sports.khan.co.kr/en/article/202612290803007" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-29') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>

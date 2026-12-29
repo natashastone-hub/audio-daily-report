@@ -1,0 +1,26 @@
+{
+ "papers": [],
+ "news": [
+  {
+   "title": "蚂蚁 inclusionAI 开源 Duo 1.2：全双工实时音视频「互惠世界模型」，放出基础版 / 4 步蒸馏 / FP8 量化全套权重",
+   "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
+   "summary": "蚂蚁 inclusionAI 12 月 28 日在 Hugging Face 放出 Duo 1.2 全套权重：causal-base 完整基础版、4 步蒸馏版 Duo-1.2-distill（Euler 4 步、flow shift 5.0）与 FP8 量化版，权重由 MiniMax H3 初始化并按 MiniMax H3 社区许可发布。Duo 定位「面向全双工交互的互惠世界模型」（A Reciprocal World Model for Full-Duplex Interaction），可在持续感知音视频流的同时实时回应，支持自然轮换与随时打断；基础权重包内含 Intent v2.1.3 意图模型与适配器、视频/音频编解码器、语音识别器与强制对齐器，仓库标注 library_name: duo-world-model，配套 vLLM-Omni 运行时、GitHub 代码与技术报告。causal-base 上线约半天下载量已超 6.1 万。"
+  },
+  {
+   "title": "MOSS AI：MOSS-TTS-2.0-Pro-Preview 在 Artificial Analysis Controlled Voice Arena 英文榜排名第二，Elo 1249 且价格最低",
+   "url": "https://www.manilatimes.net/2026/12/28/tmt-newswire/globenewswire/moss-ais-moss-tts-20-pro-preview-ranks-second-on-artificial-analysis-controlled-voice-arena/2498274",
+   "summary": "上海多模态实验室 MOSS AI 宣布，按 Artificial Analysis 12 月 18 日榜单，MOSS-TTS-2.0-Pro-Preview 在英文 Controlled Voice Arena（同一组 8 个克隆音色、4 美式 4 英式，对比重音、停顿与语气处理）排名第二，Provider Voice Arena 排名第五，Elo 1249。API 标价 2.99 美元/百万字符（约 0.03 美元/1 万字符），是各榜单前五中最低，处于价格-质量帕累托前沿（对比 Fish Audio S3 Pro 15 美元、ElevenLabs Eleven v4 80 美元）。同系列还有 MOSS-TTS-2.0-Flash-Preview 与 MOSS-Voice-Design-2.0（自测 InstructTTSEval 声学属性匹配 86.9%、语义对齐 90.0%），支持多语种合成、流式输出与音色 ID 复用。"
+  },
+  {
+   "title": "小米 OmniVoice 开源语音模型 HuggingFace 下载量突破 1800 万次，GitHub 1.89 万 Star",
+   "url": "https://www.sohu.com/a/1121115670_122066678",
+   "summary": "小米 AI Lab 的开源 TTS 模型 OmniVoice 截至 2026 年 12 月中旬在 Hugging Face 下载量突破 1800 万次，GitHub 累计 1.89 万 Star、2800 Fork。该模型由 Kaldi 创建者 Daniel Povey 领衔的新一代 Kaldi 团队研发，2026 年 4 月开源，支持 600 余种语言的语音合成与零样本声音克隆（仅需一小段参考音频、无需微调），并支持跨语言克隆（如用中文参考音频生成英语/法语并保留原声特征）。架构上采用扩散语言模型风格的单阶段非自回归设计，骨干基于 Qwen3-0.6B 预训练权重，引入全码本随机掩码训练策略；官方称推理最快达实时 40 倍，可按性别、年龄、音调、方言自定义音色，生成笑声、耳语等非语言表达，并支持拼音/音素级发音纠正。"
+  },
+  {
+   "title": "韩国音乐表演者联合会调查：50.8% 歌手与乐手预期 AI 音乐令收入下降，85.1% 要求使用前征得同意",
+   "url": "https://sports.khan.co.kr/en/article/202612290803007",
+   "summary": "韩国音乐表演者联合会（Federation of Korean Music Performers）12 月 29 日公布 12 月 16–27 日对 851 名会员（歌手、乐手、指挥）的调查结果：50.8% 预计收入将下降，40.9% 预计工作机会减少；对 AI 生成音乐扩散持负面态度者占 41.0%，正面仅 25.7%；15.4% 已感到工作或机会减少、8.3% 收入下降，仅 5.6% 表示机会或收入增加。权利方面，85.1% 认为用 AI 合成其声音前应事先获得同意，81.2% 认为用其既有录音训练 AI 前也须取得同意。"
+  }
+ ],
+ "note": "本期为 12 月 29 日（周二）早报，时间窗口 12-28 09:30 → 12-29 09:34（北京时间）。arXiv：一级抓取（max_results=50）与二级兜底（max_results=25）多次返回 HTTP 429（http/https、不同 UA 与延时重试均失败）；改用 arXiv 官方 recent 列表页（eess.AS 与 cs.SD，show=50）核对，两类目最新公告日均为 12 月 25 日（12-24 提交批次已完整收录于 12-25 午间版共 16 篇），12-26 至 12-29 无新公告；web_search 交叉检索亦显示 arxiv.org/list/eess.AS/new 最新条目为 5 天前，故今日论文 0 篇。HuggingFace Daily Papers 12-28 / 12-29 返回 21 / 30 条，均为 12-16 至 12-23 旧条目（其中仅 AF-JEV 为 audio 方向，12-22），无新增，故未收录。新闻方面，按要求逐条检索 GPT-Live、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI，24 小时内无重磅新模型发布（GPT-Live-1.2、Gemini 4 Live 均为 12 月上旬/中旬发布），以下 4 条为窗口内新增的语音/音频相关动态。"
+}
