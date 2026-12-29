@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2026-12-29-pm</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2026-12-29-pm</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2026年12月29日 (周二) 午间版 · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">0</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">4</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">0</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 12 月 29 日（周二）午间版，时间窗口 09:30–14:00（北京时间），仅收录该时段新增内容。arXiv：一级抓取（max_results=50）本次一次成功返回完整 50 条，标题无截断；最新条目为 12-27 20:24（北京时间）提交的 Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations（2612.43503），12-26 至 12-29 无新提交，窗口内 0 篇新论文；已按二级（max_results=25）与 arXiv 列表页/搜索引擎交叉核对，结论一致。HuggingFace Daily Papers：12-29 榜单 30 条 + date=2026-12-29 6 条均为 12-16 至 12-25 旧条目（唯一语音方向为 Chronicle 2612.41890，已在下方新闻中收录），无新增。必搜关键词逐条检索（OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）：24 小时内无新模型发布，仅 real-time voice AI 命中今日 Chronicle 报道。下午时段论文方向暂无新内容，以下 4 条为窗口内新增的动态与二次报道。</p></div></div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>腾讯 AI 原生语音助手 Chatterfly 鸿蒙版上线，登陆华为应用市场</h4>
+      <p>HarmonyOS 开发者官方微博宣布，腾讯 AI 原生语音助手 Chatterfly 鸿蒙版已登陆华为应用市场。此前该应用已覆盖 Windows、macOS、Android 与 iOS 四个平台，此次补齐鸿蒙端，意味着华为设备用户可直接使用其语音输入与智能交互能力。Chatterfly 定位 AI 原生语音助手，除语音转文字外，还强调上下文理解、意图与场景识别，并按用户需求直接执行任务（引入 Skills、语音一键唤起翻译模式、实时翻译与 AI 指令快捷键等），被视为腾讯抢占「语音入口」的关键产品。 <a href="https://baijiahao.baidu.com/s?id=1885884159134557889" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>双脑语音 Agent 框架 Chronicle 登上 WavAgentBench：54.7% 成绩，全套框架/数据/权重开源</h4>
+      <p>12 月 29 日午间，AI Weekly 与 Emergent 等媒体集中报道 12 月 25 日挂出的 Chronicle（arXiv:2612.41890）：一个面向「实时全双工前脑 + 异步通用后脑」双脑语音 Agent 的统一数据合成、后训练与评测框架，并提出 WavAgentBench（1007 个实时沙盒实例，含 749 条单轮快照与 258 条端到端任务），可解耦评测前脑能力、跨模型泛化与整系统表现，覆盖直接对话、本地工具调用与异步委派三类场景。方法上采用混合 SFT + 在线 RL 的多阶段后训练，结合谓词图过程奖励与兄弟分支反事实回放缓解稀疏终局信用分配与错误委派归因；后训练模型显著超过基座，并在 WavAgentBench 上追平前沿闭源实时语音模型，同时保持基础语音与全双工能力。团队开源了完整框架、基准、数据与模型权重。 <a href="https://arxiv.org/abs/2612.41890" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>JASRAC 在 KENDRIX 上线「AI 乐曲检测」：为曲目打出 AI 来源评分，但会员仍须承担保证责任</h4>
+      <p>日本音乐著作权协会（JASRAC）在乐曲信息管理系统 KENDRIX（整合区块链存在证明与 eKYC）中为音乐解析功能新增「AI 乐曲检测」：对上传音源判定是否由音乐生成 AI 输出，并给出 AI 来源可能性评分。12 月 29 日 InterSpace Music Distribution 报道指出，尽管系统提供了 AI 来源评分，JASRAC 会员在申报曲目时仍须对作品的人类创作性与权利归属承担保证责任——评分只是辅助提示，版权责任并未随之转移。这是日本著作权集体管理组织在 AI 音乐治理上的最新落地动作，与 YouTube 取消纯 AI 曲目分成、TIDAL 全面下架纯 AI 曲目形成同一趋势。 <a href="https://kendrix.jp/" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>「AI 浪潮中语音直播向何处去？」业界在杭州共识：出路在规范化、精品化与人的价值重塑</h4>
+      <p>中新网杭州 12 月 28 日电，在「中国故事」AI 影创产业高峰对话中，多位语音直播一线从业者研判生成式 AI 带来的产业变局，认为「只闻其声、不见其人」的语音赛道前景不在「被取代」的焦虑里，而在规范化、精品化与人的价值重塑之中。讨论覆盖 AI 配音与拟声对真人主播的替代压力、声音权属与授权机制、以及「人味」与情绪陪伴作为差异化壁垒等议题。 <a href="https://news.qq.com/rain/a/20261228A0I73300" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2026-12-29-pm') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>
