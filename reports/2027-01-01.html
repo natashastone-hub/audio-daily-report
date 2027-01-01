@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Daily Report - 2027-01-01</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-secondary: #8b949e;
+      --accent: #58a6ff;
+      --tag-bg: #1f2937;
+      --tag-text: #58a6ff;
+      --highlight: #f0883e;
+      --green: #3fb950;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 24px 0; margin-bottom: 32px; }
+    header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.5rem; color: var(--accent); }
+    header h1 span { color: var(--text); font-weight: 400; }
+    .date-selector { position: relative; }
+    .date-selector select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; font-size: 0.875rem; cursor: pointer; }
+    .day-meta { margin-bottom: 24px; }
+    .day-meta h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .day-meta p { color: var(--text-secondary); font-size: 0.875rem; }
+    .stats { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; text-align: center; min-width: 80px; flex: 1; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+    .stat .label { font-size: 0.75rem; color: var(--text-secondary); }
+    .section { margin-bottom: 32px; }
+    .section h3 { font-size: 1.1rem; color: var(--highlight); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .paper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .paper:hover { border-color: var(--accent); }
+    .paper h4 { font-size: 1.05rem; color: var(--accent); margin-bottom: 6px; }
+    .paper h4 a { color: inherit; text-decoration: none; }
+    .paper h4 a:hover { text-decoration: underline; }
+    .paper .meta { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .paper .meta span { margin-right: 12px; }
+    .paper .abstract { font-size: 0.9rem; margin-bottom: 10px; line-height: 1.65; }
+    .paper .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .paper .tags .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.7rem; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); }
+    .paper .links { display: flex; gap: 10px; font-size: 0.8rem; }
+    .paper .links a { color: var(--green); text-decoration: none; }
+    .paper .links a:hover { text-decoration: underline; }
+    .news-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-bottom: 10px; }
+    .news-item h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .news-item p { font-size: 0.85rem; color: var(--text-secondary); }
+    .news-item a { color: var(--green); font-size: 0.8rem; text-decoration: none; }
+    .news-item a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 32px 0; color: var(--text-secondary); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 48px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    .no-data { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .no-data .icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; align-items: flex-start; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🎙️ Audio Daily Report <span>/ 2027-01-01</span></h1>
+      <div class="date-selector">
+        <select id="dateSelect" onchange="jumpToDate(this.value)">
+          <option value="">📅 选择日期...</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="day-meta">
+      <h2>📊 今日速览</h2>
+      <p>2027年1月1日 (周五) · 自动抓取自 arXiv / HuggingFace / Papers With Code 等</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="num">23</span><span class="label">📄 论文</span></div>
+      <div class="stat"><span class="num">4</span><span class="label">📰 前沿新闻</span></div>
+      <div class="stat"><span class="num">8</span><span class="label">⭐ 重点推荐</span></div>
+    </div>
+    <div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>本期为 2027 年 1 月 1 日（周五）早报，覆盖 12-30 09:30 至 01-01 09:34（北京时间）的 24 小时窗口，并补录此前缺失的 12-30、12-31 两期日报中 12-27 午报之后提交的全部论文。arXiv：一级抓取（eess.AS OR cs.SD，max_results=50，按提交时间倒序）成功，得到 50 条，最新为 12-30 17:27 的 SAVSEN，窗口内（12-27 12:24Z 之后）共 19 篇，与 HuggingFace Daily Papers 12-30 / 12-31 返回的音频条目（NEO-Omni、VisualFD-27k、CineLong、语音数据综述等）交叉核对补入 4 篇，去重后共 23 篇（全部为首次收录，此前 12-29 早报与午报的论文数均为 0）。必搜关键词（GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）逐条检索后，24 小时内无 OpenAI / Google 新语音模型发布；头条为阿里 12-30 发布的 Qwen-Audio-4 系列（Live/TTS/ASR 三件套，TTS 登顶 Artificial Analysis、API 已于 12-31 上线）。</p></div></div>
+<div class="section"><h3>⭐ 重点推荐</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.44721" target="_blank">LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-28 提交（12-30 v3 更新）</span><span>👥 Haoxing Chen, Kun Chen, Xueyi Chen, Zhiyu Cui, Jinjie Gu, Zhangxuan Gu, Yuge Huang, Yilei Jiang, Zhenzhong Lan, Hao Li, Jianguo Li 等</span></div>
+      <div class="abstract">蚂蚁 inclusionAI 开源的全双工语音到语音模型：流式音频编码器 + 7.9B MoE 语言骨干 Thinker（激活 1.3B）+ 表现力流式音频解码器 Talker。感知、生成与「委派」被对齐到统一因果时间轴，以处理停顿、附和（backchannel）与打断；遇到搜索、Computer Use 等耗时任务时把对话与后台执行/信息整合解耦。降延迟方面 Thinker 在同一骨干上联合优化自回归与块扩散目标做自投机解码，Talker 首帧延迟约 10ms，并可细粒度控制韵律、情感、方言与副语言。Artificial Analysis Conversational Dynamics 得分 94.3（600ms 打断、990ms 恢复延迟），Full-Duplex-Bench v3 得分 53，流式语音合成质量超过 GPT-Realtime-2。</div>
+      <div class="tags"><span class="tag">Full-Duplex</span><span class="tag">Speech LLM</span><span class="tag">MoE</span><span class="tag">Self-Speculative</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.44721" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.44721" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48807" target="_blank">Listen Deep, Speak Fast: Folding Looped Language Models for Full-Duplex Spoken Dialogue</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Shuxin Zhuang, Wenpeng Zhang, Changyi Ma, Runsheng Yu</span></div>
+      <div class="abstract">循环语言模型（looped LM）能通过重复计算加深隐式推理，但用于实时语音对话会带来可观延迟。作者观察到额外循环的延迟代价在「听」与「说」两侧极不对称：一个 chunk 内的输入音频嵌入可并行处理，而自回归解码每个 token 都要付出全部循环代价；但直接降低说话时的循环深度又会让推理准确率暴跌。为此提出 DuplexLoop——不对称循环折叠框架：用 Fold-LoRA 把多循环计算压缩到更少的说话 pass 中并复用深层音频 KV 状态，配合 fused replay 在多轮间恢复完整深度的对话历史。在 1.4B/2.6B 骨干上，单循环与双循环折叠分别把每 token 解码加速约 4 倍与 2 倍，轮换行为接近原生四循环推理；单循环折叠把首个音频 chunk 到达时间缩短一半以上、域内推理准确率与四循环差距在 4.4 个百分点内，双循环折叠将该差距收敛到 0.4 个百分点内，紧延迟预算下单循环折叠在 Spoken GSM8K 上甚至超过四循环推理。</div>
+      <div class="tags"><span class="tag">Full-Duplex</span><span class="tag">Looped LM</span><span class="tag">Latency</span><span class="tag">Spoken Dialogue</span><span class="tag">LoRA</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48807" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48807" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.45296" target="_blank">OMNIVIA Technical Report</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-28 提交</span><span>👥 Maxim Smolyakov, Maxim Metalnikov, Artemiy Tarazanov, Ilya Borovik, Ruslan Kalimullin, Dmitry Vasiliev 等（ai-forever）</span></div>
+      <div class="abstract">首个开源俄语全模态实时全双工对话系统，采用串行（tandem）架构：外部语言模型 Thinker 负责思考、看视频流、调外部工具，3B 参数的全双工语音模型 Talker 持续与用户交互——同时听与说、用简短附和维持对话、以 80ms 控制步长响应打断，从而无需重训语音模型即可扩展智能上限，并支持参考音频音色克隆。为训练 Talker 构建了两套大规模数据流水线（自然对话标注 + 合成带附和/打断的全双工对话），并用基于 GRPO 的帧级奖励分配强化学习优化对话动态。经 INT8 量化与流式推理优化，Talker 可在单张 10GB 显存的 RTX 3080 上实时运行；在俄语版 Full-Duplex-Bench-v2 上平均每轮得分 4.48/5。</div>
+      <div class="tags"><span class="tag">Full-Duplex</span><span class="tag">Omni-modal</span><span class="tag">Voice Cloning</span><span class="tag">GRPO</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.45296" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.45296" target="_blank">🔗 PDF</a> <a href="https://github.com/ai-forever/russian-omni-duplex" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.43749" target="_blank">PACT-TTS: Learning to Coordinate Parallel Decisions for One-Pass Speech Synthesis</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-27 提交</span><span>👥 Wenxu Jia, Zihan Zhang, Dongjie Fu, Xize Cheng, Yongbo He, Yaocheng Tang, Linjun Li, Wenshi Chen, Tao Jin</span></div>
+      <div class="abstract">单遍（one-pass）语音合成要在无自回归解码、无迭代精修的条件下同时协调成千上万个声学预测，训练难点在于：同一段文本有不同合法读法（停顿、发音），难以判断究竟是哪些 codec token 导致读错词。PACT-TTS 用词对齐同时解决并行生成与细粒度信用分配：预测的词边界在帧与码本之间建立共享时间轴，并在模型自己生成的语音中定位读错的词；随后比较等大小的局部编辑，从「能唯一恢复目标词」的替换中学习，再蒸馏修正后模型的迭代块预测结果，使单遍模型能把每个词与其声学上下文联合生成。在四个英文基准上，PACT-TTS 在 19 个系统中延迟最低，1 秒内可合成 4-5 分钟语音，最高比自回归基线快 412 倍，同时保持有竞争力的可懂度与预测自然度。</div>
+      <div class="tags"><span class="tag">TTS</span><span class="tag">Non-Autoregressive</span><span class="tag">One-Pass</span><span class="tag">Word Alignment</span><span class="tag">Distillation</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.43749" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.43749" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48515" target="_blank">GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music Model with Continuous Representations</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Zhiyu Cui, Guobin Ma, Yiyuan Peng, Ruian Tie, Lifang Wang, Xinda Wu 等（蚂蚁集团等）</span></div>
+      <div class="abstract">端到端音乐生成 Agent，含 Composer 与 Producer 两部分。Composer 是自动推理 harness，把多模态用户请求转成模型特定的风格提示与结构化歌词，并可选择生成/校验/修正 ABC 乐谱以精修旋律；Producer 是自回归文本到音乐模型，直接用连续音乐表示，避免量化带来的细粒度声学细节损失，自回归有利于长程音乐连贯性并天然支持流式推理以缩短首音延迟。针对连续表示自回归的误差累积（后半段质量退化甚至崩溃），作者结合语义丰富的音乐表示、预训练期的监督与扰动技术、基于 ABC 的思维链推理以及多轮强化学习来稳定优化。实验显示这些策略提升优化稳定性并缓解生成崩溃，在多项客观指标上表现强，内部专家主观评分亦偏好。</div>
+      <div class="tags"><span class="tag">Music Generation</span><span class="tag">Agent</span><span class="tag">Autoregressive</span><span class="tag">Continuous Representation</span><span class="tag">RL</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48515" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48515" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.45736" target="_blank">TideSVC: Disentangled Bilingual Singing Voice Conversion with Pitch-Aware Interaction and Unified Streaming</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Yingzhe Ma, Yuzhe Liang, Qixi Zheng, Haina Zhu, Kangwen Zhou, Jianwei Yu, Xie Chen</span></div>
+      <div class="abstract">中英双语歌声转换（SVC）需在极端韵律下解耦语音内容、旋律与歌手音色。基于 codec 子空间探测，TideSVC 把源输入限制在带多语种音素与身份监督的内容码本上，并提出 Relative Pitch-Aware Neighborhood Interaction 在共享的离线/流式窗掩码下保持跨音高连续性；参考相对对齐与确定性去噪器权重融合以零推理成本平衡音色、音高准确度与自然度。单个 checkpoint 同时支持离线合成与有界上下文流式。在双语基准、跨音区与移调压力测试以及 16 人盲听中，TideSVC 取得最优客观相似度与音高保真、降低局部音色泄漏，并在真人自然度排名第一；流式模式在 RTX 4090 上 RTF 0.035、计算首包延迟 10.1ms、显存 0.68GiB。代码与 demo 已开源。</div>
+      <div class="tags"><span class="tag">Singing Voice Conversion</span><span class="tag">Streaming</span><span class="tag">Bilingual</span><span class="tag">Codec</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.45736" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.45736" target="_blank">🔗 PDF</a> <a href="https://github.com/ABLingss/TideSvc" target="_blank">🔗 GitHub</a> <a href="https://ablingss.github.io/TideSvc-Demo/" target="_blank">🔗 Demo</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46430" target="_blank">VisualFD-27k: Building 27k-Hour Audio-Visual Full-Duplex Dialogue with Streaming Causal Vision-Speech Rollout</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Kuang Wang, Yunxin Li, Zhaokun Sun, Zhenyu Liu, Yitian Rong, Longteng Zhao 等（哈工大深圳等）</span></div>
+      <div class="abstract">多模态助手正走向「边看、边听、边说」的全双工全模态交互，但刻画持续语音与演化视觉场景之间连续对齐的大规模开放数据集仍稀缺。作者提出可扩展合成框架 VisualFD：从 170 万源视频中筛选适合持续交互的视频，用 62 万用户画像构建角色化分层视觉上下文，再通过 Streaming Causal Vision-Speech Rollout 把上下文与合成语音时序结合，让每条对话决策都只基于参与者「迄今所见所闻」。产出的 VisualFD-27k 覆盖约 30 万真实视频、近 60 万段对话、27.3K 小时全双工交互，中英均衡；其中 80.8% 的对话出现视觉事件引发的打断与话中自我修正，95.5% 的打断由视觉触发。数据集与代码已开放。</div>
+      <div class="tags"><span class="tag">Dataset</span><span class="tag">Full-Duplex</span><span class="tag">Audio-Visual</span><span class="tag">Omni</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46430" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46430" target="_blank">🔗 PDF</a> <a href="https://slai-aitp-team.github.io/VisualFD-27K/" target="_blank">🔗 Project</a> <a href="https://github.com/SLAI-AITP-Team/VisualFD-27K" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.47688" target="_blank">VocAxis: A Vocoder Axis for Speech Deepfake Detection Using Whitened Representations from Frozen Self-Supervised Encoders</a> ⭐</h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Ruikang Zhan, Yuanjun Zhao, Pengcheng Gong, Yuntao Wu</span></div>
+      <div class="abstract">语音深伪检测器在有限伪造类型上训练后往往难泛化到未见语料，原因是说话人、内容与信道变化主导了原始 SSL 表征。VocAxis 基于冻结 SSL 编码器，在白化表征空间中分离神经声码器线索：先用四个语料的真实语音白化逐层表征以均衡正常语音变化，再在每层以「真实语音与其经两种神经声码器重合成副本」的配对差异主方向估计声码器轴——无需任何伪造数据集或目标域标签。据此得到无需训练的轴分数（零可训练参数），并形式化为线性分类器（XLS-R 300M 仅 24,601 参数）。在七个域外测试集上，零训练分数平均 EER 10.50%，已优于 ASVspoof 2019 LA 七个已发布系统中最好的 13.36%；VocAxis 进一步把平均 EER 降到 7.95%（同样数据微调的三个检测器为 13.99%-15.31%），留一语料评估下仍保持 8.96%。信道分析显示窄带传输与有损压缩会把真实语音沿声码器轴推移，RawBoost 可缓解假报警。推理代码与权重已公开。</div>
+      <div class="tags"><span class="tag">Deepfake Detection</span><span class="tag">SSL</span><span class="tag">Anti-spoofing</span><span class="tag">Lightweight</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.47688" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.47688" target="_blank">🔗 PDF</a> <a href="https://github.com/ZeitReisendeKairot/VocAxis_public" target="_blank">🔗 GitHub</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📄 最新论文</h3>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48799" target="_blank">CineLong: Consistent Long-Horizon Multi-Shot Audio-Visual Generation</a></h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Minghong Cai, Zhenhao Yang, Kaixin Ding, Xiao Fu, Peiwen Sun, Yilei Jiang 等</span></div>
+      <div class="abstract">长视频音画叙事生成要在跨镜头间保持角色与场景一致性、以及运动与声音的连续性。作者构建 CineLong-709K 长视频数据集：708,794 条视频、约 2 万小时，单条最长 148 秒，全局到局部的标注把持续身份与局部事件、对白及跨 chunk 依赖关联起来。在此之上提出 CineLong 框架：长时记忆用于召回角色、音色与场景，短时记忆用于延续正在进行的动作与语音；推理时 Goal-Driven Memory Agent（GDMA）依据目标提示挑选相关历史 chunk 及每个镜头中最有用的关键帧，并保留对应音频作为上下文；Audio-Visual Error Recycling（AVER）引入由模型自身导出的视觉与声学误差来增强鲁棒性。项目页与代码已公开。</div>
+      <div class="tags"><span class="tag">Audio-Visual Generation</span><span class="tag">Long Video</span><span class="tag">Dataset</span><span class="tag">Memory</span><span class="tag">Open Source</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48799" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48799" target="_blank">🔗 PDF</a> <a href="https://cinelong.github.io/project" target="_blank">🔗 Project</a> <a href="https://github.com/onevfall/CineLong" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46057" target="_blank">From Pixels to Sounds -- Towards Native Omni-Modal Understanding</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Ningning Wang, Zhiyuan Han, Wenwen Tong, Hewei Guo, Haiwen Diao, Jiahao Wang 等</span></div>
+      <div class="abstract">提出 NEO-Omni：无独立模态编码器的原生全模态模型，跨模态交互直接从统一的 audio/visual/text token 交互中涌现。作者把音频与视频 token 按时间顺序交错排列，并扩展 Native RoPE 使其对齐到同一时间轴；以约 81B 额外训练 token，通过从语音-文本对齐到通用音频理解、再到音视频推理的渐进式配方从零习得听觉能力。在 2B 与 9B 两个规模上评估：NEO-Omni-9B 在全部 10 个音频与音视频理解基准上平均领先无编码器的 Gemma 4 12B Unified 9.58 分，紧凑的 NEO-Omni-2B 也在 10 个中的 8 个（含全部 6 个音视频基准）上胜出。</div>
+      <div class="tags"><span class="tag">Omni-Modal</span><span class="tag">Encoder-Free</span><span class="tag">Audio-Visual</span><span class="tag">Native RoPE</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46057" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46057" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.47419" target="_blank">EvSpeech: Learning to Reconstruct Speech with an Event Camera</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Yianni Karabatis, Levi Burner, Eadom Dessalene, Matthew Nolan, Christopher A. Metzler, Cornelia Fermüller, Ramani Duraiswami, Yiannis Aloimonos</span></div>
+      <div class="abstract">首个用真实世界数据训练的事件相机「视觉麦克风」方法：事件相机观测由扬声器附近薯片袋反射的散焦激光散斑，网络把事件流映射为 log-mel 谱图。此前工作依赖手工建模或仿真训练，无法刻画真实物体对声音的特异频率响应；本文用微秒级同步的事件与音频配对训练，使网络学到物体真实频率响应带来的先验。相比先前方法，在定性与定量上都显著超越 SOTA，并公开了音频样例，说明实验数据对视觉麦克风问题的明确优势。</div>
+      <div class="tags"><span class="tag">Visual Microphone</span><span class="tag">Event Camera</span><span class="tag">Speech Reconstruction</span><span class="tag">Audio Sensing</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.47419" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.47419" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48919" target="_blank">SAVSEN: Multi-channel Audio-Visual Speech Enhancement for Spatial Audio with Wearable Arrays</a></h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Danielle Yaffe, Ferdinand Campe, Dorothea Kolossa, Boaz Rafaely</span></div>
+      <div class="abstract">针对可穿戴麦克风阵列的空间音频增强，提出多通道音视频语音增强网络 SAVSEN：融合频谱特征、通道间相位差与目标说话人视觉特征，在全部麦克风通道上重建目标语音，从而在抑制干扰说话人的同时保留空间线索。在 7 麦克风 MAVe 数据库的混响多说话人条件（-10dB 到 5dB SNR）下评测麦克风输出与双耳输出。SAVSEN 在各 SNR 上均提升增强性能：-10dB 时 SI-SDR 相对含噪输入提升约 10.0dB、比纯音频基线高 2.3dB；双耳响度差（ILD）与双耳相干性误差在各 SNR 下均有下降；消融实验分析架构选择对增强与空间线索保持的影响，目标方向分析显示对方向失配具鲁棒性。投稿 IEEE TASLP。</div>
+      <div class="tags"><span class="tag">Speech Enhancement</span><span class="tag">Audio-Visual</span><span class="tag">Spatial Audio</span><span class="tag">Wearable Array</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48919" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48919" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.44109" target="_blank">ASPEN: Verified-Latency Speech Enhancement from Zero to Eight Milliseconds</a></h4>
+      <div class="meta"><span>📅 2026-12-28 提交</span><span>👥 Adam S. Rowell</span></div>
+      <div class="abstract">助听器与通透耳机需要在数毫秒内完成增强，而现有帧式方法通常 20ms 以上，且短延迟意味着频率分辨率变粗。ASPEN 基于非对称窗的加权重叠相加：长分析窗固定频率分辨率，合成窗单独决定延迟，同一前端服务于分别训练的 0 / 3.875 / 7.875ms 模型（另设 15.875ms 上界参考）。每个延迟都通过对未来输入施加扰动、要求更早输出逐比特一致来验证（同样用于公开基线）。VoiceBank-DEMAND 上 1.40M 参数模型在 7.875ms 下每项指标都超过两个 32ms 基线（三个更长延迟流式基线仍在 PESQ 上领先）；同等训练预算下 438k 参数 3.875ms 模型优于参数量 20 倍的 0ms 模型；域外场景 8.85M/7.875ms 模型在 DNS2020（无混响）的 PESQ-WB 与 SI-SDR、以及 EARS-WHAM 的 SI-SDR 上领先所有基线；定点实现中两个带共享模型在 7.875ms 下可在帧周期内完成计算，跑在 Alif Ensemble E8 微控制器上。</div>
+      <div class="tags"><span class="tag">Speech Enhancement</span><span class="tag">Low Latency</span><span class="tag">Hearing Aid</span><span class="tag">Embedded</span><span class="tag">WOLA</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.44109" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.44109" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.43705" target="_blank">CoReSep: Input Composition for Unifying Speech Separation and Target Speaker Extraction with a Pretrained Speech Foundation Model</a></h4>
+      <div class="meta"><span>📅 2026-12-27 提交（ICLR 2027 接收）</span><span>👥 Jun Gao, Xiaobin Rong, Dahan Wang, Yushi Wang, Wentao Hua, Yifei Yang, Chengwei Liu, Jing Lu</span></div>
+      <div class="abstract">把语音分离（SS）与目标说话人提取（TSE）统一到一个预训练语音基座模型（SFM）上，靠两个想法：一是让 SFM 借助上下文化先验做分离，使源归属约束超出纯声学证据；二是输入构造机制以「输入即任务」实现多流联合建模——复制混合表征即产生多条联合解码的流做 SS，前置注册语音表征即把单输出流锚定到目标说话人做 TSE，因而无需改动标准单流 SFM 结构。条件流匹配模块据分离表征与混合 mel 谱恢复声学细节，再由声码器重建波形。在语言完整性上优于任务专用与统一系统并保持有竞争力的感知质量：Libri2Mix 上 SS 的 dWER 为 0.85%/3.65%、TSE 为 1.22%/3.93%（Mix-Clean/Mix-Both）；在 3 说话人与 4 说话人混合、以及更接近真实条件的 EchoSet（混响 + 随机重叠比例）上全面超过强判别式基线。代码与音频样例已开放。</div>
+      <div class="tags"><span class="tag">Speech Separation</span><span class="tag">Target Speaker Extraction</span><span class="tag">Foundation Model</span><span class="tag">Flow Matching</span><span class="tag">ICLR 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.43705" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.43705" target="_blank">🔗 PDF</a> <a href="https://github.com/Toujours777/CoReSep" target="_blank">🔗 GitHub</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46221" target="_blank">RAPTORS: Overlap-aware Speech-augmented Language Modeling for Speaker Diarization and Recognition via Overlap Event Vector</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交（ICASSP 2027 投稿）</span><span>👥 Jhih-Rong Guo, Bi-Cheng Yan, Tien-Hong Lo, Jeih-weih Hung, Berlin Chen</span></div>
+      <div class="abstract">说话人日志与识别（SDR）要同时判定「谁在何时说了什么」。基于语音语言模型（SLM）的 SDR 把任务改写为下一词预测，但在重叠语音区域性能受限，导致转写质量与日志准确度下降。RAPTORS 给骨干 LLM 增强重叠声学线索：提出 overlap event vector 用于调整重叠区域语音表征，可无缝接入任意现成的重叠语音检测器；并设计扰动训练策略提升模型对检测误差的鲁棒性。在 AMI-SDM 与 AliMeeting 上、跨不同性能等级的重叠检测器，均优于多种前沿基线。</div>
+      <div class="tags"><span class="tag">Speaker Diarization</span><span class="tag">Overlap</span><span class="tag">Speech LLM</span><span class="tag">ICASSP 2027</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46221" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46221" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46179" target="_blank">UniDiar: Joint Diarization of Speakers and Anonymous Sound Events</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Zihao Quan, Hang Chen, Jun Du, Qing Wang, Sabato Marco Siniscalchi, Ya Jiang, Boyuan Dong, Shuaipeng Zhang</span></div>
+      <div class="abstract">研究在无需说话人注册、也没有预定义事件词表的条件下，同时追踪对话中的各个说话人与重复出现的非语音声音。每个窗口内把语音区间按说话人分组、非语音区间按声音类别分组。UniDiar 从单通道音频预测两组匿名轨道：说话人查询与事件查询在共享解码器中交互，各组有独立输出头并采用置换不变匹配。在三个会议语料上宏平均说话人 DER 13.30%（仅说话人的干净基线为 13.06%），同一模型在 DESED 上音频 DER 38.31%；在合成混合的独立研究中说话人 DER 16.34%、非语音事件 DER 28.68%。与显式学习查询角色的系统相比，UniDiar 在说话人 DER 仅升 0.10 点的代价下把事件 DER 降低 1.94 个百分点。</div>
+      <div class="tags"><span class="tag">Speaker Diarization</span><span class="tag">Sound Event</span><span class="tag">Joint Modeling</span><span class="tag">Permutation-Invariant</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46179" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46179" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46332" target="_blank">NAJD: A Parameter-Efficient End-to-End Speech-to-Speech Assistant for Gulf Arabic with a Focus on Najdi</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Jumana Alsubhi, Ahmed Alhusayni, Abdulrahman Gharawi, Israa Hamdine, Ibrahim Aldailami, Ahmad Shabana</span></div>
+      <div class="abstract">面向海湾阿拉伯语（重点为沙特中部 Najdi 方言）的参数高效端到端语音到语音助手。基于已发布的 2B 音频语言模型扩展，语言模型保持冻结：听与答只训练 24.1M 参数（约语言模型的 1.4%），声音部分单独训练、在答案写成后才启用，因此不改变文本内容。冻结的阿拉伯语自监督编码器加小适配器、冻结 LM 上的低秩适配与更多训练语音，把留出 Najdi 语音的 CER 从 64.0% 降到 7.7%（六个被测系统中第二低）；合成对话训练后「只复述问题」的回复比例从 85% 降到至多 2%；语音回答的留出文本按听写模型 CER 3.5%、Whisper large-v3 4.1%。作者还分析了标准偏好优化在小规模 talker 上为何失败，并给出 CER 低约 5 点的带保护版本。500 个口述 Najdi 问题中正确回答 26.6%（原发布模型 1.2%），两位母语者对 30 条语音清晰度评分 3.7/5。</div>
+      <div class="tags"><span class="tag">Speech-to-Speech</span><span class="tag">Arabic</span><span class="tag">Parameter-Efficient</span><span class="tag">LoRA</span><span class="tag">Low-Resource</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46332" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46332" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.45261" target="_blank">FlaxSpeaker: An Open-Source Speaker Verification Framework in JAX and Flax</a></h4>
+      <div class="meta"><span>📅 2026-12-28 提交</span><span>👥 Quan Wang</span></div>
+      <div class="abstract">FlaxSpeaker（v0.9.0）是 JAX/Flax 实现的开源说话人验证与日志框架，把多语料与去重叠的日志音频摄入、七种对 padding mask 不变的序列骨干、十种时间池化头、十种度量与角度间隔训练目标、四种试验打分器、多设备 jax.pmap 训练、端到端频谱说话人日志、零配置内置分数校准，以及纯内置 FP32/INT8 TFLite（单窗与多窗）和真正动态长度的「零 JAX」ONNX 部署统一起来。为让同一编码器服务朗读语音、野外访谈、多类型中文、8kHz 电话与多方会议，作者提出 SimAM-ERes2Conformer（二维多尺度时频 CNN stem + 全局 Conformer 块 + 语句条件注意力池化），以及 Hybrid-PFAS 和两阶段「分类器对齐的持续自适应」。</div>
+      <div class="tags"><span class="tag">Speaker Verification</span><span class="tag">Diarization</span><span class="tag">Open Source</span><span class="tag">JAX</span><span class="tag">Deployment</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.45261" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.45261" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.46818" target="_blank">Long-Context Adaptation and Test-Time Self-Training for ASR on Dysarthric Speech</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交（IEEE SLT 2026）</span><span>👥 Robert Flynn, Wing-Zin Leung, Heidi Christensen, Anton Ragni</span></div>
+      <div class="abstract">构音障碍语音识别难在发音、发声、语速与节律差异大，训练说话人到测试说话人难以泛化。长篇录音天然提供同一说话人的重复样本，可用于测试时的说话人自适应，但该领域缺乏天然长时数据；作者把 Speech Accessibility Project 中同一说话人的短句拼接成长篇录音来研究长时数据收益，比较两种近年提出的长时 ASR 自适应方法：in-context adaptation（ICA，用超长输入让模型隐式适应）与 test-time self-training（TTST，用测试录音上模型自己的预测更新参数）。两者在测试时均无监督、只用当前录音音频。结果显示两者在所有设置下均提升识别：TTST 在零样本（构音障碍微调之前）效果最好，相对 WER 最高降 18.8%；ICA 在微调之后最好，平均相对 WER 降幅最高达 18%；按障碍类型分析，ALS 说话人微调后自适应带来的相对 WER 降幅超过 25%。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Dysarthric Speech</span><span class="tag">Test-Time Adaptation</span><span class="tag">Long-Context</span><span class="tag">Accessibility</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.46818" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.46818" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48325" target="_blank">ProCal-Omni: Zero-Eviction Calibration for Duration-Driven Modality Starvation in Audio-Visual LLMs</a></h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Zhiruo Zhou, Zelin Li, Xiwen Chen, Yinghao Wang, Kangkang Dong, Xiaojun Zhu, Houde Liu</span></div>
+      <div class="abstract">音视频全模态 LLM 把线性增长的音频流与有上限的视觉帧预算配对，这种 token 化不对称会使模态主导权随视频时长翻转：短视频里密集视觉 patch 淹没稀疏语音线索，长视频里线性音频流又压过固定视觉帧数。现有免训练方法要么永久驱逐 KV 状态、要么多遍解码代价高、要么只放大单一模态。ProCal-Omni 提出以音视频 token 数量对等为锚点的零微调、单遍、零 KV 驱逐控制器：短片上用前缀切分注意力做早期全局层少数派 logit 校准 + 融合 Triton 解码，并配合纯 CPU 的等预算帧重分配。在 Dense / Hybrid / Sparse MoE 三类骨干与四个公开基准上，对「饥饿」区间带来双向一致的精度提升，在均衡负载上保持中性，并保留共享前缀 KV 复用；前缀 KV 逐比特不变、不增加持久 KV 显存，GPU prefill 开销上限 1.1%，30 分钟视频融合解码开销控制在 2.0% 以内。</div>
+      <div class="tags"><span class="tag">Audio-Visual LLM</span><span class="tag">Calibration</span><span class="tag">MoE</span><span class="tag">Efficient Inference</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48325" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48325" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.48071" target="_blank">Prefix-Conditioned Acoustic Shortlist Reranking for Speculative ASR</a></h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Yifan Li, Qiang Li, Jianguo Wei, Wenhuan Lu, Xianghu Yue</span></div>
+      <div class="abstract">在前缀条件 CTC（CTC-Cond）投机式 ASR 中，目标被纠正后 base CTC-Cond 下一轮位置 1 的命中率会掉到 60% 以下，导致整块候选被丢弃。本文把滚动 CTC-Cond 动态 top-64 声学候选表与一个 CUDA Graphs 中的 3.32M 参数 token 历史重排器配对。在 TEST_MEETING 2k 上，配对审计显示重排器把纠正后位置 1 准确率提升 16.5 到 20.1 个百分点（占净修正的 90% 以上），且只重排位置 1 仍能保留 92.2% 的净时间收益；在适配后的 AliMeeting/ASCEND 上，仅用置信度/位置特征（C=0）增益 +0.28 个百分点（0.969x），C=1/4 时达 +6.86/+7.44 个百分点（1.064x/1.076x）；留出测试集（B=8）同一 checkpoint 的开/关对比，WenetSpeech 1.092x（CER +0.004 个百分点，相对自回归 3.698x）、AliMeeting/ASCEND 1.082x（MER -0.18 个百分点，相对 AR 2.695x），但在英文 BPE 上无稳定加速（0.973x-1.010x）。</div>
+      <div class="tags"><span class="tag">ASR</span><span class="tag">Speculative Decoding</span><span class="tag">CTC</span><span class="tag">Reranking</span><span class="tag">Efficiency</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.48071" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.48071" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.47699" target="_blank">The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training</a></h4>
+      <div class="meta"><span>📅 2026-12-30 提交</span><span>👥 Di Yin, Junru Lu, Xinyi Dai, Lingfeng Qiao, Yunjia Xi, Qinglong Zhang 等</span></div>
+      <div class="abstract">192 页、287 篇参考文献的综述（Part 2），聚焦预训练与中训练阶段的语音、音视频与具身数据，按「每条样本保留了什么、模型预测什么、目标如何被检验」来比较。15 张总览表列出 287 条资源条目。作者强调不同模态数据的天然陷阱：转写记录了说了什么但未必识别说话人，机器人动作缺少坐标系就有歧义，图像描述能指出有声音却未必定位声源，仿真器能用保存的状态校验空间答案却不代表真机能执行；并追踪记录与标注在数据集之间的流转——新增标注并不能消除与测试录音的重叠，相同工具也不意味着共享音频。这些区分用于指导评测划分的选择、重新分发条款的解读，以及按录音/轨迹比较训练曝光量。</div>
+      <div class="tags"><span class="tag">Survey</span><span class="tag">Speech Data</span><span class="tag">Audio-Visual Data</span><span class="tag">Embodied Data</span><span class="tag">Pretraining</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.47699" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.47699" target="_blank">🔗 PDF</a> </div>
+    </div>
+
+    <div class="paper">
+      <h4><a href="https://arxiv.org/abs/2612.47343" target="_blank">Updated Facts Answer the Wrong Questions: Knowledge Editing Across Text and Speech</a></h4>
+      <div class="meta"><span>📅 2026-12-29 提交</span><span>👥 Xiutian Zhao, Zihan Zhang, Luqi Sun, Shreeram Suresh Chandra, Siqing Qin, Björn Schuller, Berrak Sisman</span></div>
+      <div class="abstract">语音语言模型要在文字与口述两种输入上处理事实性查询，但基于权重的知识更新如何在模态间迁移与互相干扰仍不清楚。作者不把跨模态更新当作单一准确率/局部性问题，而是沿两条轴拆解更新后行为：更新后的答案是否可得且正确绑定到目标主语；更新是否泄漏到相关查询，或破坏既有知识与「拒答」能力。在至多八个开源模型上以真实与反事实更新微调后发现：单模态更新在任一方向都难以可靠迁移；对模型新知识，更新答案常停留在「关系级」浮现，而主语级绑定崩解，同时伴随同关系泄漏与遗忘——这些恰是无关问题测试大多漏掉的。作者进一步显示这些失效模式分别响应不同的监督信号，据此可做定向更新，缩小语音-文本差距并更好保留原有行为。</div>
+      <div class="tags"><span class="tag">Speech LLM</span><span class="tag">Knowledge Editing</span><span class="tag">Cross-Modal</span><span class="tag">Forgetting</span></div>
+      <div class="links"><a href="https://arxiv.org/abs/2612.47343" target="_blank">🔗 arXiv</a> <a href="https://arxiv.org/pdf/2612.47343" target="_blank">🔗 PDF</a> </div>
+    </div>
+</div>
+<div class="section"><h3>📰 前沿新闻</h3>
+
+    <div class="news-item">
+      <h4>阿里发布 Qwen-Audio-4 三件套：Live 原生全双工实时语音、TTS 登顶 Artificial Analysis 双榜、ASR 扩展至 153 语种并支持分角色</h4>
+      <p>12 月 30 日阿里发布 Qwen-Audio-4 系列：Qwen-Audio-4-Live 为新一代原生全双工实时语音模型，主打「边听边说、边聊边办」，支持 Voice Coding（语音驱动写代码）；Qwen-Audio-4-TTS 在 Artificial Analysis 的语音合成与声音克隆榜单位列第一；ASR 版本覆盖 153 种语言并支持多说话人分离（分角色转写）。官方称部分后训练在真武 810 上完成，API 已于 12 月 31 日上线千问 AI 平台，Live 版调用价格低至 0.18 元/分钟。 <a href="https://news.qq.com/rain/a/20261230A09X0B00" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>蚂蚁 inclusionAI 开源 LLaDA3.0-Live 全双工语音模型：7.9B MoE（激活 1.3B）、Talker 首帧约 10ms，Apache-2.0 权重已上 Hugging Face</h4>
+      <p>蚂蚁 inclusionAI 12 月 28 日公开 LLaDA3.0-Live 的权重与技术报告：流式编码器 + 7.9B MoE Thinker（激活 1.3B）+ 流式 Talker，Talker 80ms 帧长、首帧延迟约 10ms，支持韵律/情感/方言/副语言控制，并可把搜索、Computer Use 等任务后台执行、对话不中断。官方口径 Artificial Analysis Conversational Dynamics 94.3（600ms 打断 / 990ms 恢复），Full-Duplex-Bench v3 53.0%，均低于 GPT-Live（97.3）与 Gemini 3.8 Live（96.1），但作为开源模型已接近闭源第一梯队；Hugging Face 仓库标注 apache-2.0、上线首日约 150 likes，目前未提供托管 API，需自行部署。 <a href="https://arxiv.org/abs/2612.44721" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>面壁智能 MiniCPM-o 5.5 开源：35B-A3B 原生全双工全模态智能体模型，Apache-2.0，iPad 端可跑实时交互</h4>
+      <p>12 月 29-30 日面壁智能与 OpenBMB 放出 MiniCPM-o 5.5 权重与文档：35B 总参 / 3B 激活（A3B），Apache-2.0 许可，定位首个原生全双工全模态智能体模型，在「边看、边听、边说」之上原生融入思考与行动（OmniAgent-Flow、DuFlex 双工策略），支持流式视频帧输入、高表现力语音生成、实时打断与 Agent 工具调用。工程侧给出端侧方案 LES 2.0：7.58GiB 显存占用、0.88 秒首响，可在 iPad 本地运行实时全模态交互。 <a href="https://iwiki.woa.com/p/4072053735" target="_blank">阅读原文 →</a></p>
+    </div>
+
+    <div class="news-item">
+      <h4>warp-stt：浏览器内 WASM 离线语音识别，16.9MB 单模型支持 7 种语言</h4>
+      <p>12 月 31 日登上 Hacker News Show HN 的 warp-stt：用原生 WebAssembly（运行时约 32KB，brotli 后 8.7KB，不用 C/Rust 工具链）在浏览器里直接跑语音识别，模型是 Cactus Compute 的 Whistle（单文件16.9MB，Apache-2.0），首次下载后缓存在浏览器，音频不上传也可离线复用；支持英/德/法/西/意/荷/波 7 语种，提供全双工流式、半双工与批量三种模式，词时间戳来自解码器注意力（不提供说话人分离）。作者自测在 Ryzen AI 9 HX PRO 370 下四线程达 180.2 倍实时、首 token 中位 13.3ms，LibriSpeech-24 干净朗读 WER 3.58%，但 280 段七领域盲测真实音频上错词约两成；同作者还有 warp-tts（纯 WASM 英文 TTS，24kHz、300 倍实时、262KB gzip）。 <a href="https://github.com/chuanqisun/warp-stt" target="_blank">阅读原文 →</a></p>
+    </div>
+</div>
+  </main>
+  <footer>
+    <p>🤖 由 AI 自动生成 · <a href="https://github.com/natashastone-hub/audio-daily-report" target="_blank">GitHub</a> · 每日推送</p>
+  </footer>
+  <script>
+    // Load available dates list
+    fetch('/audio-daily-report/dates.json')
+      .then(r => r.json())
+      .then(dates => {
+        const sel = document.getElementById('dateSelect');
+        dates.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          if (d === '2027-01-01') opt.selected = true;
+          sel.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+    function jumpToDate(date) {
+      if (date) window.location.href = date + '.html';
+    }
+  </script>
+</body>
+</html>

@@ -111,6 +111,10 @@ def generate_report(date_str, data):
             content_parts.append(format_news(n))
         content_parts.append('</div>')
     
+    note = data.get('note')
+    if note:
+        content_parts.insert(0, '<div class="section"><h3>📌 本期说明</h3><div class="news-item"><p>' + note + '</p></div></div>')
+    
     # Replace placeholders
     html = template
     html = html.replace('{{DATE}}', date_str)
