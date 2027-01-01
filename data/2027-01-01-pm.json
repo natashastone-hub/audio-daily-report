@@ -1,0 +1,182 @@
+{
+  "papers": [
+    {
+      "title": "Interaction Models: Foundations, Advances, and Opportunities",
+      "url": "https://arxiv.org/abs/2612.51085",
+      "date": "2026-12-31 提交（UTC 18:28，北京时间 01-01 02:28）",
+      "authors": "Chengbin Liang, Borui Kang, Jianan Shi, Yukun Cui, Yueran Zhong, Chunxun Zhang, Qizhen Wang, Hangjie Yuan, Zixiang Zhao, Qi Zhu, Zhijin Qin, Tao Feng, Minlie Huang",
+      "abstract": "以「全双工交互」为统一视角的首篇系统性综述。作者指出实时交互要求模型在说话或执行任务的同时持续处理新信息并调整行为，核心问题是「新信息何时、以何种方式影响模型的言行」，而相关研究分散在语音、多模态与 Agent 三条线：先讨论全双工语音交互（边说边听、动态管理话轮），再扩展到音视频感知与生成（理解用户意图、表达反馈），最后是 Agent 交互（在意图与任务状态演化中协调对话与任务执行）。综述系统梳理了各场景下的架构、表征、数据构造策略与训练范式，并分析现有数据集与 benchmark 能否刻画真实交互的时间动态，最后给出开放挑战与未来方向。",
+      "tags": ["Survey", "Full-Duplex", "Speech Interaction", "Audio-Visual", "Agentic"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.51085"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.51085"}
+      ]
+    },
+    {
+      "title": "FD-ToolBench: Benchmarking Full-Duplex Voice Agents Across Live Tool Calling and Asynchronous Result Delivery",
+      "url": "https://arxiv.org/abs/2612.50110",
+      "date": "2026-12-31 提交",
+      "authors": "Yewei Zhou, Xinru Wang, Yihua Teng, Xudong Xie, Linpeng Chen, Hao Chen, Shaojun Zhang, Guoliang Fan, Bin Zhang, Zhiwei Xu, Pengjie Ren",
+      "abstract": "全双工语音 Agent 已经能在对话进行中调用外部工具，但现有评测只覆盖这条链路的某一环。作者提出 FD-ToolBench：1,420 个实时对话场景，覆盖「实时发起工具调用」与「异步结果回送」两个阶段共 7 项核心决策（何时说、何时等、如何播报结果等），评测框架在每一阶段同时打分任务正确性与交互时序。用 11 个商业与开源 Agent 实测，结果显示两个阶段之间存在明显能力断层，且不同架构呈现不同失效模式，说明评测必须覆盖完整交互生命周期。benchmark 与评测代码已开源。",
+      "tags": ["Benchmark", "Full-Duplex", "Voice Agent", "Tool Calling", "Open Source"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.50110"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.50110"},
+        {"label": "GitHub", "url": "https://github.com/RoyZYWei/FD-ToolBench"}
+      ]
+    },
+    {
+      "title": "Inter-Frame RVQ Search with a Calibrated Spectral Proxy for Neural Audio Codecs",
+      "url": "https://arxiv.org/abs/2612.50528",
+      "date": "2026-12-31 提交",
+      "authors": "Haoran He",
+      "abstract": "神经音频 codec 的残差向量量化（RVQ）逐帧独立选索引，但解码器是联合合成相邻帧的——某一帧的最优选择其实依赖邻帧。作者在不改动解码器、不改变固定码率索引宽度的前提下，对冻结 codec 的索引做帧间修正：小时间网络为每帧估计 10 组候选索引元组解码后的 log-Mel 谱，小回归头用局部谱误差与量化器几何校准每次替换的预测增益；每次并行更新一组间隔帧，下一组立即使用已修正序列。128 位留出说话人上，三段式 DAC 在 2.584 kb/s 下宽带 PESQ 从 2.262 提升到 2.571（但把更新全部推迟到每轮扫描末尾只得到 2.136）；跨 6 个 codec，其中 5 个的 PESQ 增益相对原生选择的 95% 配对置信区间位于零之上。",
+      "tags": ["Neural Audio Codec", "RVQ", "PESQ", "Inference-Time Search"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.50528"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.50528"}
+      ]
+    },
+    {
+      "title": "Robust Streaming ASR with Decoupled Separation and Recognition",
+      "url": "https://arxiv.org/abs/2612.49410",
+      "date": "2026-12-30 提交（UTC 22:11）",
+      "authors": "Yufeng Yang, Cheng Yu, Vahid Ahmadi Kalkhorani, DeLiang Wang",
+      "abstract": "面向噪声、混响与干扰说话人的鲁棒流式转写：常规做法是多条件训练（MCT），但代价是海量数据且在干净语音上性能下降。作者提出解耦框架——前端用在线语音分离，后端用只在干净语音上训练的流式 ASR。在 LibriSpeech、CHiME-4、LibriCSS 上，解耦方案在流式场景一致优于 MCT 基线，且可迁移到大规模预训练语音模型，提供了一种无需任务特定重训与 MCT 的模块化鲁棒流式 ASR 路径。",
+      "tags": ["ASR", "Streaming", "Speech Separation", "Robustness", "Modular"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49410"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49410"}
+      ]
+    },
+    {
+      "title": "code-vad: Explainable Pure-Code Streaming Voice Activity Detection in 18 KiB of C99",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "date": "2026-12-30 提交（UTC 19:44）",
+      "authors": "Jiasheng Zhuang, Yuan-Hang Zhang, Xinghan Chen",
+      "abstract": "可完全审计的 16 kHz 流式对话 VAD：1,532 行独立 C99，无神经网络、无运行时、无逐帧堆分配，裁剪后库仅 17.9 KiB——是 Silero v5 的 2.22 MiB ONNX 权重的 0.79%，比 TEN VAD 核心库小 17.1 倍、比 WebRTC VAD 小 2.8 倍；10 ms 帧上纯 C RTF 0.00125（单核 801 倍实时）。全部「学到的状态」只有 857 个闭式高斯参数（1.29 KiB）：8 维 Fisher 子空间里 13 类正则化 QDA 打分器，配以白化基频运动、8 次谐波相位声码器与最小统计噪声线索构成的两状态 HMM。冻结 dev 划分上 FA@5% miss 为 0.0777，远优于 TEN VAD（0.2508）与 WebRTC（0.5624/0.4991），与 Silero v5 的 FA@5%（0.0887）和 ROC-AUC（0.9764 vs 0.9684）相当，且其可读性被用来解释流式 VAD 的工作原理。",
+      "tags": ["VAD", "Streaming", "Lightweight", "C99", "Interpretable"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49265"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49265"}
+      ]
+    },
+    {
+      "title": "A 60.6 mW 0.386 mm^2 Automatic Speech Recognition Accelerator with K/V Local Token Merging and Phase-Aware Scheduling",
+      "url": "https://arxiv.org/abs/2612.50550",
+      "date": "2026-12-31 提交（IEEE TCASAI 2027 接收）",
+      "authors": "Tseng-Jen Li, Tian-Sheuan Chang",
+      "abstract": "面向端侧 ASR 的低功耗加速器，算法+硬件协同优化。算法侧利用 Q/K/V 输入敏感性差异，只在 key/value 投影输入上做 16-token 局部窗口内的 token 合并（KV-LTM）以减负，同时保留敏感的 query 输入；硬件侧用相位感知调度最小化外部访存——KV-LTM 阶段让两个矩阵乘引擎并行、其余阶段流水执行并在引擎间转发中间数据，同时在各引擎多个计算块间共享权重实现空间复用。16nm 工艺、1 GHz 下功耗 60.6 mW、核心面积 0.386 mm^2，相对软件 Whisper-Base 精度损失可忽略；系统级（含 DRAM 访问）30 秒音频窗口下达到 44.7 μs/token、5.87 μJ/token。",
+      "tags": ["ASR", "Edge Chip", "Accelerator", "Token Merging", "Energy Efficiency"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.50550"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.50550"}
+      ]
+    },
+    {
+      "title": "How Much of the Teacher Survives? Student Capacity and Transfer Data in Distilling Anti-Spoofing Capability from XLS-R",
+      "url": "https://arxiv.org/abs/2612.49651",
+      "date": "2026-12-31 提交",
+      "authors": "Jaskirat Sudan, Surya Subramani, Hafiz Malik",
+      "abstract": "大型自监督语音模型即使从未见过伪造音频也具备很强的语音深伪检测能力，论文追问这种能力能有多少蒸馏进小模型：用任务无关的表征蒸馏把冻结的 XLS-R 1B 教师蒸馏到 5 个 25M–315M 参数的 XLS-R 风格学生，并把唯一迁移语音量从 50 小时变到 978 小时（教师监督预算固定）。以五个反欺骗基准上同一冻结线性探针与教师的 EER 差距衡量，学生容量是主导因素：47M→315M 平均差距从 4.6 降到 2.1 个百分点，而 20 倍更多语音最多只改变 1.2 个点。残余差距随基准不同——最大学生在 ASVspoof 2019 LA 上距教师约半个点，在 In-the-Wild 上追平，但在 ASVspoof 2021 DF 与 ASVspoof 5 上仍落后 3–6 个点。",
+      "tags": ["Deepfake Detection", "Distillation", "SSL", "Anti-Spoofing"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49651"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49651"}
+      ]
+    },
+    {
+      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+      "url": "https://arxiv.org/abs/2612.49429",
+      "date": "2026-12-30 提交（UTC 22:30）",
+      "authors": "Dejan Čugalj",
+      "abstract": "2,150.7 小时塞尔维亚议会语音数据集，457,865 条片段，覆盖 2013-08-30 至 2022-12-26 的 419 个会期日；只收录 ParlaSpeech 未覆盖的日期并沿用其字段，可与 ParlaSpeech 合并使用。文本为官方速记记录（缺失日用 ParlaMint 文本），按会期日期与音频配对，用不使用训练模型、不需 GPU 的 CAWN Etalon Aligner 对齐到词与字母级时间边界。文中给出了剔除标准（共 283.2 小时被排除，主要是议长的公式化发言与记录不一致）、发布集上的校验、说话人数据修正与数据集局限。",
+      "tags": ["Dataset", "ASR", "Parliamentary Speech", "Alignment", "Low-Resource"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49429"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49429"}
+      ]
+    },
+    {
+      "title": "Bridging Sparse Arrays: Variable-Array Reconstruction for Latent Acoustic Mapping",
+      "url": "https://arxiv.org/abs/2612.50915",
+      "date": "2026-12-31 提交（ICASSP 2027）",
+      "authors": "Philipp J. Schmidt, Juan Azcarreta, Sohyun Im, Adrian Stępień, Çağdaş Bilen, Iran R. Roman",
+      "abstract": "针对声学成像假设固定麦克风数量与几何的局限，提出 VAR-LAM：几何条件的 LAM 扩展，从任意观测麦克风子集重建目标阵列的互谱矩阵（CSM）。共享的「麦克风–频率」编码与残差向量量化构造公共隐空间，先在隐空间推断缺失的麦克风 token，再由导向矢量解码器重建 CSM。用 4 个观测麦克风上采样到 32 通道 Eigenmike（而非匹配通道重建），LOCATA 定位误差从 27.8° 降到 10.4°，STARSS23 从 24.3° 降到 13.9°；单一任意输入模型在 4–32 个观测麦克风与不同阵形间均保持竞争力，定位误差普遍低于 LAM 基线（但召回略低）。",
+      "tags": ["Acoustic Imaging", "Microphone Array", "RVQ", "ICASSP 2027"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.50915"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.50915"}
+      ]
+    },
+    {
+      "title": "sori-metrics: dependency-free Rust implementations of the 2f model, ViSQOL v3 (audio mode) and Total NMR for objective music quality assessment",
+      "url": "https://arxiv.org/abs/2612.50561",
+      "date": "2026-12-30 提交",
+      "authors": "Heejin Park",
+      "abstract": "面向音频编解码研发内循环的客观质量指标库：纯 Rust、无依赖、无 unsafe，实现 2f 模型（由 ITU-R BS.1387/PEAQ 耳模型的两个输出变量预测 MUSHRA 分）、ViSQOL v3 音频模式兼容的 MOS-LQO、BS.1387 噪声掩蔽比 Total NMR，另提供 BSS Eval v4 与 SI-SDR。实现依据公开文献重写，文中未明确的细节通过对比参考工具的输出来确定。23 条公开音乐样本上：2f 与 seabass-2f 的中位差为 0.011 个 MUSHRA 分（92 对 MP3）/0.007（368 对 MP3、AAC、Opus）；ViSQOL 与 visqol-python 中位差 0.0054 MOS（Pearson 0.99983），与 Google 官方 C++ 程序中位差 0.0054；Total NMR 与 GstPEAQ 中位差 0.003 dB。",
+      "tags": ["Audio Quality Metrics", "Rust", "ViSQOL", "PEAQ", "Tooling"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.50561"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.50561"}
+      ]
+    },
+    {
+      "title": "$\\mu$Mic: Scalable Distributed Audio Streaming with Concurrent Backscatter",
+      "url": "https://arxiv.org/abs/2612.49693",
+      "date": "2026-12-31 提交",
+      "authors": "Fengyuan Zhu, Ruoxi Liu, Geduo Huang, Tianze Cao, Haojin Zhu, Xiaohua Tian",
+      "abstract": "可扩展的分布式模拟反向散射麦克风系统：把射频载波生成与多通道恢复搬到有源基础设施一端。一是把模拟调频（FM）与频分多址（FDMA）结合，每个标签分配一个子带，把麦克风电压映射到中心频率在子带内漂移的不确定子载波上，各标签无需相互协调即可并发流式上传；二是用受 OFDM 启发的 FFT 接收机替代逐标签的数字下变频——每帧一个共享 FFT 完成所有标签子带的并行下变频，定位不确定子载波后数字恢复 FM 波形。含音频前端的完整 PCB 标签实测功耗 544 μW。",
+      "tags": ["Audio Sensing", "Backscatter", "Distributed Microphone", "Hardware"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49693"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49693"}
+      ]
+    },
+    {
+      "title": "MFAD: model-factory machine sounds for anomaly detection and identification under day-to-day drift",
+      "url": "https://arxiv.org/abs/2612.49166",
+      "date": "2026-12-30 提交",
+      "authors": "Takao Tomono, Kazuya Tsujimura, Hideori Tanaka",
+      "abstract": "面向声学异常检测的工厂线数据集：隔音室内 4 台设备（传送带、真空蒸发器与两台喷涂装置），3 只指向性麦克风 + 1 只 4 通道 360° 麦克风同步录制，共 2,730 个文件（每通道 390 次 take，29 GB），覆盖正常运行、单台异常单独运行、单台异常与其他设备同开、以及两台同时异常（13 对组合）共 8 类异常，并附逐文件元数据与录制日期。作者发现同一设备同日与相隔 5–7 周的「正常」录音电平可漂移中位约 1–4 dB、最大 11 dB，而同日内仅 0.1–0.8 dB，因此给出正常/异常间隔不超过一天的评测设定，以及数周后正常录音的漂移对照。自回归特征 + one-class SVM 在指向性麦克风上帧级 ROC-AUC 0.74–0.89；量子保真核（标准 ZZ 特征映射）从未显著优于 RBF 核。",
+      "tags": ["Anomaly Detection", "Dataset", "Machine Sound", "Domain Drift"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49166"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49166"}
+      ]
+    },
+    {
+      "title": "Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation",
+      "url": "https://arxiv.org/abs/2612.49881",
+      "date": "2026-12-31 提交",
+      "authors": "Shengzhe Fan",
+      "abstract": "当移动中的机械臂听到旁边有人说话或拍手，推理延迟会直接吃掉旧指令下的物理执行时间。作者提出 MidMotion：50 Hz ManiSkill3 仿真诊断台，把实测同步 GPU 延迟直接计入「指令可用时刻」。在 108 组配对盲测 episode、4 个留出合成语音上，带回退的模块化分离级联（仅用训练集校准）严格成功率 92/108（85.19%），显著高于在非重叠音频上训练的冻结原生策略（76/108，70.37%，+14.81 pp）；但进一步诊断限定两种范式各有失效区：单说话人回合原生策略更好（51–53/54 vs 48/54），而在真人拍手场景模块化启发式检测器 0/9 命中、原生策略 8/9–9/9 提前暂停（但与咳嗽型误停存在歧义）。",
+      "tags": ["Audio-Visual", "Interruption", "Latency", "Robotics", "Diagnostic Study"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.49881"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.49881"}
+      ]
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI 旧 TTS 模型 1 月 6 日停用进入倒计时：国内技术社区提示「不能只换模型名」，gpt-realtime-2.1-mini 不兼容无状态 /v1/audio/speech 接口",
+      "url": "https://developer.cloud.tencent.com/article/2827446",
+      "summary": "腾讯云开发者社区 1 月 1 日 11:00 发布《语音接口 1 月 6 日停服、打断后又播旧句？实时数字人接入排障与降级自检清单》，围绕半天后即将到来的 OpenAI TTS 停服（tts-1、tts-1-hd、gpt-4o-mini-tts 及快照将于 2027-01-06 下线，官方推荐替换为 gpt-realtime-2.1-mini）给出接入排障要点：上游替代模型并不支持传统语音插件调用的无状态 HTTP 接口 /v1/audio/speech，旧 openai.TTS 走的是无状态 HTTP 分块流（发文本收音频流、请求结束即回收连接），迁移需要按实时会话协议改造；文章同时列出打断后优先级队列竞态导致「播旧句」、旁人误打断续接、播放握手丢失挂死三类典型线上问题及 Python 自检降级清单。对仍在用旧 TTS 接口的语音 Agent / 数字人链路来说，这是停服前最后一次集中提醒。"
+    }
+  ],
+  "note": "本期为 2027 年 1 月 1 日（周五）午间版，时间窗口 09:30–14:00（北京时间）。arXiv：一级抓取（max_results=50，按提交时间倒序）首次超时，改用 curl 重试成功，得到完整 50 条（无标题截断）；列表最新条目为 2026-12-31 18:28 UTC（北京时间 01-01 02:28）提交的交互模型综述 2612.51085，窗口内（01-01 01:30–06:00 UTC）无新提交，即下午时段 arXiv 新增 0 篇。同时发现上午版的抓取列表只到 12-30 17:27（SAVSEN），遗漏了 12-31 整批提交，故本期对该批次做补录，共收录 13 篇首次出现的语音/音频论文（含全双工交互综述、FD-ToolBench 全双工工具调用评测、帧间 RVQ 搜索、解耦分离+识别的鲁棒流式 ASR、18KiB 纯 C 可解释 VAD、60mW 端侧 ASR 加速器、XLS-R 反欺骗蒸馏、塞尔维亚议会 2150 小时语料等），不与上午版重复。HuggingFace Daily Papers（date=2027-01-01）当日仅 5 条（ProgramBench、Dropout Forcing、Reflex-RUA 等），无 audio 方向条目。必搜关键词逐条检索（OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）及补充检索：6 小时内无 OpenAI / Google / 阿里等新语音模型发布，命中内容均为 GPT-Live-1.2（12-18）、Gemini 4 Live（12-03）、Qwen-Audio-4（12-30）等旧闻；本窗口唯一新增动态为上述腾讯云社区停服提醒。"
+}
