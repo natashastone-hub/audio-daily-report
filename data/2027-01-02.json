@@ -1,0 +1,149 @@
+{
+  "note": "2027 年 1 月 2 日为元旦假期 / 周末，arXiv 无新公告：一级抓取（max_results=50，按提交时间倒序）成功，列表最新条目仍为 2026-12-31 18:28 UTC（北京时间 01-01 02:28）提交的交互模型综述 2612.51085，已由 01-01 午间版收录；24 小时窗口（01-01 09:30 至 01-02 09:30）内 eess.AS / cs.SD 新增论文 0 篇，HuggingFace Daily Papers 最新可查日期 2027-01-01 共 21 条，无新增 audio 方向条目（Serbian Parliament 语料已在午间版收录）。新闻侧逐条执行 6 个必搜关键词（OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）并补充搜索：窗口内无新模型发布或产品动态，命中均为 GPT-Live-1.2（12-18）、Gemini Live Duplex 1（12-16）、LLaDA3.0-Live / MiniCPM-o 5.5（12-30）等旧闻；OpenAI 官方 tts-1 / tts-1-hd / gpt-4o-mini-tts 将于 2027-01-06 下线这一点无更新。因当日无新内容，本期不填充旧闻，改为对 12-27 至 12-30 提交、但此前各期（含 12-31 早报、01-01 早报/午报）未收录的 11 篇语音/音频论文做最后一次补录，便于归档完整。",
+  "papers": [
+    {
+      "title": "Learning Progressive Frame Compression in Speech Encoders",
+      "url": "https://arxiv.org/abs/2612.43485",
+      "date": "2026-12-27 投稿（UTC 12:08，补录）",
+      "authors": "Hosein Mohebbi, Grzegorz Chrupała, Willem Zuidema, Ivan Titov",
+      "abstract": "语音编码器要处理很长的帧序列，哪怕小模型推理也很贵；相邻帧信息冗余，而随着层数加深、表征上下文化，原本有信息的帧也可能变得冗余。本文研究在预训练语音编码器里学习帧压缩：用「剪掉单帧表征」或「合并相邻帧」两种策略逐步缩短序列，并与下游任务联合训练（带稀疏目标和累积掩码，把已移除的帧从后续层屏蔽）。在多语言语音识别（Whisper-small、Qwen3-ASR）与语音翻译（Whisper-small）上，两种策略相比「削减编码器层数」都同时提升任务表现并降低延迟；基于学习的合并在两项任务上都稳定优于基于相似度的合并。剪枝延迟更低，合并则学会更早压缩、在同等稀疏度下更能保持性能。分析保留帧可发现：静音帧被最早压缩；而令人意外的是，辅音帧比元音帧被丢弃得更频繁（元音通常声学变化更慢），说明学到的压缩决策不只是反映局部声学冗余。",
+      "tags": ["Speech Encoder", "Frame Compression", "ASR", "Speech Translation", "Efficiency"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.43485"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.43485"}
+      ]
+    },
+    {
+      "title": "Auditing Prosodic Faithfulness in Audio-LLM Speech Emotion Explanations",
+      "url": "https://arxiv.org/abs/2612.43503",
+      "date": "2026-12-27 投稿（UTC 12:24，补录）",
+      "authors": "Hyunjung Byun, Gun Il Kim, Beakcheol Jang",
+      "abstract": "Audio-LLM 越来越习惯用「语调、音高」等发声方式解释自己的语音情感判断，但流畅的韵律理由不等于韵律真的驱动了预测。作者做匹配对照审计：对比纯文本输入、原始音频、保留韵律的重合成、以及把音高和能量压平的重新合成，并控制重合成伪影与标签顺序。结论一：表面上的「依赖韵律」取决于这些控制——不加控制时五个主审模型在 CREMA-D 上都显得依赖音高能量，加上控制后只有 Kimi-Audio 在 IEMOCAP 与 CREMA-D 上稳定有效应。结论二：能识别语音里的情绪不等于会对音高能量变化作出反应——Qwen 系列在 RAVDESS 同文本准确率 0.78–0.92，却几乎不响应压平。结论三：解释与实测敏感度双向背离——Qwen 系列在 32–47% 的句子上引用了发声方式但压平几乎不改变答案，Kimi-Audio 对压平有反应却只 3% 的解释提到声音，Qwen2-Audio 甚至为音高平坦的音频引用「语调」。解释是待验证的主张，而不是模型所用线索的记录。",
+      "tags": ["Audio-LLM", "Speech Emotion", "Explainability", "Auditing", "Prosody"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.43503"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.43503"}
+      ]
+    },
+    {
+      "title": "When Does Encoder Depth Improve Speech Deepfake Detection? A Study Across Neural Audio Codecs and Bitrates",
+      "url": "https://arxiv.org/abs/2612.46938",
+      "date": "2026-12-29 投稿（UTC 16:55，补录）",
+      "authors": "Yuheng Zhang, Yuxuan Zhou, Xinshuai Guo, Tianchi Xu, Fan Mo, Shu-Tao Xia",
+      "abstract": "截断预训练语音编码器能降低语音深伪检测的推理成本，但对神经音频编码鲁棒性的影响不清楚。作者把冻结的 WavLM Large 在不同深度截断，并为每个深度单独训练注意力统计池化头。只保留编码器前 1/3 即可把中位推理延迟降低 46%，在 ASVspoof 2021 上平均等错误率（EER）4.47%。通过同句配对评测发现：在 EnCodec 下加深编码器能降低 EER，但在 6 kb/s 的 Descript Audio Codec 下反而升高；EnCodec 码率翻倍会反转两个深度的 EER 排序，而更深的检测器在原阈值下始终误报更少。",
+      "tags": ["Speech Deepfake", "Audio Codec", "WavLM", "Robustness", "Anti-Spoofing"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.46938"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.46938"}
+      ]
+    },
+    {
+      "title": "REFRAIN: Recognition-Guided Supervision Curation from Diverse Speech Enhancement Teachers",
+      "url": "https://arxiv.org/abs/2612.44976",
+      "date": "2026-12-28 投稿（UTC 15:02，补录）",
+      "authors": "Xinbei Li, Yumiao Li, Yaoyuan Yan, Yue Qu, Haoyang Han, Yichen Bao, Haoxiang Jie",
+      "abstract": "追求听感质量的语音增强（SE）可能提升感知质量却损害 ASR；而在窄带（8 kHz）电话场景下，成对的干净参考常不可得、转写监督也有限。作者提出 REFRAIN（Recognition-First Ranking and Integration），一种流式 SE 方法，把「获取多样化增强行为」与「以识别结果引导的监督筛选」解耦：用一个预训练通用教师、三个用不同无参考质量奖励分别微调的目标教师、以及一个学到的近恒等教师提供候选行为；对每条有转写的训练语音，选使 Qwen3-ASR 错误最低的教师（并列时用质量分打破僵局），并剔除所有教师都不如原始输入的样本；再用单个流式学生通过 on-policy velocity distillation 学这些被选中的行为。推理时既不需要 ASR 也不需要教师选择。在真实中文电话语音上，REFRAIN 的开发/测试集微平均声母韵母错误率（micro-PER）低于输入与全部五个教师，且对整句与流式增强都成立；整句增强下六个外部识别器和四项无参考质量分也全部改善。",
+      "tags": ["Speech Enhancement", "ASR", "Streaming", "Distillation", "Telephony"],
+      "highlight": true,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.44976"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.44976"}
+      ]
+    },
+    {
+      "title": "Flow-Based Target Speaker Extraction with Positive and Negative Enrollments",
+      "url": "https://arxiv.org/abs/2612.45974",
+      "date": "2026-12-29 投稿（UTC 05:43，补录）",
+      "authors": "GaRam Lee, Jiseong Woo, Jaehyun Ahn, Heeseung Kim",
+      "abstract": "目标说话人提取（TSE）通常假设有干净且只含目标说话人的注册语音，这在嘈杂多说话人环境中很难获得。近期工作改用「正/负注册」（PN Enrollments，区别在于该段语音里目标说话人是否出现），但主要走判别式路线；生成式方法在常规 TSE 上已表现强劲，却在 PN 设置下未被探索。本文提出首个面向 PN 注册的流式（flow-based）TSE 框架，用估计的混合比实现一步推理，并提出 MR-Jitter 提升对混合比估计误差的鲁棒性、DualDSO（对端点与轨迹的双数据空间优化）以及 DSSS（分布偏斜的说话人采样，在不牺牲多样性的前提下提高同一说话人重复曝光）。在四种混合/注册条件下，SI-SNRi 比 P/N 基线提升 2.32–2.41 dB，STOI 与 DNSMOS 也一致改善。",
+      "tags": ["Target Speaker Extraction", "Flow Matching", "Enrollment", "Speech Separation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.45974"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.45974"}
+      ]
+    },
+    {
+      "title": "When CTC With Shallow N-Gram Fusion Outscores TDT: A Case Study in Vietnamese Speech Recognition",
+      "url": "https://arxiv.org/abs/2612.45150",
+      "date": "2026-12-28 投稿（UTC 16:59，补录）",
+      "authors": "Anupam Purwar, Mohit Srivastava, Debrup Paul, Pranav Wadhwa, Alok Kumar",
+      "abstract": "混合式识别器在同一编码器上同时带 transducer 头与辅助 CTC 头，选哪个头通常只看贪心准确率。本案例研究显示，加入语言模型（LM）后结论会改变：作者把 1.1B 的 Parakeet TDT-CTC 微调为越南语模型，在 33,256 条测试语音上用同一 checkpoint 解码——贪心 TDT 为 12.45% WER、贪心 CTC 为 15.20%，但加一个小的 5-gram LM 做浅融合并配合长度奖励后，CTC 降到 10.38%；在 3,000 条子集的 11 种融合设置中有 10 种优于贪心 TDT，且优势不依赖微调。作者也明确边界：CTC 用了 beam search 而 TDT 融合是贪心的、LM 只能换词不能增删词，因此不主张 CTC 普遍更好；并说明长度奖励为何必要（不加时 WER 改善但 CER 可能变差）、纯越南语 LM 会把英语 WER 从 6.55% 抬到 16.15%，给出混合语流下何时该上这类 LM 的简单判据，且量化了测试集与 LM 文本重叠的影响（3.9%）。",
+      "tags": ["ASR", "CTC", "TDT", "LM Fusion", "Vietnamese"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.45150"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.45150"}
+      ]
+    },
+    {
+      "title": "Do Situational Severity Tiers for ASR Errors Match Human Judgment?: A Controlled Single-Error Study of Japanese Business Conversations",
+      "url": "https://arxiv.org/abs/2612.44355",
+      "date": "2026-12-28 投稿（UTC 06:55，补录）",
+      "authors": "Taishi Yamaoka, Jihun Choi",
+      "abstract": "在会议记录场景里，没参会的人会直接读 ASR 转写并据此行动，因此不同错误严重程度并不相同：漏掉口头填充词危害很小，否定词翻转则让人理解成相反的意思，但最常用的错误率指标把所有错误一视同仁。本文检验自动严重度评估是否与日语读者判断一致：准备 112 条商务语句转写、每条只含一个错误，请人把错误分到三档并打 0–10 分。LLM 给出的分档在 80 个受测项目中 79% 与人类多数一致，最高档几乎全部一致；人类打分随档位上升，但最高档内部否定词评分高于日期、专名与条件。CER 与 BERTScore 不随人类评分变化，句向量距离仅弱相关（虽然语义反转在嵌入空间共享方向）；LLM 打分与人类相关性达 0.92 且能复现人类排序，水平不同但约 20 条人工评分样本即可校正。",
+      "tags": ["ASR Errors", "Evaluation", "LLM-as-Judge", "Japanese", "Meeting Transcription"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.44355"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.44355"}
+      ]
+    },
+    {
+      "title": "Variational Bayesian Inference with Multi-Aspect Neural Guidance for Speech Dereverberation",
+      "url": "https://arxiv.org/abs/2612.44178",
+      "date": "2026-12-28 投稿（UTC 03:26，补录）",
+      "authors": "Pengyu Wang, Bing Yang, Xiaofei Li",
+      "abstract": "混响是室内语音通信与人机交互中降低语音质量、可懂度和下游 ASR 性能的主要因素。本文提出 VING，一种多方面神经引导的变分贝叶斯推断（VBI）去混响方法：在卷积传递函数（CTF）近似下建立概率信号模型，以 MAP 方式估计干净语音；与主要用神经语音先验引导 VBI 的 VINP 等既有方法不同，VING 用一个多任务网络同时提供神经语音先验与 VBI 的神经初始化，使推断从更接近目标语音的位置起步，降低求解难度、提升性能并加速收敛。作者还提出混响感知的 CTF 长度调整策略，按混响程度分配算力，在高混响条件下保证建模能力又不浪费计算。实验显示其在 PESQ、ESTOI 和 WER 上均优于现有方法。",
+      "tags": ["Dereverberation", "Variational Bayesian", "Neural Prior", "ASR Frontend"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.44178"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.44178"}
+      ]
+    },
+    {
+      "title": "SynthASD: Synthetic Data Generation and Selection for Anomalous Sound Detection",
+      "url": "https://arxiv.org/abs/2612.43276",
+      "date": "2026-12-27 投稿（UTC 06:30，补录）",
+      "authors": "Wenrui Liang, Anbai Jiang, Xinhu Zheng, Pingyi Fan, Cheng Lu, Xie Chen, Yanmin Qian, Jia Liu, Wei-Qiang Zhang",
+      "abstract": "异常声音检测（ASD）通过机器声音判断设备是否正常运行，服务于工业状态监测与预测性维护。由于故障样本稀少且形态多样，ASD 通常只用正常录音训练，而这些录音在工况间稀缺且分布不均，导致模型把欠采样工况下的正常声音误判为异常。作者提出 SynthASD：用 flow-matching 生成器补充合成正常样本，生成器直接以机器类型与工况属性为条件（而非文本提示），无需参考录音即可合成指定工况的样本，为每个工况提供候选池；随后用两种选择方法提纯——一是用真实录音训练的工况分类器筛出预测工况与目标一致的候选，二是在预训练音频编码器嵌入空间中聚类、每簇保留一个代表，使每个工况内的声学模式更有多样性。在 DCASE Task 2 三年数据上加入筛选后样本都提升了调和均值（2023 从 71.08% 到 71.91%，2024 从 64.42% 到 64.75%，2025 从 62.23% 到 62.65%）；DCASE 2023 上取得已发表系统最高的评测集 76.48% 与总分 71.91%。",
+      "tags": ["Anomalous Sound Detection", "Synthetic Data", "Flow Matching", "DCASE", "Industrial Audio"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.43276"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.43276"}
+      ]
+    },
+    {
+      "title": "Noise-Robust N-way K-shot Acoustic Event Classification with Multi-Condition Support Set and Shot Repetition",
+      "url": "https://arxiv.org/abs/2612.44666",
+      "date": "2026-12-28 投稿（UTC 11:20，补录）",
+      "authors": "Julian Miguel von Aspern, Bruno Defraene, Anastasios Vafeiadis, Tim Fingscheidt",
+      "abstract": "在少样本学习（含 N-way K-shot 分类）中，真实背景噪声条件下的声事件分类研究仍很少。本文提出两种面向噪声鲁棒少样本分类的样本（shot）增强技术，以及一套框架和一个可用于量化系统在不同噪声条件下 N-way K-shot 性能的指标。做法一：对支持集做多条件训练，把 shot 与按采样分布抽取的 SNR 噪声混合，并系统比较 12 种 SNR 采样分布；做法二：提出 shot 重复策略，在不增加干净 shot 数量的情况下进一步提升支持集的噪声方差。作者在六个 N-way K-shot 系统上广泛评估 SNR 采样策略并做消融，包括两个信号数据集、噪声域不匹配（cross-noise）实验，以及最强系统上的 shot 重复消融；发现某一种采样策略在所评测 SNR 范围内对六个系统与两个数据集都始终最优或接近最优，且 shot 重复配合 SNR 采样还能在需要更少唯一样本的同时取得更好性能。",
+      "tags": ["Few-Shot Learning", "Acoustic Event Classification", "Noise Robustness", "Data Augmentation"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.44666"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.44666"}
+      ]
+    },
+    {
+      "title": "Improving Audio Grounding in Referring Audio-Visual Segmentation via Counterfactual Audio-Text Intervention",
+      "url": "https://arxiv.org/abs/2612.44220",
+      "date": "2026-12-28 投稿（UTC 04:19，补录）",
+      "authors": "Jun-Chuan Chiew, Ching-Chun Huang, Chien-Yi Wang, Yi-Hsuan Tsai, Wei-Chen Chiu",
+      "abstract": "指代音视频分割（Ref-AVS）要根据音视频场景中的自然语言表达分割出目标物体，核心挑战是音频 grounding：即使表达本身需要声学证据（如「最响的那个物体」），模型也可能直接利用虚假的「视觉-文本」相关性而忽略音频。为缓解这种捷径学习，作者提出 CATI——一个数据中心的「反事实音文本干预」增强流程，含三个功能阶段：隔离声源、干预声学属性（如音量）、再与匹配的表达重新组合成反事实训练样本；并提出 MISA，一个基于音视频多模态大模型的分割框架，把声学表征与语言指令对齐，从而对反事实场景中的细微声学线索敏感，同时保持常规多模态能力。为诊断模态依赖，作者构建 C-Ref-AVSBench，把测试表达分为「音频中心 / 音视联合 / 视觉中心」三个子集。实验显示 CATI + MISA 持续提升「音频中心」表现，且不损伤其他子集（因反事实对需要多个可分离声源，增益集中在常见此类场景的类别）。",
+      "tags": ["Audio-Visual Segmentation", "Audio Grounding", "Counterfactual", "MLLM"],
+      "highlight": false,
+      "links": [
+        {"label": "arXiv", "url": "https://arxiv.org/abs/2612.44220"},
+        {"label": "PDF", "url": "https://arxiv.org/pdf/2612.44220"}
+      ]
+    }
+  ],
+  "news": []
+}
