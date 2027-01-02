@@ -1,0 +1,5 @@
+{
+  "papers": [],
+  "news": [],
+  "note": "本期为 2027 年 1 月 2 日（周六，元旦假期）午间版，仅收录 09:30–14:00 时段新增内容。arXiv API（第一级 max_results=50，https 抓取成功）最新条目仍为 2026-12-31 18:28 UTC（北京时间 01-01 02:28）提交的 2612.51085，eess.AS / cs.SD 在 6 小时窗口内无新增论文；已顺次执行补充检索（site:arxiv.org 2601 系列关键词）交叉核对，无遗漏。HuggingFace Daily Papers 最新可查批次仍为 01-01 公布（最新 publishedAt 为 12-30 19:00 UTC），其中唯一 audio 条目 Serbian Parliament 2013-2022（2612.49429）已在 01-01 午间版收录。新闻侧逐条执行 6 个必搜关键词（OpenAI GPT-Live full-duplex voice model、OpenAI voice model release、Google Gemini voice、full-duplex speech model、语音模型发布、real-time voice AI）并限定 freshness=day：窗口内没有新模型发布或产品动态，命中均为 GPT-Live-1.2 / GPT-Live-1.2 in Microsoft Foundry（12-19、12-21）、Qwen-Audio-4 系列（12-30/31）、Gemini 自定义声音（APK 拆解，约 11-24 及 14 小时前的转载）、OpenAI tts-1 系列 2027-01-06 下线等旧闻，均不在 6 小时窗口内。下午时段暂无新内容，本期不重复早报已收录的 11 篇补录论文与任何旧闻。"
+}
